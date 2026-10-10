@@ -1,8 +1,29 @@
+<div align="center">
+
 # expo-android-skill — Reusable Expo+Android Process Kit
+
+### Plug the phone in. Run two scripts. Test with full log visibility.
+
+**Covers the dev loop end to end: setup, daily flow, rebuilds, logging, hardware testing.**
+
+[![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#use-as-an-agent-skill)
+[![private](https://img.shields.io/badge/access-private-lightgrey?style=flat-square)](#maintained-in-its-own-repo)
+
+[Quick start](#quick-start) · [Files](#files) · [Rules](#rules-carried-over-non-negotiable)
+
+</div>
+
+---
+
+## Quick start
 
 > General guide distilled from building a private Expo Android app. Nothing app-specific.
 > Share this whole folder with any AI when starting a new app.
 > The new AI should read `README.md` first, then `AI_PROMPT.md`.
+
+## Use as an agent skill
+
+`SKILL.md` (with `name` + `description` frontmatter) is registry-readable. Clone next to the new app and point the AI at `AI_PROMPT.md` — it equips the app via the 04 checklist, then runs the daily loop.
 
 ## What is this?
 
