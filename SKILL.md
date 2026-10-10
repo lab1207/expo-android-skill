@@ -46,6 +46,6 @@ Then:
 ## What NOT to put here
 
 - App features, screens, product decisions (those live in that app's docs).
-- Project/app names or what-it-does descriptions — in files AND commit messages. Write "the app", never the real name (users' projects are private; history leaks forever).
+- **HARD RULE — no names, no promotion.** No project/app names or what-it-does descriptions — in files AND commit messages. Write "the app", never the real name. This skill is a tool, not a showcase: no credits, no origin stories naming projects. Users' projects are private; history leaks forever. Violations get reverted on sight.
 - Secrets, keystores, phone numbers, device serials.
 - Raw logs/screenshots (those stay gitignored in that app's `testing/`).
