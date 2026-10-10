@@ -1,0 +1,4 @@
+# Add to new app .gitignore:
+metro.log
+testing/
+android/

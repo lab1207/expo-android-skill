@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "MyApp",
+    "slug": "MyApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.myapp.app",
+      "permissions": []
+    }
+  }
+}
+// Launcher reads expo.slug + expo.android.package. Set both before first build.
+// Permissions: add only what you need; each new permission = rebuild.

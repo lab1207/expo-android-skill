@@ -1,0 +1,7 @@
+# Skill repo — never commit junk here.
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+~$*
+*.log
