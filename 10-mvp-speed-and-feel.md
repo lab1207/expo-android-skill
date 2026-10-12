@@ -152,6 +152,30 @@ You do not need growth hacks for V1. You need a clear reason to return.
 7. Ship V1  
 8. Only then improve look, animation, and extra screens
 
+## After V1 (v2, v10, v30…)
+
+The strict screen-count limits are for shipping the first version. After V1 ships, those limits relax. The quality system does **not** relax.
+
+### Still required at any version
+- `09-ui-expensive.md` strictly (theme tokens + core components + no hardcoded styles)
+- Clear motion only when it helps (same animation rules)
+- Real-device testing with the USB + logging loop
+- Screenshot = reference only, rebuild with tokens/components
+
+### What changes after V1
+- Screen count can grow
+- More journeys / features are allowed
+- Onboarding can be improved or segmented
+- Motion can be richer if it still respects reduced motion and does not hurt clarity
+
+### Prompt for later versions
+```
+We are past V1. Keep using 09-ui-expensive.md strictly
+(theme tokens + core components + no hardcoded styles).
+V1 screen limits no longer apply. Still prefer clear motion
+and real-device testing from the skill.
+```
+
 ## Prompt pack (copy-paste)
 
 **Start V1**
@@ -160,6 +184,14 @@ We are building V1 only.
 One job: [sentence].
 Use 09-ui-expensive.md + 10-mvp-speed-and-feel.md.
 Maximum 5–8 screens. Core loop first. No extra features.
+```
+
+**After V1 / later versions**
+```
+We are past V1. Keep using 09-ui-expensive.md strictly
+(theme tokens + core components + no hardcoded styles).
+V1 screen limits no longer apply. Still prefer clear motion
+and real-device testing from the skill.
 ```
 
 **Onboarding**
@@ -184,4 +216,4 @@ After any project that stalled on UI or overbuilt before the core loop worked:
 - Add the missing rule (generalized)
 - Keep lessons short and process-focused
 
-This file exists to make finishing V1 normal, not rare.
+This file exists to make finishing V1 normal, not rare — and to keep quality high after V1.
