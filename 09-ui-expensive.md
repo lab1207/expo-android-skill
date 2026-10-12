@@ -102,6 +102,65 @@ export const theme = {
 
 Light mode can be a second object or CSS variables if using NativeWind.
 
+## App Type Presets
+
+Use these when starting a new app. Say “use the Healthcare preset” (or whichever fits) and the AI must apply the matching colors + feel while still following all the strict rules above.
+
+### 1. Healthcare / Medical / Wellness
+- Feel: calm, trustworthy, clean, low anxiety
+- Primary: soft blue `#3B82F6` or teal `#0D9488`
+- Background: near-white `#F8FAFC` or very soft gray
+- Surface: pure white `#FFFFFF`
+- Text: dark slate `#0F172A`
+- Muted: `#64748B`
+- Extra: generous whitespace, soft cards, avoid pure red for non-critical actions
+
+### 2. Utility / Tools / Productivity
+- Feel: clear, efficient, high contrast, no-nonsense
+- Primary: strong blue `#2563EB` or indigo `#4F46E5`
+- Background: pure white or light gray `#F1F5F9`
+- Surface: white
+- Text: near-black `#0F172A`
+- Muted: `#64748B`
+- Extra: tighter spacing is okay, strong hierarchy, clear primary actions
+
+### 3. Finance / Banking / Fintech
+- Feel: premium, serious, trustworthy, slightly luxurious
+- Primary: deep green `#059669` or navy `#1E3A8A`
+- Background: dark `#0F172A` or clean white
+- Surface: elevated dark or soft gray
+- Text: high contrast
+- Success: clear green, Danger: clear red
+- Extra: refined spacing, subtle borders, avoid playful colors
+
+### 4. Social / Lifestyle / Consumer
+- Feel: modern, friendly, slightly expressive but still disciplined
+- Primary: vibrant but not neon (example `#8B5CF6` or `#EC4899`)
+- Background: soft dark or soft light
+- Surface: slightly elevated
+- Extra: can use slightly larger radius, still stick to the scale
+
+### 5. Dark / Minimal / Developer tools
+- Feel: focused, modern, low distraction
+- Primary: indigo `#6366F1` or cyan `#06B6D4`
+- Background: `#0F0F11`
+- Surface: `#18181B`
+- Text: `#FAFAFA`
+- Muted: `#A1A1AA`
+- Extra: this is the default template above
+
+### How to apply a preset
+
+In the first prompt of a new app (or when changing direction):
+
+```
+Use the [Healthcare / Utility / Finance / Social / Dark Minimal] preset from 09-ui-expensive.md.
+Update src/theme.ts to match the preset colors.
+Keep all other rules (spacing scale, core components, no hardcoded values) strict.
+```
+
+You can still override the single primary color if needed. Never invent extra accent colors outside the semantic set.
+
 ## Prompt pattern (use every time)
 
 When asking the AI to build or change a screen:
@@ -116,6 +175,11 @@ Rules (strict):
 - Follow the spacing/radius/typography scales exactly
 - Make it clean, modern, native-feeling, and expensive-looking
 - Proper safe area, loading, empty, and error states
+```
+
+If using a preset:
+```
+Use the [Preset Name] preset. Still follow all strict rules above.
 ```
 
 ## What “expensive” actually looks like
