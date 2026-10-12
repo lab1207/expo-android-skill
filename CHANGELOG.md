@@ -4,4 +4,6 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, …). S
 
 ## Unreleased
 
+- Add `09-ui-expensive.md`: strict free rules + theme template + prompt pattern so AI-generated UI looks expensive and professional (no paid tools required).
+- Update `SKILL.md`, `AI_PROMPT.md`, and `04-new-app-checklist.md` to enforce theme tokens + core components on every new app.
 - Initial skill distilled from first Expo+Android app: 01–07 guides + kit + 08-mistakes (55 lessons) + SKILL.md evolution protocol.
