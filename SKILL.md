@@ -1,20 +1,58 @@
 ---
 name: expo-android-skill
-description: Reusable process skill for building and hardware-testing any Expo Android app over USB — phone setup, daily launch loop, rebuild rules, logging, agent testing, troubleshooting, UI that looks expensive, and idea-to-V1 speed (onboarding, motion, core loop, screenshot safety). Use when starting a new app, fixing AI-looking UI, unblocking MVP, or after any mistake worth keeping.
+description: Reusable process skill for any Expo Android app over USB. Covers phone setup, daily launch loop, rebuilds, logging, agent testing, troubleshooting, expensive-looking UI (theme tokens, components, presets), and idea-to-V1 speed (onboarding, motion, core loop, screenshot safety). Activate when the user mentions this skill by name, Expo Android, USB device testing, AI-looking UI, MVP scope, onboarding, or hardware debug. Prefer self-routing to the matching guide below instead of asking the user which file to open.
 ---
 
 # SKILL.md — This folder IS a skill (living)
 
-> Use this when: starting a new app, testing on hardware, debugging white-screen/stale-bundle/tap issues, making UI look expensive, finishing V1 faster, or after any mistake worth keeping.
-> This skill improves every app you build. When you learn something, put it back here.
+> Activate on: “follow expo-android-skill”, “use the skill”, “follow the skill”, Expo Android + USB, UI looks AI/cheap, stuck on V1, onboarding, motion, screenshot rebuild, white screen, logs, rebuild issues.
+> After activation, route yourself to the right file. Do not force the user to name files.
+
+## Short triggers (user can say only this)
+
+Any of these means: load this skill and self-route.
+
+- `Follow expo-android-skill`
+- `Use expo-android-skill`
+- `Follow the skill` / `Use the skill` (when this folder is the active skill)
+- `Skill was updated — use the latest expo-android-skill`
+
+If the user only says the name, read `AI_PROMPT.md` first, then route by need.
+
+## Auto-routing (AI must choose the file)
+
+| User need / symptom | Open first |
+|---------------------|------------|
+| New app / equip project | `AI_PROMPT.md` → `04-new-app-checklist.md` |
+| Daily plug phone + test | `02-daily-loop.md` |
+| Rebuild / white screen / stale bundle | `03-rebuild-rules.md` + `07-troubleshooting.md` |
+| Logging missing / blind testing | `05-logging-rule.md` |
+| How to test on hardware | `06-agent-testing.md` |
+| Something broken (symptom) | `07-troubleshooting.md` → `08-mistakes.md` |
+| UI looks cheap / AI-generated / colors / spacing | `09-ui-expensive.md` |
+| Too many screens / never finish V1 / onboarding / motion / screenshot “build this” | `10-mvp-speed-and-feel.md` |
+| Past V1, still want quality | `10` (After V1 section) + `09` |
+| Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |
+
+Do not ask “which file?” if the table already answers.
 
 ## How to use
 
-1. New app → follow `AI_PROMPT.md` (reads 01→10 in order, equips via 04 checklist).
-2. Stuck on hardware/logs → `07-troubleshooting.md` then `08-mistakes.md`.
-3. UI looks cheap or AI-generated → `09-ui-expensive.md`.
-4. Stuck on idea→V1 / too many screens / onboarding / motion / screenshots → `10-mvp-speed-and-feel.md`.
-5. After fix → add/extend a lesson (below). Don't leave learning in chat.
+1. On activate → read `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
+2. New app → equip via `04`, theme via `09`, V1 scope via `10`.
+3. Stuck → `07` then `08`.
+4. After fix → add a short lesson to `08` (and update guides if the rule changed).
+
+## Updates (“skill has updates”)
+
+When the user says the skill was updated or to use the latest:
+
+1. Re-read `CHANGELOG.md` (Unreleased / latest entries).
+2. Re-read any guides mentioned there (`09`, `10`, etc.).
+3. Prefer new rules over memory from older chats.
+4. Confirm briefly: which guides changed, then continue with latest behavior.
+
+Pulling/cloning the repo is the user’s job. Once files on disk are new, “use updated skill” means re-read those files.
 
 ## How to add a lesson (2 min)
 
@@ -27,29 +65,29 @@ N. **Title (when).** What happened, generalized (no app names).
 
 Then:
 
-- If it's symptom→fix, also add one row to `07-troubleshooting.md`.
-- If it changes flow or UI/MVP rules, update `02`/`03`/`04`/`09`/`10`.
+- Symptom→fix → also add a row to `07-troubleshooting.md`.
+- Flow/UI/MVP rule change → update `02`/`03`/`04`/`09`/`10`.
 - Keep each lesson 3 lines max. Generalize: mechanism + rule, not app story.
 
 ## When to add
 
-- Any silent failure → always.
-- Any "works on PC, fails on phone" → always.
-- Any ROM/OEM-specific behavior → always (note device + Android version).
-- Any failed user rebuild → always.
-- Flaky/hardware quirks → after 2nd sighting.
-- Any screen that still looks AI-generated or cheap → always (09 or 08-F).
-- Any time V1 stalled because of extra screens / over-animation / screenshot copy → always (10 or 08-G).
+- Silent failure → always.
+- Works on PC, fails on phone → always.
+- ROM/OEM-specific → always (device + Android version).
+- Failed user rebuild → always.
+- Flaky hardware → after 2nd sighting.
+- UI still looks AI/cheap → always (09 or 08-F).
+- V1 stalled on extra screens / over-animation / screenshot copy → always (10 or 08-G).
 
 ## Review (per app, 5 min)
 
-- After each app ships: re-read 08 + 09 + 10, delete dupes, promote repeated pain into the guides.
-- Never delete a lesson because "fixed in SDK" — mark `retired (SDK X)` with date instead.
-- Version: bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app's PROGRESS.md.
+- After ship: re-read 08 + 09 + 10, delete dupes, promote repeated pain into guides.
+- Never delete a lesson because “fixed in SDK” — mark `retired (SDK X)` with date.
+- Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app’s PROGRESS.md.
 
 ## What NOT to put here
 
-- App features, screens, product decisions (those live in that app's docs).
-- **HARD RULE — no names, no promotion.** No project/app names or what-it-does descriptions — in files AND commit messages. Write "the app", never the real name.
+- App features, screens, product decisions.
+- **HARD RULE — no names, no promotion.** No project/app names in files or commit messages. Write “the app”, never the real name.
 - Secrets, keystores, phone numbers, device serials.
-- Raw logs/screenshots (gitignored in that app's `testing/`).
+- Raw logs/screenshots (gitignored in that app’s `testing/`).
