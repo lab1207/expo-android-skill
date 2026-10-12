@@ -4,10 +4,9 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, …). S
 
 ## Unreleased
 
-- Add “After V1 (v2, v10, v30…)” section + prompt to `10-mvp-speed-and-feel.md` so the skill stays useful for the whole life of the app.
-- Add `10-mvp-speed-and-feel.md`: idea→V1 rules, short onboarding, core journey, motion rules, safe screenshot handling, and sticky basics.
-- Wire 10 into `SKILL.md`, `AI_PROMPT.md`, and `README.md`.
-- Add “Good vs Risky change requests” and “Real limitations” to `09-ui-expensive.md`.
-- Add App Type Presets to `09-ui-expensive.md` (Healthcare, Utility, Finance, Social, Dark Minimal).
-- Add `09-ui-expensive.md` + enforce theme tokens + core components on every new app.
-- Initial skill: 01–08 guides + kit + mistakes + evolution protocol.
+- Strengthen `SKILL.md`: short triggers (“follow the skill”), auto-routing table, self-activation description, and “skill was updated” protocol.
+- README: “Just say this” section so users need not name individual files.
+- Add “After V1” section + prompt to `10-mvp-speed-and-feel.md`.
+- Add `10-mvp-speed-and-feel.md` (idea→V1, onboarding, motion, screenshots).
+- Add `09-ui-expensive.md` (tokens, components, presets, good vs risky changes).
+- Initial skill: 01–08 + kit + mistakes + evolution protocol.
