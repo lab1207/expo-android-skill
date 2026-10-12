@@ -4,7 +4,7 @@
 
 ### Plug the phone in. Run two scripts. Test with full log visibility.
 
-**Covers the dev loop end to end: setup, daily flow, rebuilds, logging, hardware testing.**
+**Covers the dev loop end to end: setup, daily flow, rebuilds, logging, hardware testing, and making UI look expensive.**
 
 [![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#use-as-an-agent-skill)
 [![private](https://img.shields.io/badge/access-private-lightgrey?style=flat-square)](#maintained-in-its-own-repo)
@@ -28,7 +28,7 @@
 ## What is this?
 
 Process + scripts to build/test ANY Expo Android app on real hardware over USB:
-connect phone, daily launch, logs, rebuild rules, logging rule, agent testing playbook.
+connect phone, daily launch, logs, rebuild rules, logging rule, agent testing playbook, and free rules to make UI look expensive/professional.
 
 App-specific features are deliberately excluded — process only, no product surfaces.
 
@@ -40,11 +40,12 @@ App-specific features are deliberately excluded — process only, no product sur
 | `01-phone-setup.md` | One-time PC + phone setup: USB, debugging, adb, firewall |
 | `02-daily-loop.md` | Daily flow: plug → start `.bat` → watch `.bat` → test |
 | `03-rebuild-rules.md` | When rebuild is needed vs hot-reload + version check + rebuild ritual |
-| `04-new-app-checklist.md` | 8-step checklist to equip a new app (~15 min) |
+| `04-new-app-checklist.md` | Checklist to equip a new app (includes theme + core UI components) |
 | `05-logging-rule.md` | Mandatory `[AppName]` logging rule |
 | `06-agent-testing.md` | How the AI deep-tests on hardware: evidence, taps, failure protocol |
 | `07-troubleshooting.md` | Symptom → fix table |
-| `08-mistakes.md` | 55 generalized mistakes (setup/Metro/native/testing/process) — read before building |
+| `08-mistakes.md` | Generalized mistakes (setup/Metro/native/testing/process/UI) — read before building |
+| `09-ui-expensive.md` | **Make UI look expensive** — theme tokens, core components, strict prompt rules (no paid tools) |
 | `SKILL.md` | This folder is a living skill — how to add new lessons + review |
 | `CHANGELOG.md` | Skill version history |
 | `kit/` | Copyable templates: `start-app.ps1`, `watch-logs.ps1`, `logger.ts`, `.bat` files, snippets |
@@ -64,3 +65,4 @@ Workflow: build app → learn lesson → update skill here (`SKILL.md` protocol)
 4. Never hand-pin `expo-*` versions — always `npx expo install <pkg>`.
 5. If an action isn't logged `[AppName]`, you're testing blind.
 6. Never test on silent failure — failed step stops, gets captured, classified.
+7. UI must use theme tokens + core components only (`09-ui-expensive.md`). No hardcoded styles.
