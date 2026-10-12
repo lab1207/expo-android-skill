@@ -182,6 +182,48 @@ If using a preset:
 Use the [Preset Name] preset. Still follow all strict rules above.
 ```
 
+## Good vs Risky change requests
+
+How you ask for changes decides whether the UI stays pretty or starts looking random again.
+
+### Good requests (keeps quality)
+These stay inside the system:
+
+- “Make the primary button larger and add more padding using the theme spacing”
+- “Change the primary color to a soft medical blue and update the theme”
+- “Add an empty state using the EmptyState component”
+- “Make the list items more compact but still use the spacing scale”
+- “Increase vertical spacing between sections using theme.spacing.lg”
+- “Switch to the Healthcare preset and keep everything else the same”
+
+### Risky requests (can break the look)
+These push the AI to invent new styles:
+
+- “Make it look more creative / fancy / unique”
+- “Add some gradients and nice shadows everywhere”
+- “Just redesign this screen however you want”
+- “Make it pop more” / “make it cooler”
+- “Try a completely different style on this screen only”
+
+### When you must make a risky-sounding change
+Always append this sentence:
+
+```
+Still follow 09-ui-expensive.md strictly. Use only theme tokens and existing components. Do not invent new colors, spacing values, or one-off styles.
+```
+
+## Real limitations (be honest)
+
+This skill strongly improves consistency, but it is not magic:
+
+- If core components are never created, the AI will invent new styles again.
+- If you keep overriding the theme with one-off values, consistency dies.
+- Very unique or highly branded designs still need human taste and review.
+- Different app categories work well with presets, but final polish still needs a real-device check.
+- The skill reduces the “AI look” a lot — it does not guarantee every screen is perfect without review.
+
+Always test on the real phone (using the rest of this skill’s USB + logging loop).
+
 ## What “expensive” actually looks like
 
 - Consistent vertical rhythm  
