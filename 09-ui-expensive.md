@@ -265,6 +265,39 @@ This process applies to **every app you build in the future**, whether it is a u
 
 ---
 
+## The Autonomous UI Protocol: Zero Design Overhead for Backend Developers
+
+When developers build apps, their mental energy belongs on **architecture, business logic, APIs, and data models**—not tweaking paddings, picking hex codes, or worrying if a screen looks cheap.
+
+This protocol instructs any AI agent working on the project to act as the **Autonomous Lead Designer**:
+
+### 1. The Autonomous Ownership Contract
+- **The developer provides:** Backend logic, data structures, and feature intent (e.g. *"Here is a function that returns an array of documents and their upload dates"*).
+- **The AI autonomously delivers:** A complete, production-ready screen that looks like an award-winning app, requiring **zero design input** from the developer.
+- **The AI never asks:** *"What color should this be?"*, *"Where should I put this button?"*, or *"How should we style this card?"*. The AI decides using this skill.
+
+### 2. The Automatic Data-to-UI Mapping Engine
+The AI maps backend concepts directly into UI primitives:
+
+| Backend / Logic Concept | Automatic UI Representation |
+| :--- | :--- |
+| **Array of records** (`Item[]`) | Grouped `<Card>` containing `<ListItem>` rows, with subtle divider and a formatted count badge. |
+| **Empty array** (`items.length === 0`) | `<EmptyState>` with a domain-appropriate icon inside `<IconCircle>`, clear reassuring copy, and a primary CTA. |
+| **Async operation / API call** (`isLoading`) | Disabled CTA button with native loading spinner, determinate `<ProgressBar>` for batches, and reassurance copy ("Encrypting files..."). |
+| **API Error / Exception** (`error`) | Inline error `<Card tone="danger">` with friendly human retry copy, never raw stack traces or redboxes. |
+| **Form Inputs / Key-value filters** | Clean labeled input fields with `theme.border`, wrapped in a dismissible **Bottom Sheet**. |
+| **Primary action / mutation trigger** | Exactly ONE sticky full-width `<PrimaryButton>` (≥56px) at the bottom with press feedback and haptic tick. |
+| **Operation success / receipt** | Dedicated receipt band with status badge, detail summary card, and circular action buttons (`<IconCircle>`). |
+
+### 3. Automatic Polish Applied to Every Screen
+Whenever the AI builds or modifies a screen, it must automatically apply:
+1. **Light & Dark mode parity:** Verified on both schemes; ink contrast checked so no text is ever invisible.
+2. **Tactile feedback:** Every button has `activeOpacity: 0.7` (iOS) or `android_ripple` (Android) + haptic feedback (`expo-haptics`).
+3. **SafeArea compliance:** Insets handled automatically for Android navigation bars and iOS dynamic islands.
+4. **Tone-on-tone aesthetics:** Soft tinted backgrounds for all status badges and icon containers.
+
+---
+
 ## Android vs iOS Platform Design Rules (Material vs Apple HIG)
 
 While your design tokens and the Essential 8 Primitives remain unified across platforms, production apps must respect native ergonomics:
@@ -343,18 +376,19 @@ When asking an AI model to design or build any screen for any app, paste this ma
 Design and build the [ScreenName] screen.
 
 Design Engine Rules (World-Class Quality):
-1. Use ONLY tokens from src/constants/theme.ts and compose from src/components/ui/*.
-2. Ban AI tells: No unstyled cards, no raw hex colors, no robotic placeholder copy.
-3. Dual-theme parity: Verify both Light and Dark modes. Check Ink Contrast (never put theme-adaptive text on fixed light/dark containers).
-4. Visual Hierarchy:
+1. Autonomous Ownership: Take full ownership of UI/UX. Do not ask me for design decisions.
+2. Use ONLY tokens from src/constants/theme.ts and compose from src/components/ui/*.
+3. Ban AI tells: No unstyled cards, no raw hex colors, no robotic placeholder copy.
+4. Dual-theme parity: Verify both Light and Dark modes. Check Ink Contrast.
+5. Visual Hierarchy:
    - Header with clear navigation and utility.
    - Core Card above the fold showing the primary state or value.
    - Scrollable body with grouped ListItems or cards.
    - Exactly ONE dominant primary CTA button (height >= 56px, activeOpacity=0.7).
-5. Tactile feedback: Every pressable element must have touch feedback.
-6. Asynchronous states: Show clear loading skeleton / determinate progress and a warm EmptyState.
-7. Tone-on-tone accents: Pair icons with their matching soft tinted backgrounds (e.g. primarySoft for primary).
-8. Native Ergonomics: Android back-gesture friendly, edge-to-edge insets handled, and iOS safe area padding.
+6. Tactile feedback: Every pressable element must have touch feedback.
+7. Asynchronous states: Show clear loading skeleton / determinate progress and a warm EmptyState.
+8. Tone-on-tone accents: Pair icons with their matching soft tinted backgrounds (e.g. primarySoft for primary).
+9. Native Ergonomics: Android back-gesture friendly, edge-to-edge insets handled, and iOS safe area padding.
 ```
 
 ---
