@@ -4,6 +4,8 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 09-ui-expensive + 04-new-app-checklist: established universal backend-developer UI framework for ANY future app (Day 1 anchor reference app, 4-destination feature placement rules, 4-box anatomy, and Essential 8 primitives).
+
 - 09-ui-expensive: added Zero-Guesswork UI Design workflow (3-step reference workflow with Refero.design, Screenlane/Appshot, and Play Store; 4-box screen anatomy; deconstructing references into the Essential 8 primitives; and UX-first prompt pattern).
 
 - 09-ui-expensive: updated with full mobile design system rules (light/dark token parity, dark-mode ink contrast rule, the Essential 8 core UI components, single dominant CTA focus, touch targets, and zero-hardcoded-color rule).

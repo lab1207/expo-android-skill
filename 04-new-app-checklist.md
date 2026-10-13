@@ -1,4 +1,4 @@
-# 04 — New App Checklist (≈15–20 min)
+# 04 — New App Checklist (~15–20 min)
 
 Kit in `kit/`: launcher + log watcher + `.bat` files + `logger.ts`. Scripts are generic — they read `app.json` for package + slug, nothing app-specific inside.
 
@@ -17,11 +17,11 @@ Steps:
 4. **Set `$NativeTag`** top of `watch-logs.ps1` to native module TAG. No native module yet? Leave it — JS logs still work.
 5. **`.gitignore`**: add `metro.log`, `testing/` (raw evidence never committed).
 6. **Wire logging from minute one** (see 05): every screen/action/state via `log()`/`logError()`.
-7. **UI foundation (mandatory — see 09-ui-expensive.md)**:  
-   - Create `src/theme.ts` with the token template from 09.  
-   - Install preferred free stack (NativeWind + gluestack-ui / React Native Reusables / Paper).  
-   - Build 6–8 core components (`Screen`, `Text`, `Button`, `Card`, `Input`, `ListItem`…) that use **only** theme tokens.  
-   - From this point every screen must compose from these components + tokens. No hardcoded styles.
+7. **UI foundation (mandatory for ANY app — see 09-ui-expensive.md)**:  
+   - Pick 1 Anchor App reference from Refero.design, Screenlane/Appshot, or Play Store (never guess or design from a blank canvas).  
+   - Create `src/constants/theme.ts` with parallel `light` and `dark` tokens from 09.  
+   - Scaffold the Essential 8 Primitives in `src/components/ui/` (`Card`, `ListItem`, `SectionHeader`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`).  
+   - From this point every screen must compose from these 8 primitives + theme tokens using the 4-Box screen anatomy. Zero hardcoded colors.
 8. **First build** (you, own PowerShell): `npx expo install --check` → `npx expo run:android` → rebuild ritual (expect white screen → run start `.bat`).
 9. **Daily loop**: plug → start `.bat` + watch `.bat` → tap with logs visible.
 

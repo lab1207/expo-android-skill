@@ -2,7 +2,7 @@
 
 Goal: AI-generated screens stop looking AI-generated. Every screen feels intentional, consistent, tactile, and premium on real mobile devices.
 
-This is process, not product. No app names. No feature lists.
+This is process, not product. No app names. No feature lists. Universal for ANY app built now or in the future.
 
 ---
 
@@ -178,7 +178,7 @@ Every new app should scaffold these 8 primitives under `src/components/ui/` befo
 
 When building frontends, developers often get stuck on **decision fatigue**: *"Where does this button go? What layout works for this feature? How do I present this screen?"*
 
-Never design from a blank canvas or guess from your head. Use the 3-step reference workflow:
+Never design from a blank canvas or guess from your head. This workflow is universal for **any app** you build in the future:
 
 ### 1. The 3 Trusted Free Reference Sources
 Avoid concept art or Dribbble/Pinterest mockups (they ignore real mobile constraints). Use real production apps:
@@ -220,6 +220,18 @@ Act as a Senior Mobile Product Designer. Do NOT write code yet.
 3. What are the loading, empty, and success states?
 4. Reference 1 popular app (e.g. Google Drive, PhonePe, Telegram) that uses this exact layout.
 ```
+
+### 5. Universal Mental Model for Any Future App (Backend Developer's Guide)
+This process applies to **every app you build in the future**, whether it is a utility tool, a fintech service, a media player, an AI app, or an internal tracker:
+
+1. **Never guess the layout:** Backend developers think in data models, APIs, and SQL. Translating data models to screens is a mapping problem, not a creative guessing game.
+2. **Classify your feature into the 4 Destination Types:**
+   - **Core reason user opened the app?** → Belongs in the **Core Card** or **Sticky Footer CTA** on the Home screen.
+   - **Secondary data or list of records?** → Belongs in a grouped `<Card>` with `<ListItem>` rows in the scrollable body.
+   - **Configuration, filters, or confirmation?** → Belongs in a **Bottom Sheet** (slide-up modal), NOT a separate full screen.
+   - **Account, settings, or billing?** → Belongs behind the profile avatar or settings button in the top `<ScreenHeader>`.
+3. **Pick 1 Anchor Reference App:** Before writing UI code for *any* new app, identify 1 popular production app that solves a similar interaction model (e.g. Google Drive for document tools, Telegram for messaging/profiles, Spotify for media players, PhonePe/Wise for transactions).
+4. **Scaffold the 8 Primitives on Day 1:** Because all future apps reuse the same 8 primitives (`Card`, `ListItem`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`, `Button`), you never write raw styled Views again.
 
 ---
 
