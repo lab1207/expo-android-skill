@@ -58,16 +58,21 @@ Never copy an entire app blindly. Competitors often have bad habits (spammy ads,
 - **Map to the Essential 8 Primitives:** Rebuild the synthesized flow in your Expo project using `src/constants/theme.ts` tokens and `src/components/ui/` primitives (`Card`, `ListItem`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`, `Button`).
 - **Result:** You ship an app that is noticeably faster, cleaner, and higher-polish than any of the 3 competitors.
 
-### 5. Optional Deep-Dive With REA ("How Does It Work Under the Hood")
-Screenshots answer what it looks like — not how it works. When the 4 Core Moments leave open questions (exact steps, quota/limit logic, edge cases, error paths), use REA (`https://github.com/morluto/rea`) for evidence-backed answers:
-- **Prerequisites:** Node 22.19+ / 24.11+, `npx rea-agents setup` to register its MCP server + instructions (restart agent after). Device lane needs only adb (already required by this skill); APK-decompile lane additionally needs headless JADX + full JDK.
-- **Device lane (no extra setup):** packages, UI dumps, screen captures, APK pulls over the skill's existing adb loop.
-- **APK lane:** manifest, classes, decompiled methods + references → agent writes plain-English notes only.
-- **Hard rule:** decompiled output is never pasted into the repo (see `08` lesson 54). Notes → clean-room rebuild with theme tokens + 8 primitives. Lawful use only: analyze apps you installed / are authorized to examine.
+### 5. The REA Lane (mandatory — full potential, not a fallback)
+REA (`https://github.com/morluto/rea`) is BOTH: an MCP tool server (does the inspecting) and an agent skill (tells the agent how). `npx rea-agents setup` registers both — restart the agent after. No setup = no REA lane; say so instead of faking it.
+Run it at full potential on every benchmarked app — never just one part:
+1. **Device lane (adb, no extra setup):** verify install, packages, processes, logs, UI dumps, screen captures, pull the APK/files off the device. This is the capture backbone of steps 1–2.
+2. **APK lane (headless JADX + full JDK):** manifest declarations, classes, decompiled methods + references → exact state machine, quota/limit logic, edge cases.
+3. **Resources lane (Apktool):** decoded manifest, string tables, locales — learn wording/intent patterns (never reuse the strings themselves).
+4. **Applicable lanes per target:** network captures (HAR/SAZ → requests, payloads) when a flow talks to a server; SQLite snapshot (tables, columns) when local data matters; website lane for web-based flows; Flutter lane for Flutter-built apps.
+5. **Notes, then close it:** plain-English notes only → rebuild from the notes with theme tokens + 8 primitives.
+- **Hard rules (non-negotiable):** decompiled code, assets, images, strings are NEVER pasted into the repo (see `08` lesson 54). Flows aren't copyrightable — implementations are 100% original, own brand/words/colors, and better. Lawful use only: apps you installed / are authorized to examine.
 - **Prompt pattern:**
 ```
-Using REA, explain how [feature] works in [app]: exact steps, edge cases, limit logic.
-Return evidence + unknowns as plain-English notes. No code in my repo — I rebuild from the notes.
+Using REA at full potential on [app]: device lane (verify + capture + pull APK),
+APK lane (state machine, limits, edge cases), resources lane (wording patterns),
+plus network/SQLite lanes if applicable.
+Return evidence + unknowns as plain-English notes. Nothing copied — I rebuild from the notes.
 ```
 
 ### Prompt to Trigger This
@@ -224,7 +229,7 @@ You do not need growth hacks for V1. You need a clear reason to return.
 1. Write the one-sentence job + core loop  
 2. Pick preset from `09-ui-expensive.md`  
 3. Create theme + 6–8 core components  
-4. Benchmark 3–4 same-category apps into `benchmarks/` (mandatory for every new app — skip only if the user explicitly says so), then synthesize best-of-3 into features + design  
+4. Benchmark 3–4 same-category apps into `benchmarks/` with the REA full lane (§5, mandatory) — skip only if the user explicitly says so — then synthesize best-of-3 into features + design  
 5. Build only the screens required for the core loop + short onboarding  
 6. Test on real phone with the USB + logging loop  
 7. Fix only blockers  
@@ -238,7 +243,7 @@ You do not need growth hacks for V1. You need a clear reason to return.
 One flow at a time, in a loop, until the app is done. Never two flows at once (one unit: view → code → `tsc` → verify → log).
 
 1. **Capture** – install same-category apps; walk 1-by-1; 4 Core Moments each into `benchmarks/<flow>/`.
-2. **Learn** – plain-English notes: steps, state machine, edge cases, trust touches. REA deep-dive (§5) only if screens can't answer it.
+2. **Learn** – plain-English notes: steps, state machine, edge cases, trust touches. REA full lane (§5, mandatory): device + APK + resources always, network/SQLite/web/Flutter lanes as applicable.
 3. **Build** – implement the flow's feature with 100% own code.
 4. **UI** – dress it per `09`: tokens only, ink check in light + dark, one dominant CTA (≥56px), touch targets, pressed/loading states.
 5. **Prove** – test on hardware per `06`: logs prove the flow, dump per step, screenshots keepers only, RESULT.md entry. Proof captured at every stage.
