@@ -60,6 +60,18 @@ Never copy an entire app blindly. Competitors often have bad habits (spammy ads,
 
 ### 5. The REA Lane (mandatory — full potential, not a fallback)
 REA (`https://github.com/morluto/rea`) is BOTH: an MCP tool server (does the inspecting) and an agent skill (tells the agent how). `npx rea-agents setup` registers both — restart the agent after. No setup = no REA lane; say so instead of faking it.
+**Setup: connect REA MCP to OpenCode (one-time per machine).**
+1. Run `npx rea-agents setup` → tick your agents (Space) → guided skill Yes → Apply → restart the agent session.
+2. If the picker won't tick (saves `none`), register manually: in the OpenCode config (`~/.config/opencode/opencode.json`) add under `mcp`:
+```json
+"rea": {
+  "type": "local",
+  "command": ["npx", "-y", "rea-agents@6.4.0", "--mcp"],
+  "enabled": true
+}
+```
+Pin the version you installed (check with `npx rea-agents --help` header).
+3. Validate: config parses as JSON → `npx rea-agents mcp doctor` shows `healthy: true`, 170 tools → `rea list-adb-devices` shows the test phone → restart the session and call one REA tool to confirm it's live in-session.
 Run it at full potential on every benchmarked app — never just one part:
 1. **Device lane (adb, no extra setup):** verify install, packages, processes, logs, UI dumps, screen captures, pull the APK/files off the device. This is the capture backbone of steps 1–2.
 2. **APK lane (headless JADX + full JDK):** manifest declarations, classes, decompiled methods + references → exact state machine, quota/limit logic, edge cases.
