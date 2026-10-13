@@ -2,15 +2,17 @@
 
 # expo-android-skill — Reusable Expo Android & UI/UX Process Kit
 
-### Plug the phone in. Run two scripts. Ship world-class V1 apps without getting stuck on UI.
+### Plug the phone in. Say what you want to build. Get a better app than the competition — with proof at every step.
 
-**Hardware USB loop • World-Class UI/UX Engine • Zero-Guesswork Design • Clean-Room REA Deconstruction**
+**Hardware USB loop • World-Class UI/UX Engine • Benchmark & Beat • Mandatory REA lane • Build-Done Loop**
 
-[![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#use-as-an-agent-skill)
-[![universal](https://img.shields.io/badge/architecture-universal--apps-success?style=flat-square)](#universal-design-system-for-any-app)
+[![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#just-say-this)
+[![universal](https://img.shields.io/badge/architecture-universal--apps-success?style=flat-square)](#world-class-uiux-engine-09)
 [![platform](https://img.shields.io/badge/platform-Expo%20%7C%20React%20Native-000000?style=flat-square)](#what-is-this)
+[![rea](https://img.shields.io/badge/REA-full--potential%20lane-orange?style=flat-square)](#clean-room-competitive-deconstruction-rea-pattern)
+[![loop](https://img.shields.io/badge/loop-capture--to--app--done-blue?style=flat-square)](#the-build-done-loop)
 
-[Quick Start](#quick-start) • [Just Say This](#just-say-this) • [UI/UX Engine](#world-class-uiux-engine-09) • [Clean-Room REA Pattern](#clean-room-competitive-deconstruction-rea-pattern) • [File Map](#file-map)
+[Just Say This](#just-say-this) • [The Loop](#the-build-done-loop) • [Example Session](#example-session) • [Quick Start](#quick-start) • [UI/UX Engine](#world-class-uiux-engine-09) • [REA Lane](#clean-room-competitive-deconstruction-rea-pattern) • [Requirements](#requirements) • [File Map](#file-map)
 
 </div>
 
@@ -18,7 +20,7 @@
 
 ## Just Say This
 
-You do **not** need to memorize or name individual files. Any of these commands activates the skill and auto-routes the AI agent:
+You do **not** need to memorize or name individual files. Any of these activates the skill and the agent auto-routes:
 
 ```text
 Follow expo-android-skill
@@ -36,18 +38,82 @@ Skill was updated — use the latest expo-android-skill
 I want to build [app idea]
 ```
 
-Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–4 same-category apps, walks them 1-by-1 into `benchmarks/` folders, synthesizes the best flow, then builds features + design with 100% own code.
+```text
+How does [feature] work inside [app]?
+```
 
-The agent will read `SKILL.md` / `AI_PROMPT.md` and **auto-route** to the right guide based on your immediate need:
+Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–4 same-category apps, walks them 1-by-1 into `benchmarks/` folders (REA full lane: device + APK + resources), synthesizes the best flow, then builds features + design with 100% own code.
+
+The agent reads `SKILL.md` / `AI_PROMPT.md` and **auto-routes** by need:
+- New idea / "I want to build [X]" / improve one flow → `10-mvp-speed-and-feel.md` (Benchmark & Beat + Build-Done Loop)
+- How something works under the hood → `10-mvp-speed-and-feel.md` (§5 REA lane)
 - Designing screens / UI layout / colors → `09-ui-expensive.md`
-- Scope, onboarding, motion, competitor deconstruction → `10-mvp-speed-and-feel.md`
 - USB connection, logs, hardware testing → `02-daily-loop.md` / `05-logging-rule.md` / `06-agent-testing.md`
 - Crashes, stale bundles, white screens → `07-troubleshooting.md` / `08-mistakes.md`
 - Brand new app bootstrap → `04-new-app-checklist.md`
 
 ---
 
+## The Build-Done Loop
+
+One flow at a time, in a loop, until the agent says **"app done"**:
+
+```text
+"I want to build [X]"
+        │
+        ▼
+┌─ CAPTURE ──────────────────────────────────┐
+│ Install 3–4 same-category apps. Walk 1-by-1 │
+│ into benchmarks/<flow>/ (entry → action →   │
+│ processing → success). REA device lane.     │
+└───────────────────┬────────────────────────┘
+                    ▼
+┌─ LEARN ────────────────────────────────────┐
+│ Plain-English notes: steps, state machine,  │
+│ limits, edge cases. REA full lane (APK +    │
+│ resources + captures as applicable).        │
+└───────────────────┬────────────────────────┘
+                    ▼
+┌─ BUILD + UI ───────────────────────────────┐
+│ 100% own code. Theme tokens + 8 primitives. │
+│ One CTA ≥56px. Ink-checked light + dark.    │
+└───────────────────┬────────────────────────┘
+                    ▼
+┌─ PROVE ────────────────────────────────────┐
+│ Hardware test: logs prove it, dump per step,│
+│ screenshots of keepers, RESULT.md entry.    │
+│ UI mistakes found → fix → re-verify.        │
+└───────────────────┬────────────────────────┘
+                    ▼
+        Next flow… repeat until all pass
+                    │
+                    ▼
+              ★ "app done" ★
+```
+
+---
+
+## Example Session
+
+```text
+You:   I want to build an app that converts photos to PDF.
+
+Agent: Benchmarking 4 scanner apps into benchmarks/…
+       Best onboarding: App 1. Fastest capture: App 2. Best receipt: App 3.
+       Synthesized flow locked. Theme + 8 primitives scaffolded.
+       Flow 1 (capture) built → proven on your phone → PASS.
+       Flow 2 (convert) built → proven on your phone → PASS.
+       Flow 3 (receipt) built → proven on your phone → PASS.
+       "app done." — RESULT.md written, evidence in testing/.
+```
+
+---
+
 ## Quick Start
+
+1. **Attach** this repository (or link via `~/.agents/skills/`) to any AI agent session.
+2. **Plug the phone in**, run the start `.bat` + watch `.bat` from the equipped app (user's own shell).
+3. **Say** `Follow expo-android-skill` — or just `I want to build [X]`.
 
 > **Attach this repository (or link via `~/.agents/skills/`) to any AI agent session when starting or continuing an Expo Android app.**
 > Simply say: `Follow expo-android-skill`.
@@ -56,9 +122,10 @@ The agent will read `SKILL.md` / `AI_PROMPT.md` and **auto-route** to the right 
 
 ## What is this?
 
-A battle-tested production process kit and automation suite for building Expo Android apps on real hardware over USB. It solves the two biggest bottlenecks mobile developers face:
+A battle-tested production process kit and automation suite for building Expo Android apps on real hardware over USB. It solves the three bottlenecks mobile developers face:
 1. **The Hardware Dev Loop:** Fast iteration over USB, automatic log filtering, clean rebuild rules, and hardware crash diagnosis.
 2. **The Frontend Design Problem:** Eliminating decision fatigue so backend-minded developers can build clean, tactile, world-class mobile UIs for **any app on the planet** without paying for design subscriptions or guessing where features belong.
+3. **The Blank-Canvas Problem:** Never guessing what to build — deconstruct 3–4 real competitors (REA full lane), synthesize the best flow, rebuild it better with your own code.
 
 ---
 
@@ -115,10 +182,21 @@ Never write ad-hoc styled Views. Every screen composes from these 8 primitives i
 
 ## Clean-Room Competitive Deconstruction (REA Pattern)
 
-When the developer says "I want to build [X]", the agent installs 3–4 free apps from the same category, walks them 1-by-1 capturing entry → core action → processing → success, then synthesizes the best moments into a better app. When analyzing competitor features (or reference APKs / dumps):
+When the developer says "I want to build [X]", the agent installs 3–4 free apps from the same category, walks them 1-by-1 capturing entry → core action → processing → success (REA device lane), deconstructs how they work (REA APK + resources lanes), then synthesizes the best moments into a better app. When analyzing competitor features (or reference APKs / dumps):
 1. **Analyze User Journeys & State Machines:** Identify the exact step-by-step state machine (Pick → Validate → Progress → Receipt).
 2. **Strict Clean-Room Rule:** Same design direction is fine — copying is not. Never copy decompiled code, layouts, assets, images, or text (prevents legal and copyright liability). Implementation is 100% original.
 3. **Re-implement Cleanly & Better:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own theme tokens and the Essential 8 Primitives — faster core loop, cleaner layout, your own brand and words. Never ship the same app; ship a better one.
+
+REA lane setup (one-time per machine) lives in `10-mvp-speed-and-feel.md` §5: `npx rea-agents setup`, or manual `opencode.json` registration when the picker won't tick.
+
+---
+
+## Requirements
+
+- **Node.js** 22.19+ / 24.11+ and npm
+- **adb** (Android platform tools) + one physical device over USB
+- **An Expo app** (`app.json` with slug + android package), dev build installed (`run:android` at least once)
+- **REA** (`npx rea-agents setup`) for the mandatory §5 lane; headless JADX + full JDK only for APK decompile (device + resources lanes need nothing extra)
 
 ---
 
@@ -137,7 +215,7 @@ When the developer says "I want to build [X]", the agent installs 3–4 free app
 | `07-troubleshooting.md` | Quick symptom → fix matrix |
 | `08-mistakes.md` | Living archive of real production mistakes & rules |
 | `09-ui-expensive.md` | **World-Class UI/UX Engine**: Autonomous UI Protocol, tokens, 8 primitives, 4-box layout |
-| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, motion, onboarding, and Benchmark & Beat (install 3–4 apps, 1-by-1, clean-room synthesis) |
+| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, Benchmark & Beat, REA full lane, Build-Done Loop ("app done"), motion, onboarding |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
 
