@@ -174,6 +174,55 @@ Every new app should scaffold these 8 primitives under `src/components/ui/` befo
 
 ---
 
+## Zero-Guesswork UI Design: The 3-Step Reference Workflow
+
+When building frontends, developers often get stuck on **decision fatigue**: *"Where does this button go? What layout works for this feature? How do I present this screen?"*
+
+Never design from a blank canvas or guess from your head. Use the 3-step reference workflow:
+
+### 1. The 3 Trusted Free Reference Sources
+Avoid concept art or Dribbble/Pinterest mockups (they ignore real mobile constraints). Use real production apps:
+
+- **Refero.design:** High-resolution production web & mobile screens, searchable by exact interaction pattern (e.g. *Paywalls*, *Empty States*, *History*, *Onboarding*).
+- **Screenlane / Appshot:** Free mobile app flows categorized by real user tasks.
+- **Play Store / App Store (Direct & Free):** Search the top 2 apps in your niche and study their real screenshots or install them for 2 minutes to inspect the flow.
+
+### 2. The 4-Box Mobile Screen Anatomy
+Every mobile screen decomposes into 4 standard sections:
+
+1. **Header (Top):** Screen title, navigation/back arrow, optional right utility (avatar, search, or settings).
+2. **Core Card (Above the Fold):** The primary value proposition or live state (e.g., quota status, active job, balance).
+3. **Content Body (Scrollable):** Grouped list items, recent activity, or configuration toggles (using `<Card>` and `<ListItem>`).
+4. **Sticky Footer (Bottom):** Exactly ONE primary action CTA button (height ≥ 56px).
+
+### 3. Deconstruct Real Screens into the 8 Primitives
+When you find a reference screen, don't copy their CSS or colors. Deconstruct their layout into the Essential 8 Primitives:
+
+| What you see in the reference app | What you use in your app |
+| :--- | :--- |
+| Top bar with back arrow and title | `<ScreenHeader title="..." />` |
+| Grouped content box with subtle border | `<Card tone="surface"> ... </Card>` |
+| Row with icon, title, date/status | `<ListItem title="..." subtitle="..." />` |
+| Status badge or tag | `<Pill label="Ready" tone="success" />` |
+| Full-width bottom action button | `<PrimaryButton label="..." />` (≥56px) |
+| Nothing to show yet | `<EmptyState title="..." subtitle="..." />` |
+| Circular icon action container | `<IconCircle icon={...} tone="primary" />` |
+| Hairline section divider | `<Divider />` |
+
+### 4. The "UX-First" Prompt Pattern (Before Any Code)
+When unsure how to lay out a feature, ask the AI to design the structure before writing code:
+
+```
+I need to add [Feature Name].
+Act as a Senior Mobile Product Designer. Do NOT write code yet.
+1. Where does this belong (existing screen, new screen, or Bottom Sheet)?
+2. Break down the visual hierarchy into: Header, Core Card, Body, and Bottom CTA.
+3. What are the loading, empty, and success states?
+4. Reference 1 popular app (e.g. Google Drive, PhonePe, Telegram) that uses this exact layout.
+```
+
+---
+
 ## App Type Presets
 
 Use these when starting a new app. Say "use the [Preset Name] preset" and apply the matching colors and feel while preserving all rules above.
