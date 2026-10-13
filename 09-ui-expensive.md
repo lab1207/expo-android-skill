@@ -1,8 +1,36 @@
-# 09 — Make UI Look Expensive (free, no paid tools)
+# 09 — World-Class UI/UX Engine: Make Any App Look Expensive (Free, No Paid Tools)
 
-Goal: AI-generated screens stop looking AI-generated. Every screen feels intentional, consistent, tactile, and premium on real mobile devices.
+Goal: AI-generated screens stop looking AI-generated. Every screen feels intentional, tactile, distinctive, and world-class on real mobile devices and web apps.
 
-This is process, not product. No app names. No feature lists. Universal for ANY app built now or in the future.
+This is process, not product. No app names. No feature lists. Universal for **ANY app on the planet** built now or in the future.
+
+---
+
+## Why Top Models (Google / Claude) Design Incredible UI: The Secret Formula
+
+Top design models don't just "paint pixels" — they apply 5 foundational principles that transform generic code into a premium consumer experience:
+
+1. **They Ban "AI Tells"**:  
+   - No generic blue `#007bff` or washed-out gray `#f0f0f0`.  
+   - No boring centered card with a hard 1px border floating on an empty screen.  
+   - No robotic placeholder text ("Welcome to the app. Click below to continue.").  
+   - No flat buttons that feel dead when tapped.
+
+2. **They Ground UI in the Domain's Vernacular**:  
+   - A finance app feels Swiss, crisp, and high-security.  
+   - A spreadsheet tool feels dense, fast, and structured like Excel/Sheets.  
+   - A health app feels calm, breathable, and low-anxiety.  
+   - A developer tool feels dark, precise, and telemetry-focused.
+
+3. **They Use Layered Depth (Color Elevation, Not Heavy Shadows)**:  
+   Mobile screens are flat glass; depth is created by stepping surface tones:  
+   `Canvas (Darkest) → Surface Card → Elevated Sheet → Highlight Pill`.
+
+4. **They Treat Typography as a Design Asset**:  
+   Headlines have tight tracking (`letterSpacing: -0.5`). Large numbers have visual punch. Body text has generous line heights. Labels are intentional.
+
+5. **They Add Tactile Micro-Interactions**:  
+   Interactive elements compress slightly on touch (`scale: 0.97` or `activeOpacity: 0.7`). Transitions feel alive.
 
 ---
 
@@ -18,15 +46,16 @@ This is process, not product. No app names. No feature lists. Universal for ANY 
    - On fixed-color surfaces (e.g. a permanent white banner or dark toast), **never** use theme-adaptive text tokens (which flip in dark mode and turn invisible). Use fixed-contrast ink (`#0F172A` on fixed-light, `#FFFFFF` on fixed-dark).  
    - Every text color must be verified against its immediate parent container background in both light and dark modes.
 
-3. **Core components first (The Essential 8)**  
+3. **Core components first (The Essential 8 Primitives)**  
    Before building any real screen, create 8 reusable components that consume the theme:  
    `Card`, `ListItem`, `SectionHeader`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`.  
    All later screens must compose from these primitives. Never invent new styled Views or ad-hoc boxes for common patterns.
 
-4. **One primary color + semantic palette**  
-   Pick exactly one brand/primary color.  
-   Everything else is semantic: `background`, `surface`, `surfaceSunken`, `border`, `text`, `textSecondary`, `textMuted`, `danger`, `amber`, `success`, `tabBar`, `overlay`.  
-   No random one-off accent colors per screen.
+4. **The 60-30-10 Color Rule + Tone-on-Tone Accents**  
+   - **60% Canvas/Background:** Neutral background that sets the tone.  
+   - **30% Surfaces:** Clean cards, lists, and headers with subtle borders.  
+   - **10% Brand Accent:** Exactly ONE primary brand color (`primary`).  
+   - Pair every accent with a matching soft background token (`primarySoft`, `successSoft`, `dangerSoft`). Never put accent icons inside plain gray boxes.
 
 5. **Strict spacing scale only**  
    Allowed values: `4 / 8 / 12 / 16 / 24 / 32 / 48`.  
@@ -70,7 +99,7 @@ This is process, not product. No app names. No feature lists. Universal for ANY 
 
 ---
 
-## Theme template with Light + Dark Parity (copy into new app)
+## Universal Theme Template with Light + Dark Parity (copy into new app)
 
 ```ts
 // src/constants/theme.ts
@@ -142,10 +171,10 @@ export const Typography = {
   caption: { fontSize: 12, lineHeight: 16 },
   small: { fontSize: 14, lineHeight: 20 },
   body: { fontSize: 16, lineHeight: 24 },
-  heading: { fontSize: 20, lineHeight: 28, fontWeight: '600' as const },
-  subtitle: { fontSize: 24, lineHeight: 32, fontWeight: '700' as const },
-  title: { fontSize: 28, lineHeight: 36, fontWeight: '700' as const },
-  display: { fontSize: 32, lineHeight: 40, fontWeight: '800' as const },
+  heading: { fontSize: 20, lineHeight: 28, fontWeight: '600' as const, letterSpacing: -0.3 },
+  subtitle: { fontSize: 24, lineHeight: 32, fontWeight: '700' as const, letterSpacing: -0.4 },
+  title: { fontSize: 28, lineHeight: 36, fontWeight: '700' as const, letterSpacing: -0.5 },
+  display: { fontSize: 32, lineHeight: 40, fontWeight: '800' as const, letterSpacing: -0.6 },
 } as const;
 ```
 
@@ -235,7 +264,7 @@ This process applies to **every app you build in the future**, whether it is a u
 
 ---
 
-## App Type Presets
+## App Type Presets (For Any Industry on the Planet)
 
 Use these when starting a new app. Say "use the [Preset Name] preset" and apply the matching colors and feel while preserving all rules above.
 
@@ -283,26 +312,30 @@ Use these when starting a new app. Say "use the [Preset Name] preset" and apply 
 
 ---
 
-## Prompt pattern (use every time)
+## The Master UI/UX Prompt: Giving Any AI Elite Design Powers
 
-When building or updating a screen:
+When asking an AI model to design or build any screen for any app, paste this master prompt:
 
 ```
-Build the [ScreenName] screen.
+Design and build the [ScreenName] screen.
 
-Rules (strict):
-- Use only tokens from src/constants/theme.ts
-- Compose only from existing components in src/components/ui/*
-- Never hardcode colors, padding, margin, fontSize, or borderRadius
-- Ensure light and dark mode token parity and check ink contrast
-- Exactly ONE dominant primary CTA button (height >= 56px)
-- Follow the spacing, radius, and typography scales exactly
-- Include proper safe area, loading, empty, and error states
+Design Engine Rules (World-Class Quality):
+1. Use ONLY tokens from src/constants/theme.ts and compose from src/components/ui/*.
+2. Ban AI tells: No unstyled cards, no raw hex colors, no robotic placeholder copy.
+3. Dual-theme parity: Verify both Light and Dark modes. Check Ink Contrast (never put theme-adaptive text on fixed light/dark containers).
+4. Visual Hierarchy:
+   - Header with clear navigation and utility.
+   - Core Card above the fold showing the primary state or value.
+   - Scrollable body with grouped ListItems or cards.
+   - Exactly ONE dominant primary CTA button (height >= 56px, activeOpacity=0.7).
+5. Tactile feedback: Every pressable element must have touch feedback.
+6. Asynchronous states: Show clear loading skeleton / determinate progress and a warm EmptyState.
+7. Tone-on-tone accents: Pair icons with their matching soft tinted backgrounds (e.g. primarySoft for primary).
 ```
 
 ---
 
-## What "Expensive" Actually Looks Like
+## What "World-Class" Actually Looks Like
 
 - **Consistent vertical rhythm:** Sections spaced by `Spacing.lg` (24px) or `Spacing.xl` (32px), elements within sections by `Spacing.sm` (8px) or `Spacing.md` (12px).
 - **Clear visual hierarchy:** Big bold headline, subtle secondary label, one prominent CTA button.
