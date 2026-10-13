@@ -96,6 +96,7 @@ Top design models don't just "paint pixels" — they apply 5 foundational princi
 - Icons: `lucide-react-native` (or `@expo/vector-icons`)  
 - Fonts: `@expo-google-fonts/inter` (or platform system font)  
 - Animations / Gestures: `react-native-reanimated`  
+- Haptics: `expo-haptics`  
 
 ---
 
@@ -264,6 +265,28 @@ This process applies to **every app you build in the future**, whether it is a u
 
 ---
 
+## Android vs iOS Platform Design Rules (Material vs Apple HIG)
+
+While your design tokens and the Essential 8 Primitives remain unified across platforms, production apps must respect native ergonomics:
+
+### 1. Android Native Ergonomics
+- **Edge-to-Edge Navigation Bar Insets (Android 14/15+):** With 3-button or gesture bars, never let your bottom CTA clip under the system navigation bar. Always wrap views with `SafeAreaView` or add `paddingBottom: insets.bottom + Spacing.md` via `useSafeAreaInsets()`.
+- **System Back Gesture & Hardware Back Button:** Never trap users in modal flows. Handle back gestures gracefully with `router.back()` or `BackHandler`. Pressing back must dismiss bottom sheets or return to the previous screen.
+- **Touch Feedback:** Use `android_ripple` on `Pressable` for native Android feel (`android_ripple={{ color: 'rgba(0,0,0,0.06)' }}`) or subtle opacity dip (`activeOpacity: 0.7`).
+- **Confirmation & Sheets:** Use native-feeling Bottom Sheets (slide up from bottom) rather than centered alert dialogs.
+
+### 2. iOS Native Ergonomics (Apple HIG)
+- **Safe Area Insets (Notch & Dynamic Island):** Respect top notch and Dynamic Island boundaries (`insets.top`) and bottom home indicator bar (`insets.bottom`).
+- **Interactive Swipe-to-Back:** Respect native swipe-from-left edge gestures for stack navigation.
+- **Haptic Feedback:** Pair meaningful user actions (successful conversion, primary button tap, toggle switch) with subtle haptic taps using `expo-haptics` (`Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)`).
+- **Sheet Drag Handles:** Modals and bottom sheets should feature a subtle 4×36px pill drag handle at the top (`theme.border` or sunken color).
+
+### 3. Cross-Platform Parity Without Code Sprawl
+- **Single Source of Truth:** Do NOT write separate screens for iOS and Android. Use the same 8 primitives and theme tokens.
+- **Targeted Enhancements Only:** Use `Platform.select()` strictly for touch ripple vs opacity, status bar styles, or keyboard behavior.
+
+---
+
 ## App Type Presets (For Any Industry on the Planet)
 
 Use these when starting a new app. Say "use the [Preset Name] preset" and apply the matching colors and feel while preserving all rules above.
@@ -331,6 +354,7 @@ Design Engine Rules (World-Class Quality):
 5. Tactile feedback: Every pressable element must have touch feedback.
 6. Asynchronous states: Show clear loading skeleton / determinate progress and a warm EmptyState.
 7. Tone-on-tone accents: Pair icons with their matching soft tinted backgrounds (e.g. primarySoft for primary).
+8. Native Ergonomics: Android back-gesture friendly, edge-to-edge insets handled, and iOS safe area padding.
 ```
 
 ---

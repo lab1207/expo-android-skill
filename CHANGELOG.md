@@ -4,6 +4,8 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 09-ui-expensive: added Android vs iOS platform ergonomics (Material You vs Apple HIG, edge-to-edge navigation insets, back gestures, haptic feedback, and cross-platform parity without code sprawl).
+
 - 09-ui-expensive: upgraded to World-Class UI/UX Engine (incorporates top Google/Claude design principles, bans AI tells, 60-30-10 color rule with tone-on-tone accents, layered depth, tactile micro-interactions, and Master UI/UX prompt for any app on the planet).
 
 - 09-ui-expensive + 04-new-app-checklist: established universal backend-developer UI framework for ANY future app (Day 1 anchor reference app, 4-destination feature placement rules, 4-box anatomy, and Essential 8 primitives).
