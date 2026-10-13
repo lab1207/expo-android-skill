@@ -1,244 +1,261 @@
 # 09 — Make UI Look Expensive (free, no paid tools)
 
-Goal: AI-generated screens stop looking AI-generated. Every screen feels intentional, consistent, and premium.
+Goal: AI-generated screens stop looking AI-generated. Every screen feels intentional, consistent, tactile, and premium on real mobile devices.
 
 This is process, not product. No app names. No feature lists.
 
+---
+
 ## Non-negotiable rules (enforce in every prompt)
 
-1. **Theme tokens only**  
-   Create `src/theme.ts` (or `src/ui/theme.ts`) on day 1.  
-   Never hardcode colors, spacing, font sizes, or radii in screens.  
-   Always reference tokens.
+1. **Dual-Theme Token Parity (Light + Dark)**  
+   Create `src/constants/theme.ts` (or `src/ui/theme.ts`) on day 1.  
+   Always provide complete parallel definitions for `light` and `dark` schemes with **identical keys**.  
+   Never hardcode colors, spacing, font sizes, or radii in screens. Always reference tokens.
 
-2. **Core components first**  
-   Before building any real screen, create 6–8 reusable components that consume the theme:  
-   `Screen`, `Text`, `Button`, `Card`, `Input`, `ListItem`, `Divider`, `EmptyState`.  
-   All later screens must compose from these. Never invent new styled Views for common patterns.
+2. **The "Ink" Rule for Contrast**  
+   - On theme-adaptive surfaces (e.g. `theme.surface`), **always** use theme-adaptive text (`theme.text`).  
+   - On fixed-color surfaces (e.g. a permanent white banner or dark toast), **never** use theme-adaptive text tokens (which flip in dark mode and turn invisible). Use fixed-contrast ink (`#0F172A` on fixed-light, `#FFFFFF` on fixed-dark).  
+   - Every text color must be verified against its immediate parent container background in both light and dark modes.
 
-3. **One primary color + semantic colors**  
+3. **Core components first (The Essential 8)**  
+   Before building any real screen, create 8 reusable components that consume the theme:  
+   `Card`, `ListItem`, `SectionHeader`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`.  
+   All later screens must compose from these primitives. Never invent new styled Views or ad-hoc boxes for common patterns.
+
+4. **One primary color + semantic palette**  
    Pick exactly one brand/primary color.  
-   Everything else is semantic: `background`, `surface`, `text`, `muted`, `border`, `danger`, `success`.  
-   No random accent colors per screen.
+   Everything else is semantic: `background`, `surface`, `surfaceSunken`, `border`, `text`, `textSecondary`, `textMuted`, `danger`, `amber`, `success`, `tabBar`, `overlay`.  
+   No random one-off accent colors per screen.
 
-4. **Spacing scale only**  
-   Allowed values: 4 / 8 / 12 / 16 / 24 / 32 / 48.  
-   Prefer multiples of 8. Never use 7, 13, 18, 22, etc.
+5. **Strict spacing scale only**  
+   Allowed values: `4 / 8 / 12 / 16 / 24 / 32 / 48`.  
+   Prefer multiples of 8. Never use arbitrary values like 7, 13, 18, 22.
 
-5. **Typography scale only**  
-   Fixed sizes (example): 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32.  
-   One font family (Inter or system). Bold for headings only.
+6. **Strict typography scale only**  
+   Fixed sizes: `12 (caption) / 14 (small) / 16 (body/bold) / 20 (heading) / 24 (subtitle) / 28 (title) / 32 (display)`.  
+   One font family (system or Inter). Bold for headings and emphasized values only.
 
-6. **Radius scale only**  
-   6 / 10 / 12 / 16 / 999 (pill). Consistent across cards, buttons, inputs.
+7. **Strict radius scale only**  
+   `6 (sm) / 10 (md) / 12 (card) / 16 (lg) / 20 (xl) / 999 (pill)`.  
+   Consistent across cards, buttons, inputs, and chips.
 
-7. **No visual noise**  
-   - Prefer subtle borders or hairline separators over heavy shadows.  
-   - Avoid rainbow gradients, excessive icons, or decorative lines.  
-   - Generous whitespace is a feature, not empty space.
+8. **One dominant CTA per screen**  
+   Every screen in the user journey must have **one clear primary action**.  
+   Never present competing equal-weight primary buttons. Secondary actions use subtle borders or soft backgrounds; destructive actions use clear danger tokens.
 
-8. **Native feel**  
+9. **Native feel & touch targets**  
    - Proper SafeAreaView (use `react-native-safe-area-context`).  
-   - Touch targets ≥ 44px.  
-   - Clear pressed / disabled / loading states on every interactive element.  
-   - Bottom tabs or native-feeling navigation when appropriate.
+   - Minimum touch target: **≥ 48×48px** for icon buttons; **≥ 56px height** for primary full-width CTAs.  
+   - Clear pressed (`activeOpacity={0.7}` or native ripple), disabled, and loading states on every interactive element.  
+   - Haptic feedback or subtle micro-transitions on completion.
+
+10. **Reassuring asynchronous mid-states**  
+    - For operations taking > 1 second, show determinate progress where possible (`File X of N` or percentage).  
+    - Include reassurance copy ("Building your Sheet… keep app open") so users know the app is actively working.  
+    - Never display an indefinite blank spinner with no context.
+
+11. **Zero hardcoded colors in views**  
+    - Outside of brand SVGs and third-party logos (Google, WhatsApp, etc.), zero hex strings (`#...`) or `rgba(...)` in component stylesheets. Everything reads from `useTheme()` / `theme`.
+
+---
 
 ## Recommended free stack (2026)
 
-- Styling: NativeWind (Tailwind for React Native) **or** plain StyleSheet + tokens  
-- Components: gluestack-ui **or** React Native Reusables **or** React Native Paper (if Material is acceptable)  
-- Icons: lucide-react-native  
-- Fonts: `@expo-google-fonts/inter` (or system)
+- Styling: Plain `StyleSheet` + typed theme tokens **or** `NativeWind` (Tailwind for React Native)  
+- Safe Areas: `react-native-safe-area-context`  
+- Icons: `lucide-react-native` (or `@expo/vector-icons`)  
+- Fonts: `@expo-google-fonts/inter` (or platform system font)  
+- Animations / Gestures: `react-native-reanimated`  
 
-Install example (NativeWind + gluestack path):
-```bash
-npx gluestack-ui init
-# or
-npx expo install nativewind
-```
+---
 
-## Theme template (copy into new app)
+## Theme template with Light + Dark Parity (copy into new app)
 
 ```ts
-// src/theme.ts
-export const theme = {
-  colors: {
-    background: '#0F0F11',
-    surface: '#18181B',
-    surfaceElevated: '#27272A',
-    primary: '#6366F1',        // change this one brand color
-    primaryForeground: '#FFFFFF',
-    text: '#FAFAFA',
-    muted: '#A1A1AA',
-    border: '#27272A',
+// src/constants/theme.ts
+export const Colors = {
+  light: {
+    background: '#FFFFFF',
+    surface: '#F8FAFC',
+    surfaceSunken: '#F1F5F9',
+    border: '#E2E8F0',
+    borderStrong: '#CBD5E1',
+    text: '#0F172A',
+    textSecondary: '#475569',
+    textMuted: '#94A3B8',
+    primary: '#2563EB',        // change this one brand color
+    primarySoft: '#EFF6FF',
+    primaryText: '#FFFFFF',
     danger: '#EF4444',
-    success: '#22C55E',
+    dangerSoft: '#FEF2F2',
+    amber: '#F59E0B',
+    amberSoft: '#FFFBEB',
+    success: '#10B981',
+    successSoft: '#ECFDF5',
+    tabBar: '#FFFFFF',
+    overlay: 'rgba(0, 0, 0, 0.4)',
   },
-  spacing: {
-    xs: 4,
-    sm: 8,
-    md: 16,
-    lg: 24,
-    xl: 32,
-    xxl: 48,
+  dark: {
+    background: '#0B100D',
+    surface: '#141A16',
+    surfaceSunken: '#1B241E',
+    border: '#28362D',
+    borderStrong: '#3A4E41',
+    text: '#F1F5F9',
+    textSecondary: '#94A3B8',
+    textMuted: '#64748B',
+    primary: '#5FC98D',        // matching dark accent
+    primarySoft: '#162E20',
+    primaryText: '#0B100D',
+    danger: '#F87171',
+    dangerSoft: '#2D1515',
+    amber: '#FBBF24',
+    amberSoft: '#2D2210',
+    success: '#34D399',
+    successSoft: '#132B20',
+    tabBar: '#141A16',
+    overlay: 'rgba(0, 0, 0, 0.7)',
   },
-  radius: {
-    sm: 6,
-    md: 10,
-    lg: 16,
-    full: 999,
-  },
-  fontSize: {
-    xs: 12,
-    sm: 14,
-    base: 16,
-    lg: 18,
-    xl: 20,
-    '2xl': 24,
-    '3xl': 28,
-  },
+} as const;
+
+export const Spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  base: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
+} as const;
+
+export const Radius = {
+  sm: 6,
+  md: 10,
+  card: 12,
+  lg: 16,
+  xl: 20,
+  pill: 999,
+} as const;
+
+export const Typography = {
+  caption: { fontSize: 12, lineHeight: 16 },
+  small: { fontSize: 14, lineHeight: 20 },
+  body: { fontSize: 16, lineHeight: 24 },
+  heading: { fontSize: 20, lineHeight: 28, fontWeight: '600' as const },
+  subtitle: { fontSize: 24, lineHeight: 32, fontWeight: '700' as const },
+  title: { fontSize: 28, lineHeight: 36, fontWeight: '700' as const },
+  display: { fontSize: 32, lineHeight: 40, fontWeight: '800' as const },
 } as const;
 ```
 
-Light mode can be a second object or CSS variables if using NativeWind.
+---
+
+## The Essential 8 Core UI Components
+
+Every new app should scaffold these 8 primitives under `src/components/ui/` before building any screens:
+
+1. **`Card`**  
+   Container with `padding`, `borderRadius: Radius.card`, and semantic tone variants (`surface`, `sunken`, `primary`, `danger`, `amber`, `success`).
+2. **`ListItem`**  
+   Row with optional left icon/avatar, title, subtitle, right accessory/badge, and chevron. Min touch height 48px.
+3. **`SectionHeader`**  
+   Consistent section title with optional right action button (e.g. "See all" or count pill).
+4. **`ScreenHeader`**  
+   Navigation bar with back button, screen title, and optional right action button.
+5. **`Pill` / `Badge`**  
+   Status pill with semantic tone, border, and small text.
+6. **`Divider`**  
+   1px hairline separator using `theme.border`.
+7. **`EmptyState`**  
+   Centered friendly icon inside `IconCircle`, clear headline, reassuring description, and a primary CTA button.
+8. **`IconCircle`**  
+   Circular container with soft tinted background (`primarySoft`, `successSoft`, etc.) to host icon glyphs cleanly.
+
+---
 
 ## App Type Presets
 
-Use these when starting a new app. Say “use the Healthcare preset” (or whichever fits) and the AI must apply the matching colors + feel while still following all the strict rules above.
+Use these when starting a new app. Say "use the [Preset Name] preset" and apply the matching colors and feel while preserving all rules above.
 
 ### 1. Healthcare / Medical / Wellness
-- Feel: calm, trustworthy, clean, low anxiety
-- Primary: soft blue `#3B82F6` or teal `#0D9488`
-- Background: near-white `#F8FAFC` or very soft gray
-- Surface: pure white `#FFFFFF`
-- Text: dark slate `#0F172A`
-- Muted: `#64748B`
-- Extra: generous whitespace, soft cards, avoid pure red for non-critical actions
+- **Feel:** Calm, trustworthy, low anxiety, reassuring
+- **Primary:** Soft blue `#3B82F6` or teal `#0D9488`
+- **Background:** Near-white `#F8FAFC` (Dark: `#0A101D`)
+- **Surface:** Pure white `#FFFFFF` (Dark: `#111C2E`)
+- **Text:** Dark slate `#0F172A` (Dark: `#F1F5F9`)
+- **Extra:** Generous whitespace, rounded cards, avoid harsh red for non-critical warnings
 
 ### 2. Utility / Tools / Productivity
-- Feel: clear, efficient, high contrast, no-nonsense
-- Primary: strong blue `#2563EB` or indigo `#4F46E5`
-- Background: pure white or light gray `#F1F5F9`
-- Surface: white
-- Text: near-black `#0F172A`
-- Muted: `#64748B`
-- Extra: tighter spacing is okay, strong hierarchy, clear primary actions
+- **Feel:** Fast, high contrast, clean, no-nonsense
+- **Primary:** Strong blue `#2563EB` or spreadsheet green `#107C41`
+- **Background:** White `#FFFFFF` (Dark: `#0F1117`)
+- **Surface:** `#F8FAFC` (Dark: `#181B22`)
+- **Text:** `#0F172A` (Dark: `#F1F5F9`)
+- **Extra:** Compact list items, big unambiguous CTA button, prominent quota/status cards
 
 ### 3. Finance / Banking / Fintech
-- Feel: premium, serious, trustworthy, slightly luxurious
-- Primary: deep green `#059669` or navy `#1E3A8A`
-- Background: dark `#0F172A` or clean white
-- Surface: elevated dark or soft gray
-- Text: high contrast
-- Success: clear green, Danger: clear red
-- Extra: refined spacing, subtle borders, avoid playful colors
+- **Feel:** Secure, authoritative, refined, premium
+- **Primary:** Deep emerald `#059669` or midnight navy `#1E3A8A`
+- **Background:** `#F8FAFC` (Dark: `#0B0F19`)
+- **Surface:** `#FFFFFF` (Dark: `#111827`)
+- **Text:** High contrast `#0F172A` (Dark: `#F9FAFB`)
+- **Success:** Clear green, **Danger:** Distinct red
+- **Extra:** Subtle borders over shadows, explicit currency formatting, UPI/security trust badges
 
 ### 4. Social / Lifestyle / Consumer
-- Feel: modern, friendly, slightly expressive but still disciplined
-- Primary: vibrant but not neon (example `#8B5CF6` or `#EC4899`)
-- Background: soft dark or soft light
-- Surface: slightly elevated
-- Extra: can use slightly larger radius, still stick to the scale
+- **Feel:** Friendly, lively, modern, tactile
+- **Primary:** Warm violet `#7C3AED` or coral `#E11D48`
+- **Background:** `#FAFAFA` (Dark: `#121214`)
+- **Surface:** `#FFFFFF` (Dark: `#1C1C20`)
+- **Extra:** Slightly larger radii (`Radius.lg`), generous card padding, avatar circles
 
-### 5. Dark / Minimal / Developer tools
-- Feel: focused, modern, low distraction
-- Primary: indigo `#6366F1` or cyan `#06B6D4`
-- Background: `#0F0F11`
-- Surface: `#18181B`
-- Text: `#FAFAFA`
-- Muted: `#A1A1AA`
-- Extra: this is the default template above
+### 5. Dark / Developer Tools / Cyber
+- **Feel:** Focused, minimal, technical, sleek
+- **Primary:** Indigo `#6366F1` or emerald `#10B981`
+- **Background:** `#090A0F`
+- **Surface:** `#12141D`
+- **SurfaceSunken:** `#181B26`
+- **Text:** `#F8FAFC`
+- **Muted:** `#64748B`
+- **Extra:** Monospace numbers for telemetry/stats, high border contrast
 
-### How to apply a preset
-
-In the first prompt of a new app (or when changing direction):
-
-```
-Use the [Healthcare / Utility / Finance / Social / Dark Minimal] preset from 09-ui-expensive.md.
-Update src/theme.ts to match the preset colors.
-Keep all other rules (spacing scale, core components, no hardcoded values) strict.
-```
-
-You can still override the single primary color if needed. Never invent extra accent colors outside the semantic set.
+---
 
 ## Prompt pattern (use every time)
 
-When asking the AI to build or change a screen:
+When building or updating a screen:
 
 ```
 Build the [ScreenName] screen.
 
 Rules (strict):
-- Use only tokens from src/theme.ts
+- Use only tokens from src/constants/theme.ts
 - Compose only from existing components in src/components/ui/*
 - Never hardcode colors, padding, margin, fontSize, or borderRadius
-- Follow the spacing/radius/typography scales exactly
-- Make it clean, modern, native-feeling, and expensive-looking
-- Proper safe area, loading, empty, and error states
+- Ensure light and dark mode token parity and check ink contrast
+- Exactly ONE dominant primary CTA button (height >= 56px)
+- Follow the spacing, radius, and typography scales exactly
+- Include proper safe area, loading, empty, and error states
 ```
 
-If using a preset:
-```
-Use the [Preset Name] preset. Still follow all strict rules above.
-```
+---
 
-## Good vs Risky change requests
+## What "Expensive" Actually Looks Like
 
-How you ask for changes decides whether the UI stays pretty or starts looking random again.
+- **Consistent vertical rhythm:** Sections spaced by `Spacing.lg` (24px) or `Spacing.xl` (32px), elements within sections by `Spacing.sm` (8px) or `Spacing.md` (12px).
+- **Clear visual hierarchy:** Big bold headline, subtle secondary label, one prominent CTA button.
+- **Calm color palette:** One brand color + clean neutrals; no competing color noise.
+- **Thoughtful empty states:** A welcoming icon circle, clear guidance, and a direct button to start.
+- **Instant tactile feedback:** Every press has a visible response.
+- **No clutter:** Breathing room around cards and text.
 
-### Good requests (keeps quality)
-These stay inside the system:
-
-- “Make the primary button larger and add more padding using the theme spacing”
-- “Change the primary color to a soft medical blue and update the theme”
-- “Add an empty state using the EmptyState component”
-- “Make the list items more compact but still use the spacing scale”
-- “Increase vertical spacing between sections using theme.spacing.lg”
-- “Switch to the Healthcare preset and keep everything else the same”
-
-### Risky requests (can break the look)
-These push the AI to invent new styles:
-
-- “Make it look more creative / fancy / unique”
-- “Add some gradients and nice shadows everywhere”
-- “Just redesign this screen however you want”
-- “Make it pop more” / “make it cooler”
-- “Try a completely different style on this screen only”
-
-### When you must make a risky-sounding change
-Always append this sentence:
-
-```
-Still follow 09-ui-expensive.md strictly. Use only theme tokens and existing components. Do not invent new colors, spacing values, or one-off styles.
-```
-
-## Real limitations (be honest)
-
-This skill strongly improves consistency, but it is not magic:
-
-- If core components are never created, the AI will invent new styles again.
-- If you keep overriding the theme with one-off values, consistency dies.
-- Very unique or highly branded designs still need human taste and review.
-- Different app categories work well with presets, but final polish still needs a real-device check.
-- The skill reduces the “AI look” a lot — it does not guarantee every screen is perfect without review.
-
-Always test on the real phone (using the rest of this skill’s USB + logging loop).
-
-## What “expensive” actually looks like
-
-- Consistent vertical rhythm  
-- Clear visual hierarchy (size + weight + color)  
-- Calm color palette (1 primary + neutrals)  
-- Good empty states (not just blank screens)  
-- Subtle feedback on press  
-- No clutter  
-- Feels like it belongs on a high-end phone
+---
 
 ## When to update this guide
 
-After any UI that still looks AI-generated or cheap:
-- Add the missing rule here (generalized)
-- Promote repeated pain into the theme or core components
-- Add a short lesson to `08-mistakes.md` section if useful
-
-Keep this file free of app-specific names or features.
+After any UI pass on a real phone:
+- If a screen looks cheap or AI-generated, identify the broken constraint and add the generalized rule here.
+- If dark mode produces invisible text, enforce the Ink Contrast Rule.
+- If multiple screens recreate similar layouts, promote that layout into the 8 core UI components.
+- Record any anti-pattern as a short lesson in `08-mistakes.md`.

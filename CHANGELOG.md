@@ -1,12 +1,16 @@
-# Changelog
+﻿# Changelog
 
-All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, …). Scheme: MAJOR = kit-interface or file-contract change (equipped apps must adapt), MINOR = new lesson/guide/template (drop-in), PATCH = wording/fix with no behavior change.
+All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦). Scheme: MAJOR = kit-interface or file-contract change (equipped apps must adapt), MINOR = new lesson/guide/template (drop-in), PATCH = wording/fix with no behavior change.
 
 ## Unreleased
 
-- Strengthen `SKILL.md`: short triggers (“follow the skill”), auto-routing table, self-activation description, and “skill was updated” protocol.
-- README: “Just say this” section so users need not name individual files.
-- Add “After V1” section + prompt to `10-mvp-speed-and-feel.md`.
-- Add `10-mvp-speed-and-feel.md` (idea→V1, onboarding, motion, screenshots).
+- 09-ui-expensive: updated with full mobile design system rules (light/dark token parity, dark-mode ink contrast rule, the Essential 8 core UI components, single dominant CTA focus, touch targets, and zero-hardcoded-color rule).
+
+- Launcher: fall back to plain `MainActivity` launch when the `exp+slug` deep link is unresolvable (plain run APKs register only the app scheme); lesson 56 + `07` row.
+
+- Strengthen `SKILL.md`: short triggers (â€œfollow the skillâ€), auto-routing table, self-activation description, and â€œskill was updatedâ€ protocol.
+- README: â€œJust say thisâ€ section so users need not name individual files.
+- Add â€œAfter V1â€ section + prompt to `10-mvp-speed-and-feel.md`.
+- Add `10-mvp-speed-and-feel.md` (ideaâ†’V1, onboarding, motion, screenshots).
 - Add `09-ui-expensive.md` (tokens, components, presets, good vs risky changes).
-- Initial skill: 01–08 + kit + mistakes + evolution protocol.
+- Initial skill: 01â€“08 + kit + mistakes + evolution protocol.

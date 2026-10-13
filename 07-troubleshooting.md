@@ -17,5 +17,6 @@
 | Permission/sensor error | Native permission not granted | Grant in prompt or Settings → Apps → Permissions |
 | Build fails `:module:compileDebugKotlin` + `Unresolved reference` | New Kotlin never compiled | Send `e: file:///...` lines to AI; verify vs `android.jar` (`javap`) |
 | Stale bundle (edits don't appear, logs show old code) | Metro watch mode off (`CI=1`) or wedged Metro | Kill Metro, restart WITHOUT `CI=1`, verify fresh serve |
+| Launcher says app did not start (`unable to resolve Intent ... expo-development-client`) | Build registers only the app scheme (plain run APK), `exp+slug` unresolvable | Launcher falls back to `am start -n <pkg>/.MainActivity`; client reopens last project |
 
 Escape hatch: restart PC → plug → start `.bat`. Clears zombies/ports/daemons.

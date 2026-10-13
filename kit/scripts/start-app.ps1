@@ -116,6 +116,15 @@ Start-Sleep -Milliseconds 800
 Start-Sleep -Seconds 3
 $appPid = (& $adb shell pidof $appPackage)
 if (-not $appPid) {
+  # Deep-link scheme (exp+slug) may not exist on this build — a plain
+  # run APK only registers the app scheme. Fall back to a plain launch;
+  # the client reopens its last project automatically.
+  Write-Host '    Deep link unresolved - falling back to plain launch...' -ForegroundColor Yellow
+  & $adb shell am start -n "$appPackage/.MainActivity" | Out-Null
+  Start-Sleep -Seconds 5
+  $appPid = (& $adb shell pidof $appPackage)
+}
+if (-not $appPid) {
   Write-Bad 'App process did not start. Was dev-build APK installed? Run: npx expo run:android (once)'
   End-Script
 }
