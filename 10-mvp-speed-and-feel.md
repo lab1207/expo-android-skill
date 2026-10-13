@@ -233,6 +233,22 @@ You do not need growth hacks for V1. You need a clear reason to return.
 
 ---
 
+## The Build-Done Loop (Capture → Learn → Build → UI → Prove → Repeat)
+
+One flow at a time, in a loop, until the app is done. Never two flows at once (one unit: view → code → `tsc` → verify → log).
+
+1. **Capture** – install same-category apps; walk 1-by-1; 4 Core Moments each into `benchmarks/<flow>/`.
+2. **Learn** – plain-English notes: steps, state machine, edge cases, trust touches. REA deep-dive (§5) only if screens can't answer it.
+3. **Build** – implement the flow's feature with 100% own code.
+4. **UI** – dress it per `09`: tokens only, ink check in light + dark, one dominant CTA (≥56px), touch targets, pressed/loading states.
+5. **Prove** – test on hardware per `06`: logs prove the flow, dump per step, screenshots keepers only, RESULT.md entry. Proof captured at every stage.
+6. **Fix** – UI mistakes / wrong behaviors found → fix → re-verify → 3-line lesson to `08`.
+7. **Repeat** – next flow. When every flow passes step 5 with proof, say **"app done"** + write the RESULT.md summary.
+
+**Done checklist (all must hold):** core loop works end-to-end on hardware · onboarding completable/skippable · empty/loading/error states exist · logs prove every flow · look consistent in light + dark.
+
+---
+
 ## After V1 (v2, v10, v30…)
 
 The strict screen-count limits are for shipping the first version. After V1 ships, those limits relax. The quality system does **not** relax.
