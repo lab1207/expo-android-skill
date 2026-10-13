@@ -4,6 +4,8 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 10-mvp-speed-and-feel + README: integrated Clean-Room Competitive Deconstruction (REA pattern) for legally and cleanly extracting features from competitor apps and target APKs.
+
 - 09-ui-expensive + AI_PROMPT: established Autonomous UI/UX Protocol for backend developers (AI takes 100% design ownership, automatic data-to-UI mapping engine, and zero design overhead for developers).
 
 - 09-ui-expensive: added Android vs iOS platform ergonomics (Material You vs Apple HIG, edge-to-edge navigation insets, back gestures, haptic feedback, and cross-platform parity without code sprawl).

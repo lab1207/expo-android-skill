@@ -4,13 +4,13 @@
 
 ### Plug the phone in. Run two scripts. Ship world-class V1 apps without getting stuck on UI.
 
-**Hardware USB loop • World-Class UI/UX Engine • Zero-Guesswork Design • Idea-to-V1 Speed**
+**Hardware USB loop • World-Class UI/UX Engine • Zero-Guesswork Design • Clean-Room REA Deconstruction**
 
 [![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#use-as-an-agent-skill)
 [![universal](https://img.shields.io/badge/architecture-universal--apps-success?style=flat-square)](#universal-design-system-for-any-app)
 [![platform](https://img.shields.io/badge/platform-Expo%20%7C%20React%20Native-000000?style=flat-square)](#what-is-this)
 
-[Quick Start](#quick-start) • [Just Say This](#just-say-this) • [UI/UX Engine](#world-class-uiux-engine) • [File Map](#file-map)
+[Quick Start](#quick-start) • [Just Say This](#just-say-this) • [UI/UX Engine](#world-class-uiux-engine-09) • [Clean-Room REA Pattern](#clean-room-competitive-deconstruction-rea-pattern) • [File Map](#file-map)
 
 </div>
 
@@ -34,7 +34,7 @@ Skill was updated — use the latest expo-android-skill
 
 The agent will read `SKILL.md` / `AI_PROMPT.md` and **auto-route** to the right guide based on your immediate need:
 - Designing screens / UI layout / colors → `09-ui-expensive.md`
-- Scope, onboarding, motion, V1 speed → `10-mvp-speed-and-feel.md`
+- Scope, onboarding, motion, competitor deconstruction → `10-mvp-speed-and-feel.md`
 - USB connection, logs, hardware testing → `02-daily-loop.md` / `05-logging-rule.md` / `06-agent-testing.md`
 - Crashes, stale bundles, white screens → `07-troubleshooting.md` / `08-mistakes.md`
 - Brand new app bootstrap → `04-new-app-checklist.md`
@@ -62,27 +62,33 @@ When building frontends, developers struggle with: *"Where does this button go? 
 
 `09-ui-expensive.md` solves this with a zero-guesswork, universal system:
 
-### 1. The Zero-Guesswork 3-Step Reference Workflow
+### 1. The Autonomous UI Protocol (Zero Design Overhead for Developers)
+The developer provides backend logic and data models. The AI agent assumes **100% ownership of visual design**:
+- Never asks the developer to choose colors, padding, or button placement.
+- Automatically maps arrays to grouped `<Card>` list rows, async calls to progress spinners, and errors to friendly inline cards.
+- Guarantees top 1% visual quality by default.
+
+### 2. The Zero-Guesswork 3-Step Reference Workflow
 Never design from a blank canvas or concept art. Use real production references:
 - **Refero.design:** High-resolution production screens searchable by pattern (*Paywall*, *History*, *Empty State*, *Onboarding*).
 - **Screenlane / Appshot:** Free mobile app flows categorized by real user tasks.
 - **Play Store / App Store (Direct & Free):** Study top 2 category leaders directly on real hardware.
 
-### 2. The 4-Box Mobile Screen Anatomy
+### 3. The 4-Box Mobile Screen Anatomy
 Every screen in every app decomposes into 4 predictable zones:
-```
-┌──────────────────────────────────────────────┐
-│ 1. HEADER (Top Bar)                          │ → Title, Back nav, Profile / Settings
-├──────────────────────────────────────────────┤
-│ 2. CORE CARD (Above the Fold)                │ → Live status, primary value proposition
-├──────────────────────────────────────────────┤
-│ 3. CONTENT BODY (Scrollable)                 │ → Grouped <Card> and <ListItem> records
-├──────────────────────────────────────────────┤
-│ 4. STICKY FOOTER (Bottom CTA)                │ → EXACTLY ONE primary button (≥56px)
-└──────────────────────────────────────────────┘
+```text
++------------------------------------------------------------+
+| 1. HEADER (Top Bar)        -> Title, Back nav, Profile     |
++------------------------------------------------------------+
+| 2. CORE CARD (Above Fold)  -> Live status, primary value   |
++------------------------------------------------------------+
+| 3. CONTENT BODY (Scroll)   -> Grouped Card & ListItem rows |
++------------------------------------------------------------+
+| 4. STICKY FOOTER (Bottom)  -> EXACTLY ONE primary button   |
++------------------------------------------------------------+
 ```
 
-### 3. The Essential 8 UI Primitives
+### 4. The Essential 8 UI Primitives
 Never write ad-hoc styled Views. Every screen composes from these 8 primitives in `src/components/ui/`:
 - `Card` (surface, sunken, primary, danger, amber, success tones)
 - `ListItem` (touch height ≥ 48px, title, subtitle, icon, chevron)
@@ -93,10 +99,20 @@ Never write ad-hoc styled Views. Every screen composes from these 8 primitives i
 - `EmptyState` (welcoming icon circle, title, description, primary CTA)
 - `IconCircle` (soft-tinted circular icon container)
 
-### 4. Dual-Theme Parity & The Ink Contrast Rule
+### 5. Dual-Theme Parity & The Ink Contrast Rule
 - **Dual-Theme Parity:** Identical token keys for both `light` and `dark` modes in `src/constants/theme.ts`.
 - **The Ink Rule:** On dynamic theme surfaces, use dynamic text (`theme.text`). On fixed-color containers (e.g. permanent white cards or dark toasts), **never** use dynamic theme text; use fixed-contrast ink (`#0F172A` on light, `#FFFFFF` on dark).
 - **60-30-10 Color Rule:** 60% Canvas, 30% Surfaces, 10% Brand Accent paired with matching soft tints (`primarySoft`, `successSoft`).
+- **Android vs iOS Native Ergonomics:** Edge-to-edge navigation insets, Android back gestures, and iOS safe areas / haptics (`expo-haptics`).
+
+---
+
+## Clean-Room Competitive Deconstruction (REA Pattern)
+
+When analyzing competitor features (or reference APKs / dumps):
+1. **Analyze User Journeys & State Machines:** Identify the exact step-by-step state machine (Pick → Validate → Progress → Receipt).
+2. **Strict Clean-Room Rule:** Never copy decompiled code, layouts, or assets (prevents legal and copyright liability).
+3. **Re-implement Cleanly:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own theme tokens and the Essential 8 Primitives.
 
 ---
 
@@ -105,7 +121,7 @@ Never write ad-hoc styled Views. Every screen composes from these 8 primitives i
 | File | Job |
 |---|---|
 | `SKILL.md` | Skill entry point, triggers, and auto-routing table |
-| `AI_PROMPT.md` | Full bootstrap instructions for a new AI session |
+| `AI_PROMPT.md` | Full bootstrap instructions for a new AI session (Autonomous UI Mode) |
 | `01-phone-setup.md` | USB debugging, developer options, and device prep |
 | `02-daily-loop.md` | Daily 30-second plug-and-test loop |
 | `03-rebuild-rules.md` | When you must rebuild vs when JS hot-reloads |
@@ -114,8 +130,8 @@ Never write ad-hoc styled Views. Every screen composes from these 8 primitives i
 | `06-agent-testing.md` | How AI agents test and verify on physical Android hardware |
 | `07-troubleshooting.md` | Quick symptom → fix matrix |
 | `08-mistakes.md` | Living archive of real production mistakes & rules |
-| `09-ui-expensive.md` | **World-Class UI/UX Engine**: tokens, 8 primitives, 4-box layout, reference workflow |
-| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, motion, onboarding, and post-V1 quality |
+| `09-ui-expensive.md` | **World-Class UI/UX Engine**: Autonomous UI Protocol, tokens, 8 primitives, 4-box layout |
+| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, motion, onboarding, and Clean-Room REA Deconstruction |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
 
