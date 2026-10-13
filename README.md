@@ -1,23 +1,24 @@
 <div align="center">
 
-# expo-android-skill — Reusable Expo+Android Process Kit
+# expo-android-skill — Reusable Expo Android & UI/UX Process Kit
 
-### Plug the phone in. Run two scripts. Ship V1 without getting stuck on UI.
+### Plug the phone in. Run two scripts. Ship world-class V1 apps without getting stuck on UI.
 
-**Covers hardware testing, expensive-looking UI, onboarding, motion, and idea→V1 speed.**
+**Hardware USB loop • World-Class UI/UX Engine • Zero-Guesswork Design • Idea-to-V1 Speed**
 
 [![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#use-as-an-agent-skill)
-[![private](https://img.shields.io/badge/access-private-lightgrey?style=flat-square)](#maintained-in-its-own-repo)
+[![universal](https://img.shields.io/badge/architecture-universal--apps-success?style=flat-square)](#universal-design-system-for-any-app)
+[![platform](https://img.shields.io/badge/platform-Expo%20%7C%20React%20Native-000000?style=flat-square)](#what-is-this)
 
-[Quick start](#quick-start) · [Just say this](#just-say-this) · [Files](#files)
+[Quick Start](#quick-start) • [Just Say This](#just-say-this) • [UI/UX Engine](#world-class-uiux-engine) • [File Map](#file-map)
 
 </div>
 
 ---
 
-## Just say this
+## Just Say This
 
-You do **not** need to name every file. Any of these is enough when the skill is attached/installed:
+You do **not** need to memorize or name individual files. Any of these commands activates the skill and auto-routes the AI agent:
 
 ```text
 Follow expo-android-skill
@@ -31,44 +32,103 @@ Use expo-android-skill
 Skill was updated — use the latest expo-android-skill
 ```
 
-The agent should read `SKILL.md` / `AI_PROMPT.md` and **auto-route** to the right guide (UI → 09, V1 scope → 10, phone/logs → 02/06/07, etc.).
+The agent will read `SKILL.md` / `AI_PROMPT.md` and **auto-route** to the right guide based on your immediate need:
+- Designing screens / UI layout / colors → `09-ui-expensive.md`
+- Scope, onboarding, motion, V1 speed → `10-mvp-speed-and-feel.md`
+- USB connection, logs, hardware testing → `02-daily-loop.md` / `05-logging-rule.md` / `06-agent-testing.md`
+- Crashes, stale bundles, white screens → `07-troubleshooting.md` / `08-mistakes.md`
+- Brand new app bootstrap → `04-new-app-checklist.md`
 
-## Quick start
+---
 
-> Share this whole folder with any AI when starting or continuing an Expo Android app.
-> Prefer: attach folder → say `Follow expo-android-skill`.
+## Quick Start
 
-## Use as an agent skill
+> **Attach this repository (or link via `~/.agents/skills/`) to any AI agent session when starting or continuing an Expo Android app.**
+> Simply say: `Follow expo-android-skill`.
 
-`SKILL.md` has `name` + `description` frontmatter so agents can discover and self-activate. Routing table lives in `SKILL.md`. Full bootstrap lives in `AI_PROMPT.md`.
+---
 
 ## What is this?
 
-Process + scripts to build/test any Expo Android app on real hardware over USB, keep UI consistent for free, and finish V1 without drowning in screens/animations. Quality rules stay useful after V1.
+A battle-tested production process kit and automation suite for building Expo Android apps on real hardware over USB. It solves the two biggest bottlenecks mobile developers face:
+1. **The Hardware Dev Loop:** Fast iteration over USB, automatic log filtering, clean rebuild rules, and hardware crash diagnosis.
+2. **The Frontend Design Problem:** Eliminating decision fatigue so backend-minded developers can build clean, tactile, world-class mobile UIs for **any app on the planet** without paying for design subscriptions or guessing where features belong.
 
-## Files
+---
+
+## World-Class UI/UX Engine (09)
+
+When building frontends, developers struggle with: *"Where does this button go? What layout works? How do I make this look expensive instead of generic AI?"*
+
+`09-ui-expensive.md` solves this with a zero-guesswork, universal system:
+
+### 1. The Zero-Guesswork 3-Step Reference Workflow
+Never design from a blank canvas or concept art. Use real production references:
+- **Refero.design:** High-resolution production screens searchable by pattern (*Paywall*, *History*, *Empty State*, *Onboarding*).
+- **Screenlane / Appshot:** Free mobile app flows categorized by real user tasks.
+- **Play Store / App Store (Direct & Free):** Study top 2 category leaders directly on real hardware.
+
+### 2. The 4-Box Mobile Screen Anatomy
+Every screen in every app decomposes into 4 predictable zones:
+```
+┌──────────────────────────────────────────────┐
+│ 1. HEADER (Top Bar)                          │ → Title, Back nav, Profile / Settings
+├──────────────────────────────────────────────┤
+│ 2. CORE CARD (Above the Fold)                │ → Live status, primary value proposition
+├──────────────────────────────────────────────┤
+│ 3. CONTENT BODY (Scrollable)                 │ → Grouped <Card> and <ListItem> records
+├──────────────────────────────────────────────┤
+│ 4. STICKY FOOTER (Bottom CTA)                │ → EXACTLY ONE primary button (≥56px)
+└──────────────────────────────────────────────┘
+```
+
+### 3. The Essential 8 UI Primitives
+Never write ad-hoc styled Views. Every screen composes from these 8 primitives in `src/components/ui/`:
+- `Card` (surface, sunken, primary, danger, amber, success tones)
+- `ListItem` (touch height ≥ 48px, title, subtitle, icon, chevron)
+- `SectionHeader` (title + optional "See all" or count pill)
+- `ScreenHeader` (navigation back bar, title, right action)
+- `Pill` / `Badge` (status indicator with semantic tones)
+- `Divider` (1px hairline separator)
+- `EmptyState` (welcoming icon circle, title, description, primary CTA)
+- `IconCircle` (soft-tinted circular icon container)
+
+### 4. Dual-Theme Parity & The Ink Contrast Rule
+- **Dual-Theme Parity:** Identical token keys for both `light` and `dark` modes in `src/constants/theme.ts`.
+- **The Ink Rule:** On dynamic theme surfaces, use dynamic text (`theme.text`). On fixed-color containers (e.g. permanent white cards or dark toasts), **never** use dynamic theme text; use fixed-contrast ink (`#0F172A` on light, `#FFFFFF` on dark).
+- **60-30-10 Color Rule:** 60% Canvas, 30% Surfaces, 10% Brand Accent paired with matching soft tints (`primarySoft`, `successSoft`).
+
+---
+
+## File Map
 
 | File | Job |
 |---|---|
-| `AI_PROMPT.md` | Full bootstrap for a new AI session |
-| `01`–`08` | Phone, daily loop, rebuilds, checklist, logging, testing, troubleshooting, mistakes |
-| `09-ui-expensive.md` | Theme, components, presets, good vs risky changes |
-| `10-mvp-speed-and-feel.md` | Idea→V1, onboarding, motion, screenshots, After V1 |
-| `SKILL.md` | Triggers, auto-routing, evolution protocol |
-| `CHANGELOG.md` | What changed (use when skill was updated) |
-| `kit/` | Launcher, log watcher, logger templates |
+| `SKILL.md` | Skill entry point, triggers, and auto-routing table |
+| `AI_PROMPT.md` | Full bootstrap instructions for a new AI session |
+| `01-phone-setup.md` | USB debugging, developer options, and device prep |
+| `02-daily-loop.md` | Daily 30-second plug-and-test loop |
+| `03-rebuild-rules.md` | When you must rebuild vs when JS hot-reloads |
+| `04-new-app-checklist.md` | 15–20 min bootstrap for ANY brand new app |
+| `05-logging-rule.md` | Zero blind testing — strict `[AppName]` logging contract |
+| `06-agent-testing.md` | How AI agents test and verify on physical Android hardware |
+| `07-troubleshooting.md` | Quick symptom → fix matrix |
+| `08-mistakes.md` | Living archive of real production mistakes & rules |
+| `09-ui-expensive.md` | **World-Class UI/UX Engine**: tokens, 8 primitives, 4-box layout, reference workflow |
+| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, motion, onboarding, and post-V1 quality |
+| `CHANGELOG.md` | Version history and evolution log |
+| `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
 
-## Maintained in its own repo
+---
 
-Private `lab1207/expo-android-skill`. Apps consume the skill; they do not fork it.
+## Non-Negotiable Rules
 
-## Rules (non-negotiable)
-
-1. Versioned Expo docs only.
-2. Agent never runs `npx expo run:android` — user does.
-3. Never hand-start Metro.
-4. Never hand-pin `expo-*` versions.
-5. If it isn’t logged `[AppName]`, you’re testing blind.
-6. Never continue on silent failure.
-7. UI = theme tokens + core components (`09`).
-8. V1 = core loop first (`10`); after V1 keep `09` + testing.
+1. **Versioned Expo docs only:** Always read exact version docs (`https://docs.expo.dev/versions/vX.Y.Z/`) matching the project's SDK.
+2. **Agent never runs native rebuilds:** User runs `npx expo run:android` in their own shell; agent handles JS, config, and script logic.
+3. **Never hand-start Metro:** Always launch via kit scripts (`kit/scripts/start-app.ps1` or `.bat`).
+4. **Never hand-pin `expo-*` versions:** Use `npx expo install` to keep SDK compatibility intact.
+5. **If it isn't logged `[AppName]`, you're testing blind:** Log all user actions, state transitions, and API errors.
+6. **Never continue on silent failure:** Fail fast with visible user feedback.
+7. **UI = theme tokens + 8 core primitives:** Zero hardcoded colors, spacing, or ad-hoc boxes outside `src/constants/theme.ts`.
+8. **One dominant CTA per screen:** Keep visual hierarchy unmistakable; primary CTA buttons ≥ 56px height.
+9. **Universal across apps:** Keep process generic. App-specific stories stay in that app's `Snapshot.md` / `PROGRESS.md`.
