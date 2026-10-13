@@ -4,6 +4,7 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 10-mvp-speed-and-feel + SKILL: optional REA deep-dive (§5) for unanswered how-it-works questions — device lane over existing adb, APK lane needs headless JADX + JDK, decompiled output never pasted (notes → clean-room rebuild), lawful use only.
 - 10-mvp-speed-and-feel + SKILL: Benchmark & Beat now covers existing apps per-flow (pick one weak flow, benchmark 2–3 apps for just that flow, rebuild only those screens; After V1 rules unchanged).
 - 10-mvp-speed-and-feel + SKILL + 04 + AI_PROMPT + README: "I want to build [X]" now auto-runs Benchmark & Beat (install 3–4 same-category apps, walk 1-by-1 into `benchmarks/`, synthesize best-of-3 into features + design). Clean-room hardened: same direction OK, 100% own code, never the same app — always better/faster/cleaner. Benchmark mandatory for every new app in Speed Workflow + 04.
 - 10-mvp-speed-and-feel + README: integrated Clean-Room Competitive Deconstruction (REA pattern) for legally and cleanly extracting features from competitor apps and target APKs.

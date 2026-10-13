@@ -58,6 +58,18 @@ Never copy an entire app blindly. Competitors often have bad habits (spammy ads,
 - **Map to the Essential 8 Primitives:** Rebuild the synthesized flow in your Expo project using `src/constants/theme.ts` tokens and `src/components/ui/` primitives (`Card`, `ListItem`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`, `Button`).
 - **Result:** You ship an app that is noticeably faster, cleaner, and higher-polish than any of the 3 competitors.
 
+### 5. Optional Deep-Dive With REA ("How Does It Work Under the Hood")
+Screenshots answer what it looks like — not how it works. When the 4 Core Moments leave open questions (exact steps, quota/limit logic, edge cases, error paths), use REA (`https://github.com/morluto/rea`) for evidence-backed answers:
+- **Prerequisites:** Node 22.19+ / 24.11+, `npx rea-agents setup` to register its MCP server + instructions (restart agent after). Device lane needs only adb (already required by this skill); APK-decompile lane additionally needs headless JADX + full JDK.
+- **Device lane (no extra setup):** packages, UI dumps, screen captures, APK pulls over the skill's existing adb loop.
+- **APK lane:** manifest, classes, decompiled methods + references → agent writes plain-English notes only.
+- **Hard rule:** decompiled output is never pasted into the repo (see `08` lesson 54). Notes → clean-room rebuild with theme tokens + 8 primitives. Lawful use only: analyze apps you installed / are authorized to examine.
+- **Prompt pattern:**
+```
+Using REA, explain how [feature] works in [app]: exact steps, edge cases, limit logic.
+Return evidence + unknowns as plain-English notes. No code in my repo — I rebuild from the notes.
+```
+
 ### Prompt to Trigger This
 ```
 Benchmark 3–4 competitor apps on the Play Store for [Feature/App Name].
