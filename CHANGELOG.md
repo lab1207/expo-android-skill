@@ -4,6 +4,7 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 10-mvp-speed-and-feel + SKILL + 04 + AI_PROMPT + README: "I want to build [X]" now auto-runs Benchmark & Beat (install 3–4 same-category apps, walk 1-by-1 into `benchmarks/`, synthesize best-of-3 into features + design). Clean-room hardened: same direction OK, 100% own code, never the same app — always better/faster/cleaner. Benchmark mandatory for every new app in Speed Workflow + 04.
 - 10-mvp-speed-and-feel + README: integrated Clean-Room Competitive Deconstruction (REA pattern) for legally and cleanly extracting features from competitor apps and target APKs.
 
 - 09-ui-expensive + AI_PROMPT: established Autonomous UI/UX Protocol for backend developers (AI takes 100% design ownership, automatic data-to-UI mapping engine, and zero design overhead for developers).

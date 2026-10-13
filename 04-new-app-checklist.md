@@ -15,13 +15,13 @@ Steps:
 2. **Identity in `app.json`**: `expo.slug`, `expo.android.package` (e.g. `com.myapp.app`). Launcher reads these — no script edits.
 3. **Copy kit in**: `kit/scripts/` → `MyApp/scripts/`, rename `.bat` files (e.g. `start-myapp.bat`), add `src/logger.ts` with new prefix (e.g. `[MyApp]`).
 4. **Set `$NativeTag`** top of `watch-logs.ps1` to native module TAG. No native module yet? Leave it — JS logs still work.
-5. **`.gitignore`**: add `metro.log`, `testing/` (raw evidence never committed).
+5. **`.gitignore`**: add `metro.log`, `testing/`, `benchmarks/` (raw captures stay local).
 6. **Wire logging from minute one** (see 05): every screen/action/state via `log()`/`logError()`.
-7. **UI foundation (mandatory for ANY app — see 09-ui-expensive.md)**:  
-   - Pick 1 Anchor App reference from Refero.design, Screenlane/Appshot, or Play Store (never guess or design from a blank canvas).  
+7. **UI foundation & Benchmark (mandatory for ANY app — see 09 & 10)**. Trigger: user saying *"I want to build [X]"* starts here automatically:  
+   - Install 3–4 free apps from the same Play Store category; walk them 1-by-1 into `benchmarks/<app-name>/` folders (never guess or design from a blank canvas).  
    - Create `src/constants/theme.ts` with parallel `light` and `dark` tokens from 09.  
    - Scaffold the Essential 8 Primitives in `src/components/ui/` (`Card`, `ListItem`, `SectionHeader`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`).  
-   - From this point every screen must compose from these 8 primitives + theme tokens using the 4-Box screen anatomy. Zero hardcoded colors.
+   - Synthesize the best-of-3 flow into features + design using the 4-Box screen anatomy — own code only, better than the originals. Zero hardcoded colors.
 8. **First build** (you, own PowerShell): `npx expo install --check` → `npx expo run:android` → rebuild ritual (expect white screen → run start `.bat`).
 9. **Daily loop**: plug → start `.bat` + watch `.bat` → tap with logs visible.
 

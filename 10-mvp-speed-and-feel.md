@@ -14,6 +14,58 @@ Rule: **Ship the core loop first. Pretty comes second. Fancy comes never (for V1
 
 ---
 
+## The "Benchmark & Beat" Engine (3–4 Competitor Apps → Clean Synthesis)
+
+Never design from an empty void. **Auto-trigger:** when the developer says *"I want to build [X]"* / *"I wanted to build this app"* / *"Benchmark competitor apps for [X]"*, the agent runs this flow automatically — do not wait for a separate benchmark command. Purpose: same-category inspiration that builds the new app faster, with 100% own code and a better design than any single original.
+
+### 1. Dedicated Benchmark Folder Organization
+Every benchmarked app gets its own separate folder inside the project repo under `benchmarks/`:
+
+```text
+benchmarks/
+├── <competitor-1-slug>/
+│   ├── 01-onboarding.png
+│   ├── 02-core-action.png
+│   ├── 03-processing.png
+│   └── 04-success-receipt.png
+├── <competitor-2-slug>/
+│   ├── 01-entry.png
+│   ├── 02-picker.png
+│   └── 03-result.png
+└── <competitor-3-slug>/
+    ├── ...
+```
+Keep raw video walkthroughs or numbered screenshots in each separate folder. This preserves reference evidence for both developer and agent.
+
+### 2. Walk Through the 3–4 Apps 1-by-1
+Install 3–4 free apps from the same Play Store category on the test phone. Walk them strictly 1-by-1 (finish all 4 moments for app 1 before opening app 2). For each, capture the **4 Core Moments**:
+1. **Entry / Onboarding:** How do they introduce the value in the first 10 seconds?
+2. **Core Action:** What is their primary input mechanism (picker, camera, scan, form)?
+3. **Processing / Mid-State:** What reassurance and progress feedback do they display?
+4. **Success / Receipt:** What is the payoff screen (share, export, download, save)?
+
+### 3. The "Best-of-3" Synthesis Matrix
+Never copy an entire app blindly. Competitors often have bad habits (spammy ads, messy clutter, too many upsells). Filter them:
+- Take the cleanest onboarding from **App 1**.
+- Take the fastest core interaction from **App 2**.
+- Take the most reassuring receipt screen from **App 3**.
+- **Remove all visual clutter:** Strip out popups, interstitial banners, and bloated settings.
+
+### 4. Clean-Room Implementation in Your Code
+- **Same direction, own code — no copy:** studying a design direction is fine; copying is not. Never reuse decompiled code, layouts, assets, images, or text (same rule applies to reference APKs/dumps — plain-English notes only, then close them and rebuild from the notes). Interaction flows cannot be copyrighted; implementation is 100% original.
+- **Never the same app — always better:** do not clone one competitor. Synthesize the best moments into a different app with your own brand, words, colors, and theme: faster core loop, cleaner layout, fewer upsells/popups.
+- **Map to the Essential 8 Primitives:** Rebuild the synthesized flow in your Expo project using `src/constants/theme.ts` tokens and `src/components/ui/` primitives (`Card`, `ListItem`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`, `Button`).
+- **Result:** You ship an app that is noticeably faster, cleaner, and higher-polish than any of the 3 competitors.
+
+### Prompt to Trigger This
+```
+Benchmark 3–4 competitor apps on the Play Store for [Feature/App Name].
+Capture their flows 1-by-1 into separate folders under benchmarks/<app-name>/.
+Synthesize the best-of-3 flow into our app using expo-android-skill tokens and components.
+```
+
+---
+
 ## Idea → V1 Rules (Non-Negotiable)
 
 1. **One job only**  
@@ -134,23 +186,6 @@ Stay inside V1 scope. Do not add new features.
 
 ---
 
-## Competitive Feature Analysis & Clean-Room Deconstruction (The REA Pattern)
-
-When analyzing competitor apps (or reference APKs / dumps like in `rea-target/`):
-
-### 1. What to Extract (The 4 Functional Clues)
-- **State Machine:** What are the exact steps? (e.g. Pick file → Validate → Upload progress → Conversion spinner → Receipt screen).
-- **Edge Cases Handled:** What happens if the network drops? What does the quota limit screen say? How are batch files counted?
-- **User Trust Touchpoints:** What reassurances do they show? (e.g. "Files deleted after 2 hours", "Encrypted connection").
-- **Asset / Dimension Reference:** Inspect layout hierarchy and icon metaphors.
-
-### 2. The Clean-Room Rule (Non-Negotiable)
-- **Never copy decompiled code, layouts, or assets.** Decompiled Java/Smali from commercial apps cannot be pasted into your project (violates copyright and creates legal liability).
-- **Clean-room translation:** Close the competitor app or APK. Write down the functional steps in plain English notes. Rebuild the entire feature from scratch in React Native / Expo using your own theme tokens and the Essential 8 Primitives.
-- **Your Brand & Voice:** Use your own terminology, brand identity, and color palette.
-
----
-
 ## Making the App Usable + Sticky (V1 Level)
 
 You do not need growth hacks for V1. You need a clear reason to return.
@@ -176,11 +211,12 @@ You do not need growth hacks for V1. You need a clear reason to return.
 1. Write the one-sentence job + core loop  
 2. Pick preset from `09-ui-expensive.md`  
 3. Create theme + 6–8 core components  
-4. Build only the screens required for the core loop + short onboarding  
-5. Test on real phone with the USB + logging loop  
-6. Fix only blockers  
-7. Ship V1  
-8. Only then improve look, animation, and extra screens
+4. Benchmark 3–4 same-category apps into `benchmarks/` (mandatory for every new app — skip only if the user explicitly says so), then synthesize best-of-3 into features + design  
+5. Build only the screens required for the core loop + short onboarding  
+6. Test on real phone with the USB + logging loop  
+7. Fix only blockers  
+8. Ship V1  
+9. Only then improve look, animation, and extra screens
 
 ---
 
@@ -204,7 +240,15 @@ The strict screen-count limits are for shipping the first version. After V1 ship
 
 ## Prompt Pack (Copy-Paste)
 
-**Start V1**
+**Start V1 with Benchmark & Beat**
+```
+We are building V1 for [App Idea].
+Install 3–4 same-category apps, walk them 1-by-1 into benchmarks/<app-name>/ folders.
+Synthesize the best-of-3 flow into our app using 09-ui-expensive.md + 10-mvp-speed-and-feel.md.
+Own code only, better design than the originals. Maximum 5–8 screens. Core loop first. No extra features.
+```
+
+**Start V1 (Direct)**
 ```
 We are building V1 only.
 One job: [sentence].
@@ -224,16 +268,6 @@ and real-device testing from the skill.
 ```
 Build 2–3 onboarding screens. Value first. Skip allowed. End in core action.
 Theme tokens + core components only.
-```
-
-**From Screenshot / Reference**
-```
-Reference only. Rebuild with our theme and components. Match intent, not pixels. Stay in V1 scope.
-```
-
-**Motion**
-```
-Add only necessary motion. Reanimated for interactive parts. Short. Reduced-motion safe.
 ```
 
 ---

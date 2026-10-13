@@ -32,6 +32,12 @@ Use expo-android-skill
 Skill was updated — use the latest expo-android-skill
 ```
 
+```text
+I want to build [app idea]
+```
+
+Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–4 same-category apps, walks them 1-by-1 into `benchmarks/` folders, synthesizes the best flow, then builds features + design with 100% own code.
+
 The agent will read `SKILL.md` / `AI_PROMPT.md` and **auto-route** to the right guide based on your immediate need:
 - Designing screens / UI layout / colors → `09-ui-expensive.md`
 - Scope, onboarding, motion, competitor deconstruction → `10-mvp-speed-and-feel.md`
@@ -109,10 +115,10 @@ Never write ad-hoc styled Views. Every screen composes from these 8 primitives i
 
 ## Clean-Room Competitive Deconstruction (REA Pattern)
 
-When analyzing competitor features (or reference APKs / dumps):
+When the developer says "I want to build [X]", the agent installs 3–4 free apps from the same category, walks them 1-by-1 capturing entry → core action → processing → success, then synthesizes the best moments into a better app. When analyzing competitor features (or reference APKs / dumps):
 1. **Analyze User Journeys & State Machines:** Identify the exact step-by-step state machine (Pick → Validate → Progress → Receipt).
-2. **Strict Clean-Room Rule:** Never copy decompiled code, layouts, or assets (prevents legal and copyright liability).
-3. **Re-implement Cleanly:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own theme tokens and the Essential 8 Primitives.
+2. **Strict Clean-Room Rule:** Same design direction is fine — copying is not. Never copy decompiled code, layouts, assets, images, or text (prevents legal and copyright liability). Implementation is 100% original.
+3. **Re-implement Cleanly & Better:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own theme tokens and the Essential 8 Primitives — faster core loop, cleaner layout, your own brand and words. Never ship the same app; ship a better one.
 
 ---
 
@@ -131,7 +137,7 @@ When analyzing competitor features (or reference APKs / dumps):
 | `07-troubleshooting.md` | Quick symptom → fix matrix |
 | `08-mistakes.md` | Living archive of real production mistakes & rules |
 | `09-ui-expensive.md` | **World-Class UI/UX Engine**: Autonomous UI Protocol, tokens, 8 primitives, 4-box layout |
-| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, motion, onboarding, and Clean-Room REA Deconstruction |
+| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, motion, onboarding, and Benchmark & Beat (install 3–4 apps, 1-by-1, clean-room synthesis) |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
 

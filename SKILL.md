@@ -1,11 +1,11 @@
 ---
 name: expo-android-skill
-description: Reusable process skill for any Expo Android app over USB. Covers phone setup, daily launch loop, rebuilds, logging, agent testing, troubleshooting, expensive-looking UI (theme tokens, components, presets), and idea-to-V1 speed (onboarding, motion, core loop, screenshot safety). Activate when the user mentions this skill by name, Expo Android, USB device testing, AI-looking UI, MVP scope, onboarding, or hardware debug. Prefer self-routing to the matching guide below instead of asking the user which file to open.
+description: Reusable process skill for any Expo Android app over USB. Covers phone setup, daily launch loop, rebuilds, logging, agent testing, troubleshooting, expensive-looking UI (theme tokens, components, presets), idea-to-V1 speed, and competitor benchmark deconstruction. Activate when the user mentions this skill by name, Expo Android, USB device testing, AI-looking UI, MVP scope, onboarding, competitor benchmarking, or hardware debug. Prefer self-routing to the matching guide below instead of asking the user which file to open.
 ---
 
 # SKILL.md — This folder IS a skill (living)
 
-> Activate on: “follow expo-android-skill”, “use the skill”, “follow the skill”, Expo Android + USB, UI looks AI/cheap, stuck on V1, onboarding, motion, screenshot rebuild, white screen, logs, rebuild issues.
+> Activate on: "follow expo-android-skill", "use the skill", "follow the skill", Expo Android + USB, UI looks AI/cheap, stuck on V1, onboarding, motion, screenshot rebuild, white screen, logs, rebuild issues, benchmark competitor apps.
 > After activation, route yourself to the right file. Do not force the user to name files.
 
 ## Short triggers (user can say only this)
@@ -16,6 +16,8 @@ Any of these means: load this skill and self-route.
 - `Use expo-android-skill`
 - `Follow the skill` / `Use the skill` (when this folder is the active skill)
 - `Skill was updated — use the latest expo-android-skill`
+- `Benchmark competitor apps for [app idea]`
+- `I want to build [app idea]` / `I wanted to build this app` (= auto-run Benchmark & Beat: install 3–4 same-category apps, walk 1-by-1, synthesize, then build)
 
 If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 
@@ -30,20 +32,21 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | How to test on hardware | `06-agent-testing.md` |
 | Something broken (symptom) | `07-troubleshooting.md` → `08-mistakes.md` |
 | UI looks cheap / AI-generated / colors / spacing | `09-ui-expensive.md` |
-| Too many screens / never finish V1 / onboarding / motion / screenshot “build this” | `10-mvp-speed-and-feel.md` |
+| Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" | `10-mvp-speed-and-feel.md` |
+| Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `10-mvp-speed-and-feel.md` |
 | Past V1, still want quality | `10` (After V1 section) + `09` |
 | Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |
 
-Do not ask “which file?” if the table already answers.
+Do not ask "which file?" if the table already answers.
 
 ## How to use
 
 1. On activate → read `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
-2. New app → equip via `04`, theme via `09`, V1 scope via `10`.
+2. New app → equip via `04`, benchmark 3–4 apps via `10`, theme via `09`, V1 scope via `10`.
 3. Stuck → `07` then `08`.
 4. After fix → add a short lesson to `08` (and update guides if the rule changed).
 
-## Updates (“skill has updates”)
+## Updates ("skill has updates")
 
 When the user says the skill was updated or to use the latest:
 
@@ -52,7 +55,7 @@ When the user says the skill was updated or to use the latest:
 3. Prefer new rules over memory from older chats.
 4. Confirm briefly: which guides changed, then continue with latest behavior.
 
-Pulling/cloning the repo is the user’s job. Once files on disk are new, “use updated skill” means re-read those files.
+Pulling/cloning the repo is the user's job. Once files on disk are new, "use updated skill" means re-read those files.
 
 ## How to add a lesson (2 min)
 
@@ -65,7 +68,7 @@ N. **Title (when).** What happened, generalized (no app names).
 
 Then:
 
-- Symptom→fix → also add a row to `07-troubleshooting.md`.
+- Symptom → fix → also add a row to `07-troubleshooting.md`.
 - Flow/UI/MVP rule change → update `02`/`03`/`04`/`09`/`10`.
 - Keep each lesson 3 lines max. Generalize: mechanism + rule, not app story.
 
@@ -82,12 +85,12 @@ Then:
 ## Review (per app, 5 min)
 
 - After ship: re-read 08 + 09 + 10, delete dupes, promote repeated pain into guides.
-- Never delete a lesson because “fixed in SDK” — mark `retired (SDK X)` with date.
-- Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app’s PROGRESS.md.
+- Never delete a lesson because "fixed in SDK" — mark `retired (SDK X)` with date.
+- Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app's PROGRESS.md.
 
 ## What NOT to put here
 
 - App features, screens, product decisions.
-- **HARD RULE — no names, no promotion.** No project/app names in files or commit messages. Write “the app”, never the real name.
+- **HARD RULE — no names, no promotion.** No project/app names in files or commit messages. Write "the app", never the real name.
 - Secrets, keystores, phone numbers, device serials.
-- Raw logs/screenshots (gitignored in that app’s `testing/`).
+- Raw logs/screenshots (gitignored in that app's `testing/` or `benchmarks/`).
