@@ -4,6 +4,7 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 08-mistakes: lesson 57 — context function identity in effect deps re-ran a long pipeline mid-flight and swallowed navigation (snapshot quota gates at mount, stable deps only).
 - 10-mvp-speed-and-feel + SKILL + AI_PROMPT: Build-Done Loop (capture → learn → build → UI → prove → repeat, one flow at a time, proof at every stage, "app done" checklist) — the closed loop from competitor capture to finished app.
 - 10-mvp-speed-and-feel + SKILL: optional REA deep-dive (§5) for unanswered how-it-works questions — device lane over existing adb, APK lane needs headless JADX + JDK, decompiled output never pasted (notes → clean-room rebuild), lawful use only.
 - 10-mvp-speed-and-feel + SKILL: Benchmark & Beat now covers existing apps per-flow (pick one weak flow, benchmark 2–3 apps for just that flow, rebuild only those screens; After V1 rules unchanged).
