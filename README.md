@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/skill-icon.svg" width="120" alt="expo-android-skill icon" />
+
 # expo-android-skill — Reusable Expo Android & UI/UX Process Kit
 
 ### Plug the phone in. Say what you want to build. Get a better app than the competition — with proof at every step.
