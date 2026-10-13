@@ -17,6 +17,7 @@ Rule: **Ship the core loop first. Pretty comes second. Fancy comes never (for V1
 ## The "Benchmark & Beat" Engine (3–4 Competitor Apps → Clean Synthesis)
 
 Never design from an empty void. **Auto-trigger:** when the developer says *"I want to build [X]"* / *"I wanted to build this app"* / *"Benchmark competitor apps for [X]"*, the agent runs this flow automatically — do not wait for a separate benchmark command. Purpose: same-category inspiration that builds the new app faster, with 100% own code and a better design than any single original.
+**Existing app:** same flow works per-flow — pick one weak screen/flow, benchmark 2–3 apps for just that flow, synthesize, rebuild only those screens (see After V1).
 
 ### 1. Dedicated Benchmark Folder Organization
 Every benchmarked app gets its own separate folder inside the project repo under `benchmarks/`:
@@ -229,6 +230,7 @@ The strict screen-count limits are for shipping the first version. After V1 ship
 - Clear motion only when it helps (same animation rules)
 - Real-device testing with the USB + logging loop
 - Screenshot = reference only, rebuild with tokens/components
+- Weak flows get the per-flow Benchmark & Beat (2–3 apps, one flow, best-of synthesis, rebuild only those screens)
 
 ### What Changes After V1
 - Screen count can grow

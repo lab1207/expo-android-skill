@@ -32,7 +32,7 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | How to test on hardware | `06-agent-testing.md` |
 | Something broken (symptom) | `07-troubleshooting.md` → `08-mistakes.md` |
 | UI looks cheap / AI-generated / colors / spacing | `09-ui-expensive.md` |
-| Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" | `10-mvp-speed-and-feel.md` |
+| Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `10-mvp-speed-and-feel.md` |
 | Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `10-mvp-speed-and-feel.md` |
 | Past V1, still want quality | `10` (After V1 section) + `09` |
 | Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |
