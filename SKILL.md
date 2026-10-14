@@ -36,6 +36,7 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `build/10-mvp-speed-and-feel.md` |
 | How does [feature] work inside [app]? | `build/10-mvp-speed-and-feel.md` (§5 REA full lane: device + APK + resources + captures, mandatory) |
 | Build loop / per-stage proof / when is the app done | `build/10-mvp-speed-and-feel.md` (Build-Done Loop) |
+| Outside design tools (roles + limits) | `design-inputs.md` |
 | Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `build/10-mvp-speed-and-feel.md` |
 | Past V1, still want quality | `build/10` (After V1 section) |
 | Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |

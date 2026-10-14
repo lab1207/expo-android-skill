@@ -162,6 +162,7 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 | `dev-loop/` | Daily USB rhythm: `02-daily-loop.md`, `03-rebuild-rules.md`, `05-logging-rule.md` |
 | `testing/` | Hardware proof + fixes: `06-agent-testing.md`, `07-troubleshooting.md`, `08-mistakes.md` |
 | `build/` | Idea → "app done": `10-mvp-speed-and-feel.md` (Benchmark & Beat, REA lane, Build-Done Loop) |
+| `design-inputs.md` | Outside design tools: roles + limits (loop method, audit method, docs diagrams, avatars, mascots) |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
 | `assets/` | Skill icon + shared images |
