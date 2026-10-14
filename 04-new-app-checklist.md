@@ -24,5 +24,6 @@ Steps:
    - Synthesize the best-of-3 flow into features + design using the 4-Box screen anatomy — own code only, better than the originals. Zero hardcoded colors.
 8. **First build** (you, own PowerShell): `npx expo install --check` → `npx expo run:android` → rebuild ritual (expect white screen → run start `.bat`).
 9. **Daily loop**: plug → start `.bat` + watch `.bat` → tap with logs visible.
+10. **Store assets (before any release):** adaptive launcher icon (Expo config, verify on device — never assume file type), feature graphic, short + full listing description in your own words, screenshots (reuse Build-Done proof keepers), privacy-policy URL, category + content rating. No competitor assets, images, or text reused — clean-room applies to the listing too.
 
 Requires: Expo app (`app.json` with slug + android package), dev build APK installed (`run:android` at least once). Expo Go won't work for native modules — dev build only.

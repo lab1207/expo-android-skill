@@ -26,6 +26,7 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | User need / symptom | Open first |
 |---------------------|------------|
 | New app / equip project | `AI_PROMPT.md` → `04-new-app-checklist.md` |
+| Store assets (logo, listing, screenshots) | `04-new-app-checklist.md` (step 10) |
 | Daily plug phone + test | `02-daily-loop.md` |
 | Rebuild / white screen / stale bundle | `03-rebuild-rules.md` + `07-troubleshooting.md` |
 | Logging missing / blind testing | `05-logging-rule.md` |
