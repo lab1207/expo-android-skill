@@ -4,6 +4,8 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- `design/11-screen-patterns.md`: solved blueprints for 7 screens (welcome, auth sheet, paywall, receipt, history, processing, settings) + copy formulas + taste audit — pick, fill with own data, prove. This is the fast-follow mechanism.
+- `build/10` §6: adversarial self-review gate — argue against your own screen in writing every round (3 specific cheapness judgments, fix or one-line justify each). Checklist-clean-but-ugly ships when the builder judges its own work.
 - `build/10` §6: refinement never launders copying (restyled copies stay derivative — clean-room is the only protection) + approved outside inputs only (DiceBear-class procedural assets, credited open-archive photos, commercially-free generated art).
 - `build/10` §6: generate → render → compare → refine loop (max 3 rounds) + generated-code ban (screenshot-to-code-style output is web-only and reuses screenshot assets — never paste into the repo).
 - MAJOR restructure: guides grouped into part-folders (`setup/`, `dev-loop/`, `testing/`, `design/`, `build/`, each with a README) — same files, same numbers, new paths. All references updated (SKILL router, AI_PROMPT, README map, in-guide links, `kit/` → `../kit/`). Re-read CHANGELOG + router after pulling.

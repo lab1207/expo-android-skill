@@ -213,7 +213,7 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 | `setup/` | First contact: `01-phone-setup.md`, `04-new-app-checklist.md` |
 | `dev-loop/` | Daily USB rhythm: `02-daily-loop.md`, `03-rebuild-rules.md`, `05-logging-rule.md` |
 | `testing/` | Hardware proof + fixes: `06-agent-testing.md`, `07-troubleshooting.md`, `08-mistakes.md` |
-| `design/` | Look expensive: `09-ui-expensive.md` (UI/UX Engine, tokens, 8 primitives) |
+| `design/` | Look expensive: `09-ui-expensive.md` (UI/UX Engine, tokens, 8 primitives), `11-screen-patterns.md` (blueprints, copy, taste audit) |
 | `build/` | Idea → "app done": `10-mvp-speed-and-feel.md` (Benchmark & Beat, REA lane, Build-Done Loop) |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |

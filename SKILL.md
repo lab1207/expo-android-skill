@@ -33,6 +33,7 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | How to test on hardware | `testing/06-agent-testing.md` |
 | Something broken (symptom) | `testing/07-troubleshooting.md` → `testing/08-mistakes.md` |
 | UI looks cheap / AI-generated / colors / spacing | `design/09-ui-expensive.md` |
+| Need a screen shape (welcome, paywall, receipt…) | `design/11-screen-patterns.md` (blueprints + copy formulas + taste audit) |
 | Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `build/10-mvp-speed-and-feel.md` |
 | How does [feature] work inside [app]? | `build/10-mvp-speed-and-feel.md` (§5 REA full lane: device + APK + resources + captures, mandatory) |
 | Build loop / per-stage proof / when is the app done | `build/10-mvp-speed-and-feel.md` (Build-Done Loop) |
