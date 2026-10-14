@@ -55,7 +55,7 @@ Never copy an entire app blindly. Competitors often have bad habits (spammy ads,
 ### 4. Clean-Room Implementation in Your Code
 - **Same direction, own code — no copy:** studying a design direction is fine; copying is not. Never reuse decompiled code, layouts, assets, images, or text (same rule applies to reference APKs/dumps — plain-English notes only, then close them and rebuild from the notes). Interaction flows cannot be copyrighted; implementation is 100% original.
 - **Never the same app — always better:** do not clone one competitor. Synthesize the best moments into a different app with your own brand, words, colors, and theme: faster core loop, cleaner layout, fewer upsells/popups.
-- **Map to the Essential 8 Primitives:** Rebuild the synthesized flow in your Expo project using `src/constants/theme.ts` tokens and `src/components/ui/` primitives (`Card`, `ListItem`, `ScreenHeader`, `Pill`, `Divider`, `EmptyState`, `IconCircle`, `Button`).
+- **Map to your own code:** Rebuild the synthesized flow in your Expo project with your own code, brand, words, and colors — faster core loop, cleaner layout, fewer upsells/popups.
 - **Result:** You ship an app that is noticeably faster, cleaner, and higher-polish than any of the 3 competitors.
 
 ### 5. The REA Lane (mandatory — full potential, not a fallback)
@@ -77,7 +77,7 @@ Run it at full potential on every benchmarked app — never just one part:
 2. **APK lane (headless JADX + full JDK):** manifest declarations, classes, decompiled methods + references → exact state machine, quota/limit logic, edge cases.
 3. **Resources lane (Apktool):** decoded manifest, string tables, locales — learn wording/intent patterns (never reuse the strings themselves).
 4. **Applicable lanes per target:** network captures (HAR/SAZ → requests, payloads) when a flow talks to a server; SQLite snapshot (tables, columns) when local data matters; website lane for web-based flows; Flutter lane for Flutter-built apps.
-5. **Notes, then close it:** plain-English notes only → rebuild from the notes with theme tokens + 8 primitives.
+5. **Notes, then close it:** plain-English notes only → rebuild from the notes with your own code and brand.
 - **Hard rules (non-negotiable):** decompiled code, assets, images, strings are NEVER pasted into the repo (see `08` lesson 54). Flows aren't copyrightable — implementations are 100% original, own brand/words/colors, and better. Lawful use only: apps you installed / are authorized to examine.
 - **Prompt pattern:**
 ```
@@ -129,7 +129,7 @@ into our app using expo-android-skill tokens and components.
    No secondary features until that path works on a real phone.
 
 4. **UI is constrained, not designed from zero**  
-   Always start from `../design/09-ui-expensive.md` (theme + core components + preset).  
+   Reuse your app's existing components and styles. Do not invent a new visual system while building V1.  
    Do not invent new visual systems while building V1.
 
 5. **Definition of done for V1**  
@@ -224,7 +224,7 @@ Sharing a screenshot and saying *"build this"* is common and risky.
 Always say:
 ```
 Use this screenshot as visual reference only.
-Rebuild it using our theme tokens and existing core components from ../design/09-ui-expensive.md.
+Rebuild it using your app's existing components and styles.
 Match hierarchy and intent, not exact pixels or extra decorations.
 Stay inside V1 scope. Do not add new features.
 ```
@@ -254,14 +254,13 @@ You do not need growth hacks for V1. You need a clear reason to return.
 ## Speed Workflow (Use This Order Every Time)
 
 1. Write the one-sentence job + core loop  
-2. Pick preset from `../design/09-ui-expensive.md`  
-3. Create theme + 6–8 core components  
-4. Benchmark 3–4 same-category apps into `benchmarks/` with the REA full lane (§5, mandatory) — skip only if the user explicitly says so — then synthesize best-of-3 into features + design  
-5. Build only the screens required for the core loop + short onboarding  
-6. Test on real phone with the USB + logging loop  
-7. Fix only blockers  
-8. Ship V1  
-9. Only then improve look, animation, and extra screens
+2. Reuse the app's existing visual system (no new design system mid-V1)  
+3. Benchmark 3–4 same-category apps into `benchmarks/` with the REA full lane (§5, mandatory) — skip only if the user explicitly says so — then synthesize best-of-3 into features + design  
+4. Build only the screens required for the core loop + short onboarding  
+5. Test on real phone with the USB + logging loop  
+6. Fix only blockers  
+7. Ship V1  
+8. Only then improve look, animation, and extra screens
 
 ---
 
@@ -272,9 +271,9 @@ One flow at a time, in a loop, until the app is done. Never two flows at once (o
 1. **Capture** – install same-category apps; walk 1-by-1; 4 Core Moments each into `benchmarks/<flow>/`.
 2. **Learn** – plain-English notes: steps, state machine, edge cases, trust touches. REA full lane (§5, mandatory): device + APK + resources always, network/SQLite/web/Flutter lanes as applicable.
 3. **Build** – implement the flow's feature with 100% own code.
-4. **UI** – dress it per `09`: tokens only, ink check in light + dark, one dominant CTA (≥56px), touch targets, pressed/loading states.
-5. **Prove** – test on hardware per `06`: logs prove the flow, dump per step, screenshots keepers only, RESULT.md entry. Proof captured at every stage.
-6. **Fix** – UI mistakes / wrong behaviors found → fix → re-verify → 3-line lesson to `08`.
+4. **UI** – build it in the app's own visual system; one clear primary action per screen.
+5. **Prove** – test on hardware per `testing/06`: logs prove the flow, dump per step, screenshots keepers only, RESULT.md entry. Proof captured at every stage.
+6. **Fix** – UI mistakes / wrong behaviors found → fix → re-verify → 3-line lesson to `testing/08`.
 7. **Repeat** – next flow. When every flow passes step 5 with proof, say **"app done"** + write the RESULT.md summary.
 
 **Done checklist (all must hold):** core loop works end-to-end on hardware · onboarding completable/skippable · empty/loading/error states exist · logs prove every flow · look consistent in light + dark.
@@ -286,10 +285,9 @@ One flow at a time, in a loop, until the app is done. Never two flows at once (o
 The strict screen-count limits are for shipping the first version. After V1 ships, those limits relax. The quality system does **not** relax.
 
 ### Still Required at Any Version
-- `../design/09-ui-expensive.md` strictly (theme tokens + core components + no hardcoded styles)
 - Clear motion only when it helps (same animation rules)
 - Real-device testing with the USB + logging loop
-- Screenshot = reference only, rebuild with tokens/components
+- Screenshot = reference only, rebuild with your own code and brand
 - Weak flows get the per-flow Benchmark & Beat (2–3 apps, one flow, best-of synthesis, rebuild only those screens)
 
 ### What Changes After V1
@@ -306,7 +304,7 @@ The strict screen-count limits are for shipping the first version. After V1 ship
 ```
 We are building V1 for [App Idea].
 Install 3–4 same-category apps, walk them 1-by-1 into benchmarks/<app-name>/ folders.
-Synthesize the best-of-3 flow into our app using ../design/09-ui-expensive.md + ../build/10-mvp-speed-and-feel.md.
+Synthesize the best-of-3 flow into our app using build/10-mvp-speed-and-feel.md.
 Own code only, better design than the originals. Maximum 5–8 screens. Core loop first. No extra features.
 ```
 
@@ -314,14 +312,13 @@ Own code only, better design than the originals. Maximum 5–8 screens. Core loo
 ```
 We are building V1 only.
 One job: [sentence].
-Use ../design/09-ui-expensive.md + ../build/10-mvp-speed-and-feel.md.
+Use build/10-mvp-speed-and-feel.md.
 Maximum 5–8 screens. Core loop first. No extra features.
 ```
 
 **After V1 / Later Versions**
 ```
-We are past V1. Keep using ../design/09-ui-expensive.md strictly
-(theme tokens + core components + no hardcoded styles).
+We are past V1.
 V1 screen limits no longer apply. Still prefer clear motion
 and real-device testing from the skill.
 ```
@@ -329,7 +326,6 @@ and real-device testing from the skill.
 **Onboarding**
 ```
 Build 2–3 onboarding screens. Value first. Skip allowed. End in core action.
-Theme tokens + core components only.
 ```
 
 ---

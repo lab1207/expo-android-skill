@@ -32,13 +32,12 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | Logging missing / blind testing | `dev-loop/05-logging-rule.md` |
 | How to test on hardware | `testing/06-agent-testing.md` |
 | Something broken (symptom) | `testing/07-troubleshooting.md` → `testing/08-mistakes.md` |
-| UI looks cheap / AI-generated / colors / spacing | `design/09-ui-expensive.md` |
-| Need a screen shape (welcome, paywall, receipt…) | `design/11-screen-patterns.md` (blueprints + copy formulas + taste audit) |
+| UI looks cheap / AI-generated (past lesson) | `testing/08-mistakes.md` (section F) |
 | Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `build/10-mvp-speed-and-feel.md` |
 | How does [feature] work inside [app]? | `build/10-mvp-speed-and-feel.md` (§5 REA full lane: device + APK + resources + captures, mandatory) |
 | Build loop / per-stage proof / when is the app done | `build/10-mvp-speed-and-feel.md` (Build-Done Loop) |
 | Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `build/10-mvp-speed-and-feel.md` |
-| Past V1, still want quality | `build/10` (After V1 section) + `design/09` |
+| Past V1, still want quality | `build/10` (After V1 section) |
 | Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |
 
 Do not ask "which file?" if the table already answers.
@@ -46,7 +45,7 @@ Do not ask "which file?" if the table already answers.
 ## How to use
 
 1. On activate → read `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
-2. New app → equip via `setup/04`, benchmark 3–4 apps via `build/10`, theme via `design/09`, V1 scope via `build/10`.
+2. New app → equip via `setup/04`, benchmark 3–4 apps via `build/10`, V1 scope via `build/10`.
 3. Stuck → `testing/07` then `testing/08`.
 4. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
 
@@ -55,7 +54,7 @@ Do not ask "which file?" if the table already answers.
 When the user says the skill was updated or to use the latest:
 
 1. Re-read `CHANGELOG.md` (Unreleased / latest entries).
-2. Re-read any guides mentioned there (`design/09`, `build/10`, etc.).
+2. Re-read any guides mentioned there (`build/10`, etc.).
 3. Prefer new rules over memory from older chats.
 4. Confirm briefly: which guides changed, then continue with latest behavior.
 
@@ -73,7 +72,7 @@ N. **Title (when).** What happened, generalized (no app names).
 Then:
 
 - Symptom → fix → also add a row to `testing/07-troubleshooting.md`.
-- Flow/UI/MVP rule change → update `dev-loop/02`/`dev-loop/03`/`setup/04`/`design/09`/`build/10`.
+- Flow/MVP rule change → update `dev-loop/02`/`dev-loop/03`/`setup/04`/`build/10`.
 - Keep each lesson 3 lines max. Generalize: mechanism + rule, not app story.
 
 ## When to add
@@ -83,12 +82,12 @@ Then:
 - ROM/OEM-specific → always (device + Android version).
 - Failed user rebuild → always.
 - Flaky hardware → after 2nd sighting.
-- UI still looks AI/cheap → always (design/09 or testing/08-F).
+- UI still looks AI/cheap → always (testing/08-F).
 - V1 stalled on extra screens / over-animation / screenshot copy → always (build/10 or testing/08-G).
 
 ## Review (per app, 5 min)
 
-- After ship: re-read testing/08 + design/09 + build/10, delete dupes, promote repeated pain into guides.
+- After ship: re-read testing/08 + build/10, delete dupes, promote repeated pain into guides.
 - Never delete a lesson because "fixed in SDK" — mark `retired (SDK X)` with date.
 - Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app's PROGRESS.md.
 

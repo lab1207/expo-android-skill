@@ -8,15 +8,15 @@
 
 ### Plug the phone in. Say what you want to build. Get a better app than the competition — with proof at every step.
 
-**Hardware USB loop • World-Class UI/UX Engine • Benchmark & Beat • Mandatory REA lane • Build-Done Loop**
+**Hardware USB loop • Benchmark & Beat • Mandatory REA lane • Build-Done Loop**
 
 [![skill](https://img.shields.io/badge/skill-expo--android-5c4ee5?style=flat-square)](#just-say-this)
-[![universal](https://img.shields.io/badge/architecture-universal--apps-success?style=flat-square)](#world-class-uiux-engine-09)
+[![universal](https://img.shields.io/badge/architecture-universal--apps-success?style=flat-square)](#the-build-done-loop)
 [![platform](https://img.shields.io/badge/platform-Expo%20%7C%20React%20Native-000000?style=flat-square)](#what-is-this)
 [![rea](https://img.shields.io/badge/REA-full--potential%20lane-orange?style=flat-square)](#clean-room-competitive-deconstruction-rea-pattern)
 [![loop](https://img.shields.io/badge/loop-capture--to--app--done-blue?style=flat-square)](#the-build-done-loop)
 
-[Just Say This](#just-say-this) • [The Loop](#the-build-done-loop) • [Example Session](#example-session) • [Quick Start](#quick-start) • [UI/UX Engine](#world-class-uiux-engine-09) • [REA Lane](#clean-room-competitive-deconstruction-rea-pattern) • [Requirements](#requirements) • [File Map](#file-map)
+[Just Say This](#just-say-this) • [The Loop](#the-build-done-loop) • [Example Session](#example-session) • [Quick Start](#quick-start) • [REA Lane](#clean-room-competitive-deconstruction-rea-pattern) • [Requirements](#requirements) • [File Map](#file-map)
 
 </div>
 
@@ -51,7 +51,7 @@ Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–
 The agent reads `SKILL.md` / `AI_PROMPT.md` and **auto-routes** by need:
 - New idea / "I want to build [X]" / improve one flow → `build/10-mvp-speed-and-feel.md` (Benchmark & Beat + Build-Done Loop)
 - How something works under the hood → `build/10-mvp-speed-and-feel.md` (§5 REA lane)
-- Designing screens / UI layout / colors → `design/09-ui-expensive.md`
+- Designing screens / UI layout / colors → developer-owned (past lessons: `testing/08-mistakes.md` F)
 - USB connection, logs, hardware testing → `dev-loop/02-daily-loop.md` / `dev-loop/05-logging-rule.md` / `testing/06-agent-testing.md`
 - Crashes, stale bundles, white screens → `testing/07-troubleshooting.md` / `testing/08-mistakes.md`
 - Brand new app bootstrap → `setup/04-new-app-checklist.md`
@@ -79,8 +79,8 @@ One flow at a time, in a loop, until the agent says **"app done"**:
 └───────────────────┬────────────────────────┘
                     ▼
 ┌─ BUILD + UI ───────────────────────────────┐
-│ 100% own code. Theme tokens + 8 primitives. │
-│ One CTA ≥56px. Ink-checked light + dark.    │
+│  100% own code, developer's visual system.  │
+│  One clear primary action per screen.       │
 └───────────────────┬────────────────────────┘
                     ▼
 ┌─ PROVE ────────────────────────────────────┐
@@ -104,7 +104,7 @@ You:   I want to build an app that converts photos to PDF.
 
 Agent: Benchmarking 4 scanner apps into benchmarks/…
        Best onboarding: App 1. Fastest capture: App 2. Best receipt: App 3.
-       Synthesized flow locked. Theme + 8 primitives scaffolded.
+       Synthesized flow locked. Visual system ready.
        Flow 1 (capture) built → proven on your phone → PASS.
        Flow 2 (convert) built → proven on your phone → PASS.
        Flow 3 (receipt) built → proven on your phone → PASS.
@@ -126,61 +126,9 @@ Agent: Benchmarking 4 scanner apps into benchmarks/…
 
 ## What is this?
 
-A battle-tested production process kit and automation suite for building Expo Android apps on real hardware over USB. It solves the three bottlenecks mobile developers face:
+A battle-tested production process kit and automation suite for building Expo Android apps on real hardware over USB. It solves the two bottlenecks mobile developers face:
 1. **The Hardware Dev Loop:** Fast iteration over USB, automatic log filtering, clean rebuild rules, and hardware crash diagnosis.
-2. **The Frontend Design Problem:** Eliminating decision fatigue so backend-minded developers can build clean, tactile, world-class mobile UIs for **any app on the planet** without paying for design subscriptions or guessing where features belong.
-3. **The Blank-Canvas Problem:** Never guessing what to build — deconstruct 3–4 real competitors (REA full lane), synthesize the best flow, rebuild it better with your own code.
-
----
-
-## World-Class UI/UX Engine (09)
-
-When building frontends, developers struggle with: *"Where does this button go? What layout works? How do I make this look expensive instead of generic AI?"*
-
-`design/09-ui-expensive.md` solves this with a zero-guesswork, universal system:
-
-### 1. The Autonomous UI Protocol (Zero Design Overhead for Developers)
-The developer provides backend logic and data models. The AI agent assumes **100% ownership of visual design**:
-- Never asks the developer to choose colors, padding, or button placement.
-- Automatically maps arrays to grouped `<Card>` list rows, async calls to progress spinners, and errors to friendly inline cards.
-- Guarantees top 1% visual quality by default.
-
-### 2. The Zero-Guesswork 3-Step Reference Workflow
-Never design from a blank canvas or concept art. Use real production references:
-- **Refero.design:** High-resolution production screens searchable by pattern (*Paywall*, *History*, *Empty State*, *Onboarding*).
-- **Screenlane / Appshot:** Free mobile app flows categorized by real user tasks.
-- **Play Store / App Store (Direct & Free):** Study top 2 category leaders directly on real hardware.
-
-### 3. The 4-Box Mobile Screen Anatomy
-Every screen in every app decomposes into 4 predictable zones:
-```text
-+------------------------------------------------------------+
-| 1. HEADER (Top Bar)        -> Title, Back nav, Profile     |
-+------------------------------------------------------------+
-| 2. CORE CARD (Above Fold)  -> Live status, primary value   |
-+------------------------------------------------------------+
-| 3. CONTENT BODY (Scroll)   -> Grouped Card & ListItem rows |
-+------------------------------------------------------------+
-| 4. STICKY FOOTER (Bottom)  -> EXACTLY ONE primary button   |
-+------------------------------------------------------------+
-```
-
-### 4. The Essential 8 UI Primitives
-Never write ad-hoc styled Views. Every screen composes from these 8 primitives in `src/components/ui/`:
-- `Card` (surface, sunken, primary, danger, amber, success tones)
-- `ListItem` (touch height ≥ 48px, title, subtitle, icon, chevron)
-- `SectionHeader` (title + optional "See all" or count pill)
-- `ScreenHeader` (navigation back bar, title, right action)
-- `Pill` / `Badge` (status indicator with semantic tones)
-- `Divider` (1px hairline separator)
-- `EmptyState` (welcoming icon circle, title, description, primary CTA)
-- `IconCircle` (soft-tinted circular icon container)
-
-### 5. Dual-Theme Parity & The Ink Contrast Rule
-- **Dual-Theme Parity:** Identical token keys for both `light` and `dark` modes in `src/constants/theme.ts`.
-- **The Ink Rule:** On dynamic theme surfaces, use dynamic text (`theme.text`). On fixed-color containers (e.g. permanent white cards or dark toasts), **never** use dynamic theme text; use fixed-contrast ink (`#0F172A` on light, `#FFFFFF` on dark).
-- **60-30-10 Color Rule:** 60% Canvas, 30% Surfaces, 10% Brand Accent paired with matching soft tints (`primarySoft`, `successSoft`).
-- **Android vs iOS Native Ergonomics:** Edge-to-edge navigation insets, Android back gestures, and iOS safe areas / haptics (`expo-haptics`).
+2. **The Blank-Canvas Problem:** Never guessing what to build — deconstruct 3–4 real competitors (REA full lane), synthesize the best flow, rebuild it better with your own code.
 
 ---
 
@@ -189,7 +137,7 @@ Never write ad-hoc styled Views. Every screen composes from these 8 primitives i
 When the developer says "I want to build [X]", the agent installs 3–4 free apps from the same category, walks them 1-by-1 capturing entry → core action → processing → success (REA device lane), deconstructs how they work (REA APK + resources lanes), then synthesizes the best moments into a better app. When analyzing competitor features (or reference APKs / dumps):
 1. **Analyze User Journeys & State Machines:** Identify the exact step-by-step state machine (Pick → Validate → Progress → Receipt).
 2. **Strict Clean-Room Rule:** Same design direction is fine — copying is not. Never copy decompiled code, layouts, assets, images, or text (prevents legal and copyright liability). Implementation is 100% original.
-3. **Re-implement Cleanly & Better:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own theme tokens and the Essential 8 Primitives — faster core loop, cleaner layout, your own brand and words. Never ship the same app; ship a better one.
+3. **Re-implement Cleanly & Better:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own code and brand — faster core loop, cleaner layout, your own words. Never ship the same app; ship a better one.
 
 REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` §5: `npx rea-agents setup`, or manual `opencode.json` registration when the picker won't tick.
 
@@ -213,7 +161,6 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 | `setup/` | First contact: `01-phone-setup.md`, `04-new-app-checklist.md` |
 | `dev-loop/` | Daily USB rhythm: `02-daily-loop.md`, `03-rebuild-rules.md`, `05-logging-rule.md` |
 | `testing/` | Hardware proof + fixes: `06-agent-testing.md`, `07-troubleshooting.md`, `08-mistakes.md` |
-| `design/` | Look expensive: `09-ui-expensive.md` (UI/UX Engine, tokens, 8 primitives), `11-screen-patterns.md` (blueprints, copy, taste audit) |
 | `build/` | Idea → "app done": `10-mvp-speed-and-feel.md` (Benchmark & Beat, REA lane, Build-Done Loop) |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
@@ -229,6 +176,4 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 4. **Never hand-pin `expo-*` versions:** Use `npx expo install` to keep SDK compatibility intact.
 5. **If it isn't logged `[AppName]`, you're testing blind:** Log all user actions, state transitions, and API errors.
 6. **Never continue on silent failure:** Fail fast with visible user feedback.
-7. **UI = theme tokens + 8 core primitives:** Zero hardcoded colors, spacing, or ad-hoc boxes outside `src/constants/theme.ts`.
-8. **One dominant CTA per screen:** Keep visual hierarchy unmistakable; primary CTA buttons ≥ 56px height.
-9. **Universal across apps:** Keep process generic. App-specific stories stay in that app's `Snapshot.md` / `PROGRESS.md`.
+7. **Universal across apps:** Keep process generic. App-specific stories stay in that app's `Snapshot.md` / `PROGRESS.md`.

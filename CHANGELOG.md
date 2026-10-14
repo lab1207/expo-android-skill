@@ -4,6 +4,7 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- MAJOR removal: design system deleted (09 UI/UX Engine, 11 screen patterns, whole design/ folder) — visual system is now developer-owned. All live references scrubbed (SKILL router, AI_PROMPT, README engine section/map/rules, build/10 build/UI/After-V1/prompt-pack wording, setup/04 foundation step).
 - `design/11-screen-patterns.md`: solved blueprints for 7 screens (welcome, auth sheet, paywall, receipt, history, processing, settings) + copy formulas + taste audit — pick, fill with own data, prove. This is the fast-follow mechanism.
 - `build/10` §6: adversarial self-review gate — argue against your own screen in writing every round (3 specific cheapness judgments, fix or one-line justify each). Checklist-clean-but-ugly ships when the builder judges its own work.
 - `build/10` §6: refinement never launders copying (restyled copies stay derivative — clean-room is the only protection) + approved outside inputs only (DiceBear-class procedural assets, credited open-archive photos, commercially-free generated art).
