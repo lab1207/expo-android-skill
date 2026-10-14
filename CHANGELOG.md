@@ -4,6 +4,7 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- 10-mvp-speed-and-feel: §6 screen-to-screen match proof — match table per flow (their screen → our screen → what transfers → deliberately skipped + reason) + side-by-side screenshots required before any screen counts as done. Studying without matching is not done.
 - 04-new-app-checklist + SKILL: store-assets step 10 (adaptive icon, feature graphic, own-words listing, keeper screenshots, privacy URL, rating) — clean-room covers the listing too.
 - 10-mvp-speed-and-feel: saved the REA→OpenCode connection process (§5 setup: setup-picker path, manual `opencode.json` fallback with pinned `--mcp` command, 3-step validation) so any machine can reproduce it.
 - 10-mvp-speed-and-feel + SKILL: REA is now a mandatory full-potential lane (§5) — device + APK + resources always, network/SQLite/web/Flutter as applicable, notes-then-close, clean-room + lawful-use hard rules. No part of REA stays unused.

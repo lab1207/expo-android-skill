@@ -87,11 +87,21 @@ plus network/SQLite lanes if applicable.
 Return evidence + unknowns as plain-English notes. Nothing copied — I rebuild from the notes.
 ```
 
+### 6. Screen-to-Screen Match Proof (mandatory — studying is not done)
+Capturing screens is only half the job. For every benchmarked flow, write a match table before rebuilding:
+
+| Their screen | Our screen | What transfers (structure only) | Deliberately skipped + reason |
+|---|---|---|---|
+| e.g. auth bottom sheet | e.g. guide sheet | handle + headline + pill CTA + terms line | help link (no help channel exists) |
+
+Then rebuild and prove with SIDE-BY-SIDE screenshots (theirs vs ours) before calling any screen done. Random restyles with no mapped reference are not Benchmark & Beat — say what matches what, and show both pictures. No match table + no side-by-side = not done.
+
 ### Prompt to Trigger This
 ```
 Benchmark 3–4 competitor apps on the Play Store for [Feature/App Name].
 Capture their flows 1-by-1 into separate folders under benchmarks/<app-name>/.
-Synthesize the best-of-3 flow into our app using expo-android-skill tokens and components.
+Write the screen-to-screen match table (§6), then synthesize the best-of-3 flow
+into our app using expo-android-skill tokens and components.
 ```
 
 ---
