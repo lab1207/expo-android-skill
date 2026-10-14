@@ -96,6 +96,8 @@ Capturing screens is only half the job. For every benchmarked flow, write a matc
 
 Then rebuild and prove with SIDE-BY-SIDE screenshots (theirs vs ours) before calling any screen done. Work in rounds: generate → render → compare → refine, max 3 rounds per screen, then ship the best round. Random restyles with no mapped reference are not Benchmark & Beat — say what matches what, and show both pictures. No match table + no side-by-side = not done.
 **Generated-code ban:** screenshot-to-code-style tools output web stacks (HTML/Tailwind/React — not React Native) and reuse the screenshot's real assets — both are unusable here. Never paste generated code or extracted logos/images into the repo (see `08` lesson 54). Rebuild from notes with tokens + primitives, always.
+**Refinement never launders copying:** generating screens "the same as the original" and then restyling them is still a derivative work — a refine pass does not remove copyright. AI-laundering (copy → tweak → call it original) is banned (see `08` lesson 54). Clean-room (notes → independent rebuild) is the ONLY thing that keeps the repo clean.
+**Approved outside inputs only:** procedural/corpus-licensed assets (e.g. DiceBear avatars for placeholders — never as the logo); open-archive photos only with credit and a plan to replace with your own; generated mascot art only from sources explicitly free for commercial use, and only when the project owns image-model access. Competitor assets, screenshots, and strings are reference-only, never committed.
 
 ### Prompt to Trigger This
 ```

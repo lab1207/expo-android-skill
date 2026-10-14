@@ -4,6 +4,7 @@ All notable changes are released with a version tag (`v1.0.0`, `v1.1.0`, â€¦
 
 ## Unreleased
 
+- `build/10` §6: refinement never launders copying (restyled copies stay derivative — clean-room is the only protection) + approved outside inputs only (DiceBear-class procedural assets, credited open-archive photos, commercially-free generated art).
 - `build/10` §6: generate → render → compare → refine loop (max 3 rounds) + generated-code ban (screenshot-to-code-style output is web-only and reuses screenshot assets — never paste into the repo).
 - MAJOR restructure: guides grouped into part-folders (`setup/`, `dev-loop/`, `testing/`, `design/`, `build/`, each with a README) — same files, same numbers, new paths. All references updated (SKILL router, AI_PROMPT, README map, in-guide links, `kit/` → `../kit/`). Re-read CHANGELOG + router after pulling.
 - 10-mvp-speed-and-feel: §6 screen-to-screen match proof — match table per flow (their screen → our screen → what transfers → deliberately skipped + reason) + side-by-side screenshots required before any screen counts as done. Studying without matching is not done.
