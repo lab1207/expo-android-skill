@@ -124,7 +124,7 @@ into our app using expo-android-skill tokens and components.
    No secondary features until that path works on a real phone.
 
 4. **UI is constrained, not designed from zero**  
-   Always start from `09-ui-expensive.md` (theme + core components + preset).  
+   Always start from `../design/09-ui-expensive.md` (theme + core components + preset).  
    Do not invent new visual systems while building V1.
 
 5. **Definition of done for V1**  
@@ -219,7 +219,7 @@ Sharing a screenshot and saying *"build this"* is common and risky.
 Always say:
 ```
 Use this screenshot as visual reference only.
-Rebuild it using our theme tokens and existing core components from 09-ui-expensive.md.
+Rebuild it using our theme tokens and existing core components from ../design/09-ui-expensive.md.
 Match hierarchy and intent, not exact pixels or extra decorations.
 Stay inside V1 scope. Do not add new features.
 ```
@@ -249,7 +249,7 @@ You do not need growth hacks for V1. You need a clear reason to return.
 ## Speed Workflow (Use This Order Every Time)
 
 1. Write the one-sentence job + core loop  
-2. Pick preset from `09-ui-expensive.md`  
+2. Pick preset from `../design/09-ui-expensive.md`  
 3. Create theme + 6–8 core components  
 4. Benchmark 3–4 same-category apps into `benchmarks/` with the REA full lane (§5, mandatory) — skip only if the user explicitly says so — then synthesize best-of-3 into features + design  
 5. Build only the screens required for the core loop + short onboarding  
@@ -281,7 +281,7 @@ One flow at a time, in a loop, until the app is done. Never two flows at once (o
 The strict screen-count limits are for shipping the first version. After V1 ships, those limits relax. The quality system does **not** relax.
 
 ### Still Required at Any Version
-- `09-ui-expensive.md` strictly (theme tokens + core components + no hardcoded styles)
+- `../design/09-ui-expensive.md` strictly (theme tokens + core components + no hardcoded styles)
 - Clear motion only when it helps (same animation rules)
 - Real-device testing with the USB + logging loop
 - Screenshot = reference only, rebuild with tokens/components
@@ -301,7 +301,7 @@ The strict screen-count limits are for shipping the first version. After V1 ship
 ```
 We are building V1 for [App Idea].
 Install 3–4 same-category apps, walk them 1-by-1 into benchmarks/<app-name>/ folders.
-Synthesize the best-of-3 flow into our app using 09-ui-expensive.md + 10-mvp-speed-and-feel.md.
+Synthesize the best-of-3 flow into our app using ../design/09-ui-expensive.md + ../build/10-mvp-speed-and-feel.md.
 Own code only, better design than the originals. Maximum 5–8 screens. Core loop first. No extra features.
 ```
 
@@ -309,13 +309,13 @@ Own code only, better design than the originals. Maximum 5–8 screens. Core loo
 ```
 We are building V1 only.
 One job: [sentence].
-Use 09-ui-expensive.md + 10-mvp-speed-and-feel.md.
+Use ../design/09-ui-expensive.md + ../build/10-mvp-speed-and-feel.md.
 Maximum 5–8 screens. Core loop first. No extra features.
 ```
 
 **After V1 / Later Versions**
 ```
-We are past V1. Keep using 09-ui-expensive.md strictly
+We are past V1. Keep using ../design/09-ui-expensive.md strictly
 (theme tokens + core components + no hardcoded styles).
 V1 screen limits no longer apply. Still prefer clear motion
 and real-device testing from the skill.

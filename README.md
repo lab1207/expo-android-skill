@@ -49,12 +49,12 @@ How does [feature] work inside [app]?
 Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–4 same-category apps, walks them 1-by-1 into `benchmarks/` folders (REA full lane: device + APK + resources), synthesizes the best flow, then builds features + design with 100% own code.
 
 The agent reads `SKILL.md` / `AI_PROMPT.md` and **auto-routes** by need:
-- New idea / "I want to build [X]" / improve one flow → `10-mvp-speed-and-feel.md` (Benchmark & Beat + Build-Done Loop)
-- How something works under the hood → `10-mvp-speed-and-feel.md` (§5 REA lane)
-- Designing screens / UI layout / colors → `09-ui-expensive.md`
-- USB connection, logs, hardware testing → `02-daily-loop.md` / `05-logging-rule.md` / `06-agent-testing.md`
-- Crashes, stale bundles, white screens → `07-troubleshooting.md` / `08-mistakes.md`
-- Brand new app bootstrap → `04-new-app-checklist.md`
+- New idea / "I want to build [X]" / improve one flow → `build/10-mvp-speed-and-feel.md` (Benchmark & Beat + Build-Done Loop)
+- How something works under the hood → `build/10-mvp-speed-and-feel.md` (§5 REA lane)
+- Designing screens / UI layout / colors → `design/09-ui-expensive.md`
+- USB connection, logs, hardware testing → `dev-loop/02-daily-loop.md` / `dev-loop/05-logging-rule.md` / `testing/06-agent-testing.md`
+- Crashes, stale bundles, white screens → `testing/07-troubleshooting.md` / `testing/08-mistakes.md`
+- Brand new app bootstrap → `setup/04-new-app-checklist.md`
 
 ---
 
@@ -137,7 +137,7 @@ A battle-tested production process kit and automation suite for building Expo An
 
 When building frontends, developers struggle with: *"Where does this button go? What layout works? How do I make this look expensive instead of generic AI?"*
 
-`09-ui-expensive.md` solves this with a zero-guesswork, universal system:
+`design/09-ui-expensive.md` solves this with a zero-guesswork, universal system:
 
 ### 1. The Autonomous UI Protocol (Zero Design Overhead for Developers)
 The developer provides backend logic and data models. The AI agent assumes **100% ownership of visual design**:
@@ -191,7 +191,7 @@ When the developer says "I want to build [X]", the agent installs 3–4 free app
 2. **Strict Clean-Room Rule:** Same design direction is fine — copying is not. Never copy decompiled code, layouts, assets, images, or text (prevents legal and copyright liability). Implementation is 100% original.
 3. **Re-implement Cleanly & Better:** Take plain-English notes of the user journey, then rebuild 100% cleanly in React Native / Expo using your own theme tokens and the Essential 8 Primitives — faster core loop, cleaner layout, your own brand and words. Never ship the same app; ship a better one.
 
-REA lane setup (one-time per machine) lives in `10-mvp-speed-and-feel.md` §5: `npx rea-agents setup`, or manual `opencode.json` registration when the picker won't tick.
+REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` §5: `npx rea-agents setup`, or manual `opencode.json` registration when the picker won't tick.
 
 ---
 
@@ -210,18 +210,14 @@ REA lane setup (one-time per machine) lives in `10-mvp-speed-and-feel.md` §5: `
 |---|---|
 | `SKILL.md` | Skill entry point, triggers, and auto-routing table |
 | `AI_PROMPT.md` | Full bootstrap instructions for a new AI session (Autonomous UI Mode) |
-| `01-phone-setup.md` | USB debugging, developer options, and device prep |
-| `02-daily-loop.md` | Daily 30-second plug-and-test loop |
-| `03-rebuild-rules.md` | When you must rebuild vs when JS hot-reloads |
-| `04-new-app-checklist.md` | 15–20 min bootstrap for ANY brand new app |
-| `05-logging-rule.md` | Zero blind testing — strict `[AppName]` logging contract |
-| `06-agent-testing.md` | How AI agents test and verify on physical Android hardware |
-| `07-troubleshooting.md` | Quick symptom → fix matrix |
-| `08-mistakes.md` | Living archive of real production mistakes & rules |
-| `09-ui-expensive.md` | **World-Class UI/UX Engine**: Autonomous UI Protocol, tokens, 8 primitives, 4-box layout |
-| `10-mvp-speed-and-feel.md` | Idea-to-V1 speed, Benchmark & Beat, REA full lane, Build-Done Loop ("app done"), motion, onboarding |
+| `setup/` | First contact: `01-phone-setup.md`, `04-new-app-checklist.md` |
+| `dev-loop/` | Daily USB rhythm: `02-daily-loop.md`, `03-rebuild-rules.md`, `05-logging-rule.md` |
+| `testing/` | Hardware proof + fixes: `06-agent-testing.md`, `07-troubleshooting.md`, `08-mistakes.md` |
+| `design/` | Look expensive: `09-ui-expensive.md` (UI/UX Engine, tokens, 8 primitives) |
+| `build/` | Idea → "app done": `10-mvp-speed-and-feel.md` (Benchmark & Beat, REA lane, Build-Done Loop) |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
+| `assets/` | Skill icon + shared images |
 
 ---
 

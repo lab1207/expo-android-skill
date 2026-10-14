@@ -1,19 +1,19 @@
 # 04 — New App Checklist (~15–20 min)
 
-Kit in `kit/`: launcher + log watcher + `.bat` files + `logger.ts`. Scripts are generic — they read `app.json` for package + slug, nothing app-specific inside.
+Kit in `../kit/`: launcher + log watcher + `.bat` files + `logger.ts`. Scripts are generic — they read `app.json` for package + slug, nothing app-specific inside.
 
 | Kit file | Job |
 |---|---|
-| `kit/start-app.ps1` | Phone check → Metro → tunnel → relaunch → verify |
-| `kit/watch-logs.ps1` | Live logs: all app-process logs by pid; `-Filtered` = quiet 3-tag view |
-| `kit/start-app.bat` / `kit/watch-logs.bat` | Double-click entry points (rename per app) |
-| `kit/logger.ts` | `[AppName]` log()/logError() |
+| `../kit/scripts/start-app.ps1` | Phone check → Metro → tunnel → relaunch → verify |
+| `../kit/scripts/watch-logs.ps1` | Live logs: all app-process logs by pid; `-Filtered` = quiet 3-tag view |
+| `../kit/start-app.bat` / `../kit/watch-logs.bat` | Double-click entry points (rename per app) |
+| `../kit/logger.ts` | `[AppName]` log()/logError() |
 
 Steps:
 
 1. **Scaffold** (e.g. `npx create-expo-app MyApp`) in workspace.
 2. **Identity in `app.json`**: `expo.slug`, `expo.android.package` (e.g. `com.myapp.app`). Launcher reads these — no script edits.
-3. **Copy kit in**: `kit/scripts/` → `MyApp/scripts/`, rename `.bat` files (e.g. `start-myapp.bat`), add `src/logger.ts` with new prefix (e.g. `[MyApp]`).
+3. **Copy kit in**: `../kit/scripts/` → `MyApp/scripts/`, rename `.bat` files (e.g. `start-myapp.bat`), add `src/logger.ts` with new prefix (e.g. `[MyApp]`).
 4. **Set `$NativeTag`** top of `watch-logs.ps1` to native module TAG. No native module yet? Leave it — JS logs still work.
 5. **`.gitignore`**: add `metro.log`, `testing/`, `benchmarks/` (raw captures stay local).
 6. **Wire logging from minute one** (see 05): every screen/action/state via `log()`/`logError()`.

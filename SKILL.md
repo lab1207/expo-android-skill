@@ -25,19 +25,19 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 
 | User need / symptom | Open first |
 |---------------------|------------|
-| New app / equip project | `AI_PROMPT.md` → `04-new-app-checklist.md` |
-| Store assets (logo, listing, screenshots) | `04-new-app-checklist.md` (step 10) |
-| Daily plug phone + test | `02-daily-loop.md` |
-| Rebuild / white screen / stale bundle | `03-rebuild-rules.md` + `07-troubleshooting.md` |
-| Logging missing / blind testing | `05-logging-rule.md` |
-| How to test on hardware | `06-agent-testing.md` |
-| Something broken (symptom) | `07-troubleshooting.md` → `08-mistakes.md` |
-| UI looks cheap / AI-generated / colors / spacing | `09-ui-expensive.md` |
-| Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `10-mvp-speed-and-feel.md` |
-| How does [feature] work inside [app]? | `10-mvp-speed-and-feel.md` (§5 REA full lane: device + APK + resources + captures, mandatory) |
-| Build loop / per-stage proof / when is the app done | `10-mvp-speed-and-feel.md` (Build-Done Loop) |
-| Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `10-mvp-speed-and-feel.md` |
-| Past V1, still want quality | `10` (After V1 section) + `09` |
+| New app / equip project | `AI_PROMPT.md` → `setup/04-new-app-checklist.md` |
+| Store assets (logo, listing, screenshots) | `setup/04-new-app-checklist.md` (step 10) |
+| Daily plug phone + test | `dev-loop/02-daily-loop.md` |
+| Rebuild / white screen / stale bundle | `dev-loop/03-rebuild-rules.md` + `testing/07-troubleshooting.md` |
+| Logging missing / blind testing | `dev-loop/05-logging-rule.md` |
+| How to test on hardware | `testing/06-agent-testing.md` |
+| Something broken (symptom) | `testing/07-troubleshooting.md` → `testing/08-mistakes.md` |
+| UI looks cheap / AI-generated / colors / spacing | `design/09-ui-expensive.md` |
+| Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `build/10-mvp-speed-and-feel.md` |
+| How does [feature] work inside [app]? | `build/10-mvp-speed-and-feel.md` (§5 REA full lane: device + APK + resources + captures, mandatory) |
+| Build loop / per-stage proof / when is the app done | `build/10-mvp-speed-and-feel.md` (Build-Done Loop) |
+| Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `build/10-mvp-speed-and-feel.md` |
+| Past V1, still want quality | `build/10` (After V1 section) + `design/09` |
 | Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |
 
 Do not ask "which file?" if the table already answers.
@@ -45,16 +45,16 @@ Do not ask "which file?" if the table already answers.
 ## How to use
 
 1. On activate → read `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
-2. New app → equip via `04`, benchmark 3–4 apps via `10`, theme via `09`, V1 scope via `10`.
-3. Stuck → `07` then `08`.
-4. After fix → add a short lesson to `08` (and update guides if the rule changed).
+2. New app → equip via `setup/04`, benchmark 3–4 apps via `build/10`, theme via `design/09`, V1 scope via `build/10`.
+3. Stuck → `testing/07` then `testing/08`.
+4. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
 
 ## Updates ("skill has updates")
 
 When the user says the skill was updated or to use the latest:
 
 1. Re-read `CHANGELOG.md` (Unreleased / latest entries).
-2. Re-read any guides mentioned there (`09`, `10`, etc.).
+2. Re-read any guides mentioned there (`design/09`, `build/10`, etc.).
 3. Prefer new rules over memory from older chats.
 4. Confirm briefly: which guides changed, then continue with latest behavior.
 
@@ -62,7 +62,7 @@ Pulling/cloning the repo is the user's job. Once files on disk are new, "use upd
 
 ## How to add a lesson (2 min)
 
-Add to `08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope):
+Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope):
 
 ```
 N. **Title (when).** What happened, generalized (no app names).
@@ -71,8 +71,8 @@ N. **Title (when).** What happened, generalized (no app names).
 
 Then:
 
-- Symptom → fix → also add a row to `07-troubleshooting.md`.
-- Flow/UI/MVP rule change → update `02`/`03`/`04`/`09`/`10`.
+- Symptom → fix → also add a row to `testing/07-troubleshooting.md`.
+- Flow/UI/MVP rule change → update `dev-loop/02`/`dev-loop/03`/`setup/04`/`design/09`/`build/10`.
 - Keep each lesson 3 lines max. Generalize: mechanism + rule, not app story.
 
 ## When to add
@@ -82,12 +82,12 @@ Then:
 - ROM/OEM-specific → always (device + Android version).
 - Failed user rebuild → always.
 - Flaky hardware → after 2nd sighting.
-- UI still looks AI/cheap → always (09 or 08-F).
-- V1 stalled on extra screens / over-animation / screenshot copy → always (10 or 08-G).
+- UI still looks AI/cheap → always (design/09 or testing/08-F).
+- V1 stalled on extra screens / over-animation / screenshot copy → always (build/10 or testing/08-G).
 
 ## Review (per app, 5 min)
 
-- After ship: re-read 08 + 09 + 10, delete dupes, promote repeated pain into guides.
+- After ship: re-read testing/08 + design/09 + build/10, delete dupes, promote repeated pain into guides.
 - Never delete a lesson because "fixed in SDK" — mark `retired (SDK X)` with date.
 - Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app's PROGRESS.md.
 

@@ -8,7 +8,7 @@
 - Watch window default = **all logs from app pid** (JS `ReactNativeJS` + native + Expo internals + crashes, nothing from other apps). `-Filtered` = quiet 3-tag view (JS + `$NativeTag` + crashes).
 - Keep prefix stable — scripts and troubleshooting depend on it.
 
-Template: `kit/logger.ts`. Change only `PREFIX`.
+Template: `../kit/logger.ts`. Change only `PREFIX`.
 
 ```ts
 const PREFIX = '[MyApp]'

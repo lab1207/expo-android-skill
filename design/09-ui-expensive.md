@@ -410,4 +410,4 @@ After any UI pass on a real phone:
 - If a screen looks cheap or AI-generated, identify the broken constraint and add the generalized rule here.
 - If dark mode produces invisible text, enforce the Ink Contrast Rule.
 - If multiple screens recreate similar layouts, promote that layout into the 8 core UI components.
-- Record any anti-pattern as a short lesson in `08-mistakes.md`.
+- Record any anti-pattern as a short lesson in `../testing/08-mistakes.md`.
