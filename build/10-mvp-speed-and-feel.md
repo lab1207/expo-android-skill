@@ -94,7 +94,8 @@ Capturing screens is only half the job. For every benchmarked flow, write a matc
 |---|---|---|---|
 | e.g. auth bottom sheet | e.g. guide sheet | handle + headline + pill CTA + terms line | help link (no help channel exists) |
 
-Then rebuild and prove with SIDE-BY-SIDE screenshots (theirs vs ours) before calling any screen done. Random restyles with no mapped reference are not Benchmark & Beat — say what matches what, and show both pictures. No match table + no side-by-side = not done.
+Then rebuild and prove with SIDE-BY-SIDE screenshots (theirs vs ours) before calling any screen done. Work in rounds: generate → render → compare → refine, max 3 rounds per screen, then ship the best round. Random restyles with no mapped reference are not Benchmark & Beat — say what matches what, and show both pictures. No match table + no side-by-side = not done.
+**Generated-code ban:** screenshot-to-code-style tools output web stacks (HTML/Tailwind/React — not React Native) and reuse the screenshot's real assets — both are unusable here. Never paste generated code or extracted logos/images into the repo (see `08` lesson 54). Rebuild from notes with tokens + primitives, always.
 
 ### Prompt to Trigger This
 ```
