@@ -1,4 +1,18 @@
-# Add to new app .gitignore:
+# Add to a new app's .gitignore (raw captures, build output and secrets stay local):
+node_modules/
 metro.log
+logs/
 testing/
+benchmarks/
 android/
+ios/
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.apk
+*.aab
+signing/
+release-signing.properties
+google-services.json

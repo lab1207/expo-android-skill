@@ -141,7 +141,7 @@ prominently (it already sits next to it), no promo words, alt text required,
 and **no repetition of the short description** (every asset adds a new fact).
 
 Design that worked (final iteration):
-- **App icon + WORKTOWAY wordmark lockup top-left**, clean brand background
+- **App icon + wordmark lockup top-left**, clean brand background
   with soft shapes/wave at the bottom.
 - **Headline (2 lines)**: one promise (e.g. "Convert in. / Share out.") — not
   a repeat of the short description.

@@ -11,7 +11,31 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$adb       = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'
+
+# adb discovery: scrcpy-bundled adb -> PATH -> Android SDK platform-tools.
+$scrcpyDirs = @()
+$dl = Join-Path $env:USERPROFILE 'Downloads'
+if (Test-Path -LiteralPath $dl) {
+  $scrcpyDirs += @(Get-ChildItem -LiteralPath $dl -Directory -Filter 'scrcpy-win64*' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | ForEach-Object { $_.FullName })
+}
+$adb = $null
+foreach ($d in $scrcpyDirs) {
+  $p = Join-Path $d 'adb.exe'
+  if (Test-Path -LiteralPath $p) { $adb = $p; break }
+}
+if (-not $adb) {
+  $cmd = Get-Command adb -ErrorAction SilentlyContinue
+  if ($cmd -and $cmd.Source) { $adb = $cmd.Source }
+}
+if (-not $adb -and $env:ANDROID_HOME) {
+  $p = Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'
+  if (Test-Path -LiteralPath $p) { $adb = $p }
+}
+if (-not $adb) {
+  $p = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'
+  if (Test-Path -LiteralPath $p) { $adb = $p }
+}
 $NativeTag = 'MyAppNative'   # TODO: set to native module TAG, or leave - JS logs still work
 
 function End-Script {
@@ -19,7 +43,7 @@ function End-Script {
   exit
 }
 
-if (-not (Test-Path $adb)) { Write-Host "PROBLEM: adb not found at $adb" -ForegroundColor Red; End-Script }
+if (-not $adb) { Write-Host 'PROBLEM: adb not found (checked scrcpy bundle, PATH, Android SDK). Install scrcpy or platform-tools.' -ForegroundColor Red; End-Script }
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $appJsonPath = Join-Path $projectRoot 'app.json'

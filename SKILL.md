@@ -1,6 +1,6 @@
 ---
 name: expo-android-skill
-description: Reusable process skill for any Expo Android app over USB. Covers phone setup, daily launch loop, rebuilds, logging, agent testing, troubleshooting, expensive-looking UI (theme tokens, components, presets), idea-to-V1 speed, and competitor benchmark deconstruction. Activate when the user mentions this skill by name, Expo Android, USB device testing, AI-looking UI, MVP scope, onboarding, competitor benchmarking, or hardware debug. Prefer self-routing to the matching guide below instead of asking the user which file to open.
+description: Reusable process skill for any Expo Android app over USB — from idea to live on Google Play. Covers the working method (research, decisions, debugging, session memory), phone setup, scrcpy/adb device loop, logging, agent testing, troubleshooting, Benchmark & Beat idea-to-V1 speed, pre-ship UI/production audit, brand assets (icon/splash/store graphics), release signing/AAB/SHA-1, Play Console publishing, security audit and the closed-test gate. Activate when the user mentions this skill by name, Expo Android, USB device testing, scrcpy, app icon/store screenshots, MVP scope, onboarding, competitor benchmarking, Play Store publishing, or hardware debug. Prefer self-routing to the matching guide below instead of asking the user which file to open.
 ---
 
 # SKILL.md — This folder IS a skill (living)
@@ -34,13 +34,12 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | scrcpy mirror, device helper, screenshots, taps, share-intent device tests | `dev-loop/16-scrcpy-and-device-control.md` |
 | App icon, splash, adaptive/themed icon, store screenshots, feature graphic, OAuth logo, invite card | `build/18-brand-assets-and-store-graphics.md` (specs also `publish/12`) |
 | Pre-ship audit: 35 UI states + production checks + release gate | `build/17-shippable-audit-method.md` |
-| Store assets (logo, listing, screenshots) | `setup/04-new-app-checklist.md` (step 10) + `build/18` |
 | Daily plug phone + test | `dev-loop/02-daily-loop.md` |
 | Rebuild / white screen / stale bundle | `dev-loop/03-rebuild-rules.md` + `testing/07-troubleshooting.md` |
 | Logging missing / blind testing | `dev-loop/05-logging-rule.md` |
 | How to test on hardware | `testing/06-agent-testing.md` |
 | Something broken (symptom) | `testing/07-troubleshooting.md` → `testing/08-mistakes.md` |
-| UI looks cheap / AI-generated (past lesson) | `testing/08-mistakes.md` (section F) |
+| UI looks cheap / AI-generated (past lesson) | `build/10-mvp-speed-and-feel.md` §6 (adversarial self-review) + `build/18-brand-assets-and-store-graphics.md` §7 (tokens/UI rules) + `design-inputs.md` |
 | Benchmark 3–4 competitor apps / deconstruct competitor flow / "I want to build [X]" / improve one flow in an existing app | `build/10-mvp-speed-and-feel.md` |
 | How does [feature] work inside [app]? | `build/10-mvp-speed-and-feel.md` (§5 REA full lane: device + APK + resources + captures, mandatory) |
 | Build loop / per-stage proof / when is the app done | `build/10-mvp-speed-and-feel.md` (Build-Done Loop) |
@@ -83,7 +82,7 @@ Pulling/cloning the repo is the user's job. Once files on disk are new, "use upd
 
 ## How to add a lesson (2 min)
 
-Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope / H release+Play / I tester community / J app engineering / K device control / L visual assets):
+Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / H release+Play / I tester community / J app engineering / K device control / L visual assets):
 
 ```
 N. **Title (when).** What happened, generalized (no app names).
@@ -110,7 +109,7 @@ Then:
 
 - After ship: re-read testing/08 + build/10, delete dupes, promote repeated pain into guides.
 - Never delete a lesson because "fixed in SDK" — mark `retired (SDK X)` with date.
-- Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app's PROGRESS.md.
+- Bump `CHANGELOG.md`. Keep skill generic — app stories stay in that app's `Snapshot.md` / `PROGRESS.md`.
 
 ## What NOT to put here
 

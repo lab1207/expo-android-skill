@@ -2,7 +2,7 @@
 
 > HOW the AI tests ANY app on real hardware (phone over USB + adb). App-specific WHAT lives in that app's own TEST-PLAN. Golden rule: never test on silent failure.
 
-Read order at boot: app TEST-PLAN (what) → this file (how) → `02/03` dev loop → PROGRESS (where we are).
+Read order at boot: the app's START-HERE + newest Snapshot + question log (what/where) → this file (how) → `../dev-loop/02` / `03`.
 
 ## 1. Two roles
 
@@ -77,7 +77,7 @@ SAY:   what you saw — or nothing if log proves it
 ## 7. Commands (`<pkg>` = app.json android package)
 
 ```bash
-ADB=$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe
+ADB=$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe   # or the scrcpy-bundled adb.exe (device.ps1 auto-detects)
 $ADB devices; $ADB shell pidof <pkg>; $ADB shell am force-stop <pkg>
 $ADB shell am start -a android.intent.action.VIEW -d "<deep-link>"  # dev-client relaunch
 $ADB shell screencap -p /sdcard/x.png; $ADB pull /sdcard/x.png
@@ -95,4 +95,4 @@ Quirks: Git-Bash rewrites `/sdcard` (set `MSYS_NO_PATHCONV=1` or use `exec-out c
 
 ## 8. Session close
 
-RESULT.md complete, evidence pruned ≤5, toggles restored, summary → PROGRESS.md + TEST-PLAN ticked, evidence gitignored.
+RESULT.md complete, evidence pruned ≤5, toggles restored, summary → Snapshot.md / PROGRESS.md + audit checklist ticked, evidence gitignored.

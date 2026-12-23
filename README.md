@@ -16,7 +16,7 @@
 [![rea](https://img.shields.io/badge/REA-full--potential%20lane-orange?style=flat-square)](#clean-room-competitive-deconstruction-rea-pattern)
 [![loop](https://img.shields.io/badge/loop-capture--to--app--done-blue?style=flat-square)](#the-build-done-loop)
 
-[Just Say This](#just-say-this) • [The Loop](#the-build-done-loop) • [Example Session](#example-session) • [Quick Start](#quick-start) • [REA Lane](#clean-room-competitive-deconstruction-rea-pattern) • [Requirements](#requirements) • [File Map](#file-map)
+[Just Say This](#just-say-this) • [The Loop](#the-build-done-loop) • [The Method](#the-method--why-this-is-fast) • [Ship to Play](#ship-to-play-store-publish) • [Example Session](#example-session) • [Quick Start](#quick-start) • [REA Lane](#clean-room-competitive-deconstruction-rea-pattern) • [Requirements](#requirements) • [File Map](#file-map)
 
 </div>
 
@@ -198,9 +198,11 @@ Agent: Benchmarking 4 scanner apps into benchmarks/…
 
 ## What is this?
 
-A battle-tested production process kit and automation suite for building Expo Android apps on real hardware over USB. It solves the two bottlenecks mobile developers face:
-1. **The Hardware Dev Loop:** Fast iteration over USB, automatic log filtering, clean rebuild rules, and hardware crash diagnosis.
-2. **The Blank-Canvas Problem:** Never guessing what to build — deconstruct 3–4 real competitors (REA full lane), synthesize the best flow, rebuild it better with your own code.
+A battle-tested production process kit and automation suite for taking Expo Android apps from idea to live on Google Play — built on real hardware over USB. It solves the bottlenecks that kill apps:
+1. **The Working Method:** session memory docs, live-source research, a debugging protocol, decision defaults and a clean close ritual — so nothing is re-learned or lost between sessions.
+2. **The Hardware Dev Loop:** scrcpy mirror + adb device helper, screenshot/log proof, automatic log filtering, clean rebuild rules, hardware crash diagnosis.
+3. **The Blank-Canvas Problem:** never guess what to build — deconstruct 3–4 real competitors (REA full lane), synthesize the best flow, rebuild it better with your own code.
+4. **The Launch Pipeline:** script-rendered brand/store assets, pre-ship UI + production audit, release signing/AAB/SHA-1, Play Console declarations, security audit, live policy check, and the closed-test → production gate.
 
 ---
 

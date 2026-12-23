@@ -106,7 +106,7 @@ Random restyles with no mapped reference are not Benchmark & Beat — say what m
 Benchmark 3–4 competitor apps on the Play Store for [Feature/App Name].
 Capture their flows 1-by-1 into separate folders under benchmarks/<app-name>/.
 Write the screen-to-screen match table (§6), then synthesize the best-of-3 flow
-into our app using expo-android-skill tokens and components.
+into our app using the app's own tokens and components.
 ```
 
 ---
@@ -129,8 +129,7 @@ into our app using expo-android-skill tokens and components.
    No secondary features until that path works on a real phone.
 
 4. **UI is constrained, not designed from zero**  
-   Reuse your app's existing components and styles. Do not invent a new visual system while building V1.  
-   Do not invent new visual systems while building V1.
+   Reuse your app's existing components and styles. Do not invent a new visual system while building V1.
 
 5. **Definition of done for V1**  
    - Core action works end-to-end on real hardware  
@@ -159,7 +158,7 @@ Bad onboarding = users leave before they feel value.
 
 ### Prompt Pattern
 ```
-Build a 2–3 screen onboarding using only theme tokens and core components.
+Build a 2–3 screen onboarding using only the app's own theme tokens and core components.
 Show value first. Allow skip. End by navigating into the core action.
 No long feature lists. No heavy animation.
 ```
