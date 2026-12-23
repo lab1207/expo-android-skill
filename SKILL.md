@@ -21,6 +21,8 @@ Any of these means: load this skill and self-route.
 - `Publish to Play` / `Ship to Play Store` / `Release build` / `Build AAB` (= auto-route to `publish/`: signing, SHA-1, listing, declarations, closed test, review, production)
 - `Use scrcpy` / `Mirror the phone` / `Device loop` (= auto-route to `dev-loop/16-scrcpy-and-device-control.md`)
 - `How do we work` / `How to build fast` / `Start from scratch` (= read `method/00-how-we-work.md` first)
+- `I already have an app` / `I'm mid-build` / `my app is partially built` (= `method/01-existing-app.md` — audit, retrofit, continue; no rewrite)
+- `Are the tools/framework updated?` / `stay up to date` / `new Expo SDK` (= `method/02-staying-up-to-date.md`)
 - `App icon` / `Splash` / `Store screenshots` / `Feature graphic` / `OAuth logo` (= `build/18-brand-assets-and-store-graphics.md`)
 
 If the user only says the name, read `AI_PROMPT.md` first, then route by need.
@@ -31,6 +33,8 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 |---------------------|------------|
 | New app / equip project | `AI_PROMPT.md` → `setup/04-new-app-checklist.md` |
 | **How we work** (thinking, research, decisions, debugging, session loop, memory docs) | `method/00-how-we-work.md` (read first) |
+| **Already have an app** (mid-build, stuck, shipped, existing project) | `method/01-existing-app.md` (find entry point → audit → retrofit) |
+| **Staying up to date** (tool/framework/policy changes, updates, skill maintenance) | `method/02-staying-up-to-date.md` |
 | scrcpy mirror, device helper, screenshots, taps, share-intent device tests | `dev-loop/16-scrcpy-and-device-control.md` |
 | App icon, splash, adaptive/themed icon, store screenshots, feature graphic, OAuth logo, invite card | `build/18-brand-assets-and-store-graphics.md` (specs also `publish/12`) |
 | Pre-ship audit: 35 UI states + production checks + release gate | `build/17-shippable-audit-method.md` |
@@ -61,13 +65,15 @@ Do not ask "which file?" if the table already answers.
 ## How to use
 
 1. On activate → read `method/00-how-we-work.md`, then `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
-2. New app → equip via `setup/04` (copy `kit/` scripts + `kit/docs/` templates), benchmark 3–4 apps via `build/10`, V1 scope via `build/10`.
-3. Build & prove on device: daily loop `dev-loop/02`, scrcpy + `device.ps1` `dev-loop/16`, testing `testing/06`.
-4. Stuck → `testing/07` then `testing/08`.
-5. Before calling a build shippable → `build/17-shippable-audit-method.md` (35 states + production checks).
-6. Assets (icon/splash/store graphics) → `build/18-brand-assets-and-store-graphics.md`.
-7. After "app done" → publish phase: `publish/11` → `12` → `13` → `14` → `15`.
-8. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
+2. **If the app already exists** (mid-build, partially built, shipped) → read `method/01-existing-app.md` first: find the entry point, run the read-only audit, follow the retrofit checklist — do not rewrite working code.
+3. New app → equip via `setup/04` (copy `kit/` scripts + `kit/docs/` templates), benchmark 3–4 apps via `build/10`, V1 scope via `build/10`.
+4. Build & prove on device: daily loop `dev-loop/02`, scrcpy + `device.ps1` `dev-loop/16`, testing `testing/06`.
+5. Stuck → `testing/07` then `testing/08`.
+6. Before calling a build shippable → `build/17-shippable-audit-method.md` (35 states + production checks).
+7. Assets (icon/splash/store graphics) → `build/18-brand-assets-and-store-graphics.md`.
+8. After "app done" → publish phase: `publish/11` → `12` → `13` → `14` → `15`.
+9. Something outdated / tool or framework changed → `method/02-staying-up-to-date.md`.
+10. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
 
 ## Updates ("skill has updates")
 

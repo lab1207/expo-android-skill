@@ -1,0 +1,49 @@
+name: Add a lesson / mistake
+description: Share a real mistake and the rule that prevents it (generalized, no app names)
+title: "lesson: "
+labels: [lesson]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **No app names, no secrets, no emails/fingerprints.** Generalize: what happened -> cost -> rule.
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section in testing/08-mistakes.md
+      options:
+        - A setup / scaffold
+        - B Metro / tunnel / white screen
+        - C version / native
+        - D testing / evidence
+        - E process
+        - H release / Play
+        - I tester community
+        - J app engineering
+        - K device control (scrcpy / adb)
+        - L visual assets
+    validations:
+      required: true
+  - type: textarea
+    id: lesson
+    attributes:
+      label: Lesson (3 lines max)
+      placeholder: |
+        **Title (when).** What happened, generalized. Cost: what it wasted. Rule: the check that prevents it next time.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How was the fix proven?
+      description: Log line, screenshot behavior, official doc quote, test output (no personal data).
+    validations:
+      required: true
+  - type: dropdown
+    id: guide
+    attributes:
+      label: Should a guide change too?
+      options:
+        - "Yes — I'll mention which in the notes"
+        - "No, lesson + 07 row is enough"
+        - "Not sure"

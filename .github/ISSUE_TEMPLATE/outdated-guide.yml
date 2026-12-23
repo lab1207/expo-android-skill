@@ -1,0 +1,36 @@
+name: Outdated guide / tool / framework change
+description: A tool, Expo SDK, Play rule or console path changed and the skill says something stale
+title: "outdated: "
+labels: [outdated]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Guide file + section/line
+      placeholder: e.g. publish/11-release-build-and-signing.md §7.3
+    validations:
+      required: true
+  - type: textarea
+    id: changed
+    attributes:
+      label: What changed?
+      description: Quote the new official wording / version / behavior.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source link
+      placeholder: https://docs.expo.dev/... or https://support.google.com/...
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date checked (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested replacement wording (optional)
