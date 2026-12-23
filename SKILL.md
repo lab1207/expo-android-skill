@@ -18,6 +18,7 @@ Any of these means: load this skill and self-route.
 - `Skill was updated — use the latest expo-android-skill`
 - `Benchmark competitor apps for [app idea]`
 - `I want to build [app idea]` / `I wanted to build this app` (= auto-run Benchmark & Beat: install 3–4 same-category apps, walk 1-by-1, synthesize, then build)
+- `Publish to Play` / `Ship to Play Store` / `Release build` / `Build AAB` (= auto-route to `publish/`: signing, SHA-1, listing, declarations, closed test, review, production)
 
 If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 
@@ -40,6 +41,14 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | Too many screens / never finish V1 / onboarding / motion / screenshot "build this" | `build/10-mvp-speed-and-feel.md` |
 | Past V1, still want quality | `build/10` (After V1 section) |
 | Skill updated | Re-read `CHANGELOG.md` + changed guides; apply latest rules |
+| Publishing / release / Play Store | `publish/README.md` → route below |
+| Release build, signing, AAB, R8, Crashlytics symbols | `publish/11-release-build-and-signing.md` |
+| Google Sign-In error 10, Play SHA-1 / App Signing, OAuth consent | `publish/11-release-build-and-signing.md` §7 |
+| Store listing copy / assets / ASO / declarations / review / production | `publish/12-play-store-publishing.md` |
+| Play rules changed? pricing? privacy policy? website/support inbox? | `publish/13-play-policy-and-privacy.md` |
+| Before first upload: security audit, secrets, manifest, deps | `publish/14-release-security-audit.md` |
+| 12 testers / 14 days, Google Group, invite, opt-in vs store link, apply for production | `publish/15-closed-test-tester-playbook.md` |
+| "App done" → what is next | `publish/README.md` (ship phase starts) |
 
 Do not ask "which file?" if the table already answers.
 
@@ -48,7 +57,8 @@ Do not ask "which file?" if the table already answers.
 1. On activate → read `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
 2. New app → equip via `setup/04`, benchmark 3–4 apps via `build/10`, V1 scope via `build/10`.
 3. Stuck → `testing/07` then `testing/08`.
-4. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
+4. After "app done" → publish phase: `publish/11` → `12` → `13` → `14` → `15`.
+5. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
 
 ## Updates ("skill has updates")
 
@@ -63,7 +73,7 @@ Pulling/cloning the repo is the user's job. Once files on disk are new, "use upd
 
 ## How to add a lesson (2 min)
 
-Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope):
+Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope / H release+Play / I tester community / J app engineering):
 
 ```
 N. **Title (when).** What happened, generalized (no app names).

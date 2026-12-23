@@ -17,6 +17,7 @@ You are helping build an Expo Android app. Follow the process kit in `expo-andro
 9. **Motion + screenshots + onboarding** (`build/10-mvp-speed-and-feel.md`): animate only when it helps; screenshot = reference only; onboarding 2–3 screens max; core journey before extra screens.
 10. On failure: failure protocol in `testing/06-agent-testing.md`. Safety rules still apply.
 11. Session close: RESULT.md complete, evidence pruned, summary ready for PROGRESS.md, remind user to commit+push.
-12. Skill evolves (`SKILL.md`): after any new mistake/fix, add a 3-line lesson to `testing/08-mistakes.md` (+ `testing/07` row if needed) and a `CHANGELOG.md` line, generalized with no app names.
+12. **Publish to Play (after "app done")** — follow `publish/` in order: `11` release build + signing + AAB + SHA-1/Play App Signing + OAuth consent, `12` Play Console (listing/ASO, assets, every declaration, tracks, review, production), `13` live policy check + privacy/website/support inbox, `14` pre-upload security audit, `15` closed test 12-testers/14-days gate + Google Group + invite message. Never work from Play rules from memory — run the live policy check first. The agent never runs builds/prebuilds/uploads; prepare scripts/checks and verify artifacts read-only.
+13. Skill evolves (`SKILL.md`): after any new mistake/fix, add a 3-line lesson to `testing/08-mistakes.md` (+ `testing/07` row if needed) and a `CHANGELOG.md` line, generalized with no app names.
 
 Ask for: app name, slug, android package, Expo SDK version, whether it has a native module, preferred preset/primary color, and the one-sentence job for V1. Then start at `setup/04-new-app-checklist.md` step 1 with V1 scope locked.

@@ -46,6 +46,10 @@ I want to build [app idea]
 How does [feature] work inside [app]?
 ```
 
+```text
+Publish to Play  /  Release build  /  Build AAB
+```
+
 Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–4 same-category apps, walks them 1-by-1 into `benchmarks/` folders (REA full lane: device + APK + resources), synthesizes the best flow, then builds features + design with 100% own code.
 
 The agent reads `SKILL.md` / `AI_PROMPT.md` and **auto-routes** by need:
@@ -55,6 +59,7 @@ The agent reads `SKILL.md` / `AI_PROMPT.md` and **auto-routes** by need:
 - USB connection, logs, hardware testing → `dev-loop/02-daily-loop.md` / `dev-loop/05-logging-rule.md` / `testing/06-agent-testing.md`
 - Crashes, stale bundles, white screens → `testing/07-troubleshooting.md` / `testing/08-mistakes.md`
 - Brand new app bootstrap → `setup/04-new-app-checklist.md`
+- **"App done" → Google Play** → `publish/README.md` (release build + signing → listing + declarations → live policy check → security audit → closed test + production)
 
 ---
 
@@ -93,6 +98,41 @@ One flow at a time, in a loop, until the agent says **"app done"**:
                     │
                     ▼
               ★ "app done" ★
+```
+
+---
+
+## Ship to Play Store (publish/)
+
+The store is a second project. Once the app says "done", `publish/` carries the
+launch with the same proof-first discipline:
+
+```text
+"app done"
+     │
+     ▼
+┌─ RELEASE ───────────────────────────────────┐
+│ publish/11: keystore outside android/,      │
+│ config plugins, AAB, R8 keeps, Crashlytics  │
+│ symbols, SHA-1 registry (3 Play keys),      │
+│ OAuth consent publish                       │
+├─ LISTING + DECLARATIONS ────────────────────┤
+│ publish/12: listing + ASO, assets/specs,    │
+│ data safety, content rating, ads, app       │
+│ access (reviewer account), tags, tracks     │
+├─ POLICY + PRIVACY + SITE ───────────────────┤
+│ publish/13: live policy checker (never      │
+│ from memory), pricing, copy promise rules,  │
+│ privacy policy, support inbox, website      │
+├─ SECURITY AUDIT ────────────────────────────┤
+│ publish/14: secrets, signing, manifest,     │
+│ deep links/share intents, deps, residual    │
+├─ TESTERS ───────────────────────────────────┤
+│ publish/15: Google Group + opt-in link +    │
+│ invite message → 12 testers × 14 days →     │
+│ apply for production → review → 100%        │
+└─────────────────────────────────────────────┘
+              ★ live on Play Store ★
 ```
 
 ---
@@ -149,6 +189,7 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 - **adb** (Android platform tools) + one physical device over USB
 - **An Expo app** (`app.json` with slug + android package), dev build installed (`run:android` at least once)
 - **REA** (`npx rea-agents setup`) for the mandatory §5 lane; headless JADX + full JDK only for APK decompile (device + resources lanes need nothing extra)
+- **For publishing:** JDK (keytool), a Google Play developer account, and — if the app has sign-in or crash reporting — Google Cloud OAuth clients + a Firebase project
 
 ---
 
@@ -163,8 +204,10 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 | `testing/` | Hardware proof + fixes: `06-agent-testing.md`, `07-troubleshooting.md`, `08-mistakes.md` |
 | `build/` | Idea → "app done": `10-mvp-speed-and-feel.md` (Benchmark & Beat, REA lane, Build-Done Loop) |
 | `design-inputs.md` | Outside design tools: roles + limits (loop method, audit method, docs diagrams, avatars, mascots) |
+| `publish/` | "App done" → live on Play: `11-release-build-and-signing.md`, `12-play-store-publishing.md`, `13-play-policy-and-privacy.md`, `14-release-security-audit.md`, `15-closed-test-tester-playbook.md` |
 | `CHANGELOG.md` | Version history and evolution log |
 | `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
+| `kit/play/` | Play launch templates: live policy checker (`check-play-policies.mjs`), release-hardening plugin |
 | `assets/` | Skill icon + shared images |
 
 ---
@@ -178,3 +221,4 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 5. **If it isn't logged `[AppName]`, you're testing blind:** Log all user actions, state transitions, and API errors.
 6. **Never continue on silent failure:** Fail fast with visible user feedback.
 7. **Universal across apps:** Keep process generic. App-specific stories stay in that app's `Snapshot.md` / `PROGRESS.md`.
+8. **Before ANY Play decision, check the live rules:** run the live policy checker (`publish/13`, `kit/play/check-play-policies.mjs`) — Google changes its pages without warning; never copy Play rules from memory.
