@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5C4EE5"/>
+      <stop offset="1" stop-color="#2B2390"/>
+    </linearGradient>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#171033"/>
+    </linearGradient>
+    <radialGradient id="glowP" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5C4EE5" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5C4EE5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FBBF24" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="#F5F6FA"/>
+  <circle cx="512" cy="360" r="330" fill="#5C4EE5" opacity="0.05"/>
+  
+  <g transform="translate(332,92) scale(0.703125)">
+    <rect width="512" height="512" rx="118" fill="url(#tile)"/>
+    <rect x="172" y="86" width="168" height="286" rx="34" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+    <line x1="220" y1="118" x2="292" y2="118" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+    <path d="M214 196 L246 226 L214 256" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="262" y1="256" x2="306" y2="256" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.92"/>
+    <circle cx="352" cy="352" r="70" fill="#34D399" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M322 352 L344 374 L384 330" fill="none" stroke="#0B1020" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="512" y="600" text-anchor="middle" font-family="Objectivity Black, Objectivity, Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" fill="#0F172A">expo-android-skill</text>
+  <text x="512" y="668" text-anchor="middle" font-family="Objectivity, Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" letter-spacing="5" fill="#4B5563">BUILD  ·  PROVE  ·  SHIP TO PLAY</text>
+  <text x="512" y="736" text-anchor="middle" font-family="Objectivity, Segoe UI, Arial, sans-serif" font-size="26" fill="#6B7280">Expo SDK 57+  ·  React Native  ·  Android  ·  Google Play</text>
+</svg>
