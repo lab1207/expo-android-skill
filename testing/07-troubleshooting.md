@@ -38,5 +38,14 @@
 | App bundle megabytes bigger than expected | vector icons imported from `@expo/vector-icons` root | import per-family entry points; measure `npx expo export` |
 | OAuth consent logo rejected "does not uniquely identify your brand" | generic launcher tile used as logo | wordmark + mark logo, no Google marks, publish consent branding + app |
 | Static site edit not live after push | host project not Git-connected | check Git Provider; manual deploy or connect repo; verify live page |
+| `adb devices` shows nothing / `No phone found` | data cable / locked / USB debugging prompt | unlock, data cable, accept "Allow USB debugging"; `scrcpy` bundle adb or SDK platform-tools auto-detected |
+| Taps / scrcpy clicks ignored on Samsung | "USB debugging (Security settings)" off | enable it, or ask the user to tap in the scrcpy window |
+| `scrcpy.exe not found` when mirroring | scrcpy not installed / not on PATH | `winget install --id Genymobile.scrcpy` or unzip release to Downloads; screenshots still work without mirror |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | same package installed with a different signing key | uninstall old build first (only when the user asks) |
+| `more than one device/emulator` | two phones attached | pass `-Serial <id>` (from `device.ps1 -Action status`) |
+| Screenshot black / off / lock screen | phone slept | `adb shell svc power stayon true`, unlock, re-capture |
+| Icon looks tiny / corners clipped / black line at art edge | untrimmed source / tile too big / sharp `contain` opaque pad | trim first, 70% legacy 66% adaptive, transparent pad (`build/18`) |
+| Themed icon blank white square | used opaque tile alpha as silhouette | extract brand glyph mask (`build/18`) |
+| Play rejects app icon format | 24-bit RGB file | 512×512 **32-bit RGBA** opaque alpha (`build/18`) |
 
 Escape hatch: restart PC → plug → start `.bat`. Clears zombies/ports/daemons.

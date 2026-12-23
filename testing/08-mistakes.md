@@ -127,3 +127,27 @@
 98. **Foreground share crash inside a native share module.** `CursorIndexOutOfBoundsException` on `onNewIntent` from unguarded cursor/provider access. Rule: patch/guard every cursor and provider path in the native module; test cold + warm + foreground shares.
 99. **Tested shares in one case only.** Cold vs warm and source-app differences hid two independent bugs. Rule: run the full matrix **{source app} × {file type} × {cold, warm}** on the release build and keep the log lines per pass.
 100. **Config changes needed a native rebuild but the session assumed hot reload.** Icons/manifest/plugins are baked at prebuild. Rule: `app.json` / plugin / icon / permission changes = prebuild + rebuild + re-verify; never trust stale `android/`.
+
+## K. Device control (scrcpy / adb) mistakes
+
+101. **Treated the scrcpy window as proof.** The agent cannot see that window. Rule: a screen counts as verified only after `device.ps1 -Action shot` captures it into `testing/<date>/` and the PNG is read back; the mirror is for the human.
+102. **Tried to inject a share with `am start --eu android.intent.extra.STREAM <content-uri>`.** The shell cannot grant the target app temporary read access → app logs `openInputStream failed … has no access`. Rule: share from a **real share sheet** in a real source app; test `{source} × {type} × {cold, warm}`; sources differ (`EXTRA_STREAM` vs `ClipData` only).
+103. **Taps silently ignored on one ROM.** The screen mirrored fine but input injection was off (Samsung: "USB debugging (Security settings)"). Rule: enable it, or ask the user to tap in the scrcpy window; always verify the tap changed the screen.
+104. **Hard-coded the Android SDK adb path.** Another machine had only the scrcpy-bundled adb (no SDK). Rule: discover **scrcpy-bundled adb → PATH → SDK platform-tools** (`kit/scripts/device.ps1`, `start-app.ps1` do this).
+105. **Waited for JS logs on a release build.** Release strips `console.log`. Rule: release debugging = logcat (`AndroidRuntime`, `FATAL EXCEPTION`, native tags); dev build for JS logs/hot reload. `FATAL EXCEPTION` = instant fail.
+106. **Left the phone asleep mid-test.** Taps hit the lock screen / wrong surface. Rule: `adb shell svc power stayon true` as the first command each session; check focus before taps; restore toggles after failure-path tests.
+107. **`adb exec-out screencap > file` in PowerShell corrupted the PNG.** Rule: device-side `screencap -p /sdcard/...` + `adb pull` only (the helper's `shot` action does this).
+
+## L. Visual assets / brand / store graphics mistakes
+
+108. **Scaled the untrimmed icon source.** The visible tile ended up tiny inside a big square. Rule: `trim()` the transparent margin first, then scale — legacy icon tile at **70%** (70% square = 99% diagonal → circular mask never cuts corners), adaptive foreground **66%** (only the centre 66% is visible).
+109. **sharp `fit: 'contain'` padded with opaque black.** A black line appeared at the art's bottom edge. Rule: pass `background: { r:0, g:0, b:0, alpha:0 }` for transparent padding; read the PNG back.
+110. **Used the opaque tile's alpha silhouette as the themed icon.** It was a blank white square. Rule: extract the brand **glyph** with a colour-threshold mask, crop to bounds, centre at ~56% of the canvas.
+111. **Uploaded the Play app icon as 24-bit RGB.** Play's spec: **512×512, 32-bit RGBA PNG** (opaque alpha), full square (Play masks corners), no shadow, ≤1 MB. Rule: `ensureAlpha()` + assert `channels===4`; script the icon build from committed source art.
+112. **Splash background hex did not match the app/theme.** Launch showed a colour seam/flash. Rule: one shared hex in `app.json` and the theme token; native splash only (no JS overlay) held until session restore resolves (min/max timeout); icon/splash changes require prebuild.
+113. **Screenshot generator left old files in the output folder.** Rule: wipe the output dir at the start, assert every output's size/channels/no-alpha, write `alt-text.txt`, and read the rendered PNGs back visually.
+114. **Headline collided with the phone frame / chip ran off-canvas.** Rule: scale headline by line count, keep phone below the text band, estimate chip width and clamp x inside the canvas.
+115. **OAuth consent logo rejected as not brand-unique.** The launcher artwork (generic tile) failed. Rule: brand's own mark + wordmark, colour sampled from the artwork pixels, no third-party iconography; verify legible at 120×120 and 4× zoom.
+116. **Feature graphic repeated the short description and used deal words.** Rule: one promise headline + 3–4 **new factual** bullets + real captures as floating cards (no device frame), no "Free/#1/No Ads", alt text, 1024×500 24-bit PNG no alpha.
+117. **English screenshots copied into other locale folders.** Rule: never upload placeholder locale assets; publish the English listing until real localized assets exist.
+118. **Store screenshots looked like raw UI dumps.** Rule: screenshots are ads — one idea per slide, top-third headline with one accent word, deliberate gradient background + glow + edge decoration, phone frame with soft shadow (+ slight rotation), real capture clipped inside, optional floating chip with one real fact; same brand fonts across slides; verify at thumbnail scale.

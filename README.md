@@ -50,15 +50,26 @@ How does [feature] work inside [app]?
 Publish to Play  /  Release build  /  Build AAB
 ```
 
+```text
+Use scrcpy  /  Mirror the phone
+```
+
+```text
+App icon  /  Store screenshots  /  Feature graphic
+```
+
 Saying "I want to build [X]" auto-runs Benchmark & Beat: the agent installs 3–4 same-category apps, walks them 1-by-1 into `benchmarks/` folders (REA full lane: device + APK + resources), synthesizes the best flow, then builds features + design with 100% own code.
 
 The agent reads `SKILL.md` / `AI_PROMPT.md` and **auto-routes** by need:
 - New idea / "I want to build [X]" / improve one flow → `build/10-mvp-speed-and-feel.md` (Benchmark & Beat + Build-Done Loop)
 - How something works under the hood → `build/10-mvp-speed-and-feel.md` (§5 REA lane)
 - Designing screens / UI layout / colors → developer-owned (past lessons: `testing/08-mistakes.md` F)
-- USB connection, logs, hardware testing → `dev-loop/02-daily-loop.md` / `dev-loop/05-logging-rule.md` / `testing/06-agent-testing.md`
+- **How we work** (thinking, research, decisions, debugging, session memory) → `method/00-how-we-work.md`
+- USB connection, logs, hardware testing, **scrcpy mirror + device helper** → `dev-loop/02-daily-loop.md` / `dev-loop/16-scrcpy-and-device-control.md` / `dev-loop/05-logging-rule.md` / `testing/06-agent-testing.md`
 - Crashes, stale bundles, white screens → `testing/07-troubleshooting.md` / `testing/08-mistakes.md`
-- Brand new app bootstrap → `setup/04-new-app-checklist.md`
+- Brand new app bootstrap → `setup/04-new-app-checklist.md` (+ `kit/docs/` templates)
+- **Icons, splash, adaptive/themed icon, store screenshots, feature graphic, OAuth logo** → `build/18-brand-assets-and-store-graphics.md`
+- **Pre-ship audit: 35 UI states + production checks** → `build/17-shippable-audit-method.md`
 - **"App done" → Google Play** → `publish/README.md` (release build + signing → listing + declarations → live policy check → security audit → closed test + production)
 
 ---
@@ -99,6 +110,27 @@ One flow at a time, in a loop, until the agent says **"app done"**:
                     ▼
               ★ "app done" ★
 ```
+
+---
+
+## The Method — why this is fast
+
+We already finished the race once; the skill is the memory of it — so a new
+session **starts from the finish line, not from somewhere random**
+(`method/00-how-we-work.md`):
+
+- **Read before acting** — the router, the method guide, the app's
+  START-HERE + newest Snapshot + question log.
+- **Decide once, write it down** — docs are the memory; chat is not.
+- **One flow at a time, proven on a real phone** — logs + dump + a screenshot
+  you read back; the human watches in scrcpy, the agent inspects through
+  `scripts/device.ps1`.
+- **Research live, official, exact-version sources** — never Play rules or SDK
+  behavior from memory; snapshot + checker scripts turn rules into a tripwire.
+- **Mechanism before fix** — capture, classify, instrument, isolate, read the
+  source/jar, smallest fix, re-run the same proof, write a 3-line lesson.
+- **Close every session cleanly** — RESULT.md, Snapshot, question log, lessons,
+  commit + push.
 
 ---
 
@@ -156,7 +188,7 @@ Agent: Benchmarking 4 scanner apps into benchmarks/…
 ## Quick Start
 
 1. **Attach** this repository (or link via `~/.agents/skills/`) to any AI agent session.
-2. **Plug the phone in**, run the start `.bat` + watch `.bat` from the equipped app (user's own shell).
+2. **Plug the phone in**, install **scrcpy** once (`winget install Genymobile.scrcpy`), run the start `.bat` + watch `.bat` from the equipped app (user's own shell). The launcher opens the scrcpy mirror window; if scrcpy is missing, screenshots still work via `scripts\device.ps1`.
 3. **Say** `Follow expo-android-skill` — or just `I want to build [X]`.
 
 > **Attach this repository (or link via `~/.agents/skills/`) to any AI agent session when starting or continuing an Expo Android app.**
@@ -198,16 +230,19 @@ REA lane setup (one-time per machine) lives in `build/10-mvp-speed-and-feel.md` 
 | File | Job |
 |---|---|
 | `SKILL.md` | Skill entry point, triggers, and auto-routing table |
-| `AI_PROMPT.md` | Full bootstrap instructions for a new AI session (Autonomous UI Mode) |
-| `setup/` | First contact: `01-phone-setup.md`, `04-new-app-checklist.md` |
-| `dev-loop/` | Daily USB rhythm: `02-daily-loop.md`, `03-rebuild-rules.md`, `05-logging-rule.md` |
+| `AI_PROMPT.md` | Full bootstrap instructions for a new AI session |
+| `method/` | How we think & work: `00-how-we-work.md` (session loop, memory docs, research playbook, debugging, decision defaults, calendar, anti-patterns) |
+| `setup/` | First contact: `01-phone-setup.md` (USB + scrcpy), `04-new-app-checklist.md` |
+| `dev-loop/` | Daily USB rhythm: `02-daily-loop.md`, `03-rebuild-rules.md`, `05-logging-rule.md`, `16-scrcpy-and-device-control.md` |
 | `testing/` | Hardware proof + fixes: `06-agent-testing.md`, `07-troubleshooting.md`, `08-mistakes.md` |
-| `build/` | Idea → "app done": `10-mvp-speed-and-feel.md` (Benchmark & Beat, REA lane, Build-Done Loop) |
-| `design-inputs.md` | Outside design tools: roles + limits (loop method, audit method, docs diagrams, avatars, mascots) |
+| `build/` | Idea → "app done": `10-mvp-speed-and-feel.md`, `17-shippable-audit-method.md` (35 states + production checks), `18-brand-assets-and-store-graphics.md` (icon/splash/screenshots/feature graphic/logos) |
 | `publish/` | "App done" → live on Play: `11-release-build-and-signing.md`, `12-play-store-publishing.md`, `13-play-policy-and-privacy.md`, `14-release-security-audit.md`, `15-closed-test-tester-playbook.md` |
+| `design-inputs.md` | Outside design tools: roles + limits (loop method, audit method, docs diagrams, avatars, mascots, programmatic assets) |
 | `CHANGELOG.md` | Version history and evolution log |
-| `kit/` | Reusable scripts: launcher, live log watcher, logger templates |
+| `kit/` | Reusable scripts: launcher (opens scrcpy), live log watcher, logger templates |
+| `kit/scripts/` | `start-app.ps1`, `watch-logs.ps1`, `device.ps1` (status/shot/dump/tap/swipe/log/mirror/launch/install) |
 | `kit/play/` | Play launch templates: live policy checker (`check-play-policies.mjs`), release-hardening plugin |
+| `kit/docs/` | Doc templates: START-HERE, Snapshot, QUESTION-ANSWER-LOG, RESULT, YOU-TODO |
 | `assets/` | Skill icon + shared images |
 
 ---

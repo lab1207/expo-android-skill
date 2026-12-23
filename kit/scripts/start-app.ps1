@@ -10,6 +10,7 @@
 
 param(
   [switch]$Auto,
+  [switch]$NoMirror,
   [string]$ProjectRoot = ''
 )
 
@@ -19,7 +20,48 @@ $ProgressPreference    = 'SilentlyContinue'
 if ($ProjectRoot -eq '') {
   $ProjectRoot = Split-Path -Parent $PSScriptRoot
 }
-$adb = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'
+
+# Tool discovery: scrcpy-bundled adb -> PATH -> Android SDK platform-tools.
+# scrcpy.exe is optional (only needed to open the mirror window).
+function Find-InDirs([string[]]$Dirs, [string]$FileName) {
+  foreach ($d in $Dirs) {
+    if (-not $d) { continue }
+    $p = Join-Path $d $FileName
+    if (Test-Path -LiteralPath $p) { return $p }
+  }
+  return $null
+}
+$scrcpyDirs = @()
+$dl = Join-Path $env:USERPROFILE 'Downloads'
+if (Test-Path -LiteralPath $dl) {
+  $scrcpyDirs += @(Get-ChildItem -LiteralPath $dl -Directory -Filter 'scrcpy-win64*' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | ForEach-Object { $_.FullName })
+}
+$wingetRoot = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'
+if (Test-Path -LiteralPath $wingetRoot) {
+  foreach ($pkg in @(Get-ChildItem -LiteralPath $wingetRoot -Directory -Filter '*scrcpy*' -ErrorAction SilentlyContinue)) {
+    $scrcpyDirs += @(Get-ChildItem -LiteralPath $pkg.FullName -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    $scrcpyDirs += $pkg.FullName
+  }
+}
+$adb    = Find-InDirs $scrcpyDirs 'adb.exe'
+$scrcpy = Find-InDirs $scrcpyDirs 'scrcpy.exe'
+if (-not $adb) {
+  $cmd = Get-Command adb -ErrorAction SilentlyContinue
+  if ($cmd -and $cmd.Source) { $adb = $cmd.Source }
+}
+if (-not $adb -and $env:ANDROID_HOME) {
+  $p = Join-Path $env:ANDROID_HOME 'platform-tools\adb.exe'
+  if (Test-Path -LiteralPath $p) { $adb = $p }
+}
+if (-not $adb) {
+  $p = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'
+  if (Test-Path -LiteralPath $p) { $adb = $p }
+}
+if (-not $scrcpy) {
+  $cmd = Get-Command scrcpy -ErrorAction SilentlyContinue
+  if ($cmd -and $cmd.Source) { $scrcpy = $cmd.Source }
+}
 
 function Write-Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
 function Write-Ok($msg)   { Write-Host "    OK: $msg" -ForegroundColor Green }
@@ -67,7 +109,7 @@ function Test-Metro {
 }
 
 Write-Step 'Checking phone connection'
-if (-not (Test-Path $adb)) { Write-Bad "adb not found at $adb"; End-Script }
+if (-not $adb) { Write-Bad "adb not found (checked scrcpy bundle, PATH, Android SDK). Install scrcpy or platform-tools."; End-Script }
 $deviceLines = @((& $adb devices) | Where-Object { $_ -match '\t(device|unauthorized|offline)\s*$' })
 if ($deviceLines.Count -eq 0) {
   Write-Bad 'No phone detected.'
@@ -80,6 +122,7 @@ if (($deviceLines -join ' ') -match 'unauthorized|offline') {
   End-Script
 }
 Write-Ok "Phone detected: $($deviceLines[0] -replace '\s+', ' ')"
+$serial = ($deviceLines[0] -split '\s+')[0]
 
 Write-Step 'Checking Metro (JS server phone loads code from)'
 if (Test-Metro) {
@@ -116,7 +159,7 @@ Start-Sleep -Milliseconds 800
 Start-Sleep -Seconds 3
 $appPid = (& $adb shell pidof $appPackage)
 if (-not $appPid) {
-  # Deep-link scheme (exp+slug) may not exist on this build — a plain
+  # Deep-link scheme (exp+slug) may not exist on this build - a plain
   # run APK only registers the app scheme. Fall back to a plain launch;
   # the client reopens its last project automatically.
   Write-Host '    Deep link unresolved - falling back to plain launch...' -ForegroundColor Yellow
@@ -130,6 +173,15 @@ if (-not $appPid) {
 }
 Write-Ok "$($expo.name) running (pid $($appPid.Trim())) - watch phone"
 
+if (-not $NoMirror -and $scrcpy) {
+  Write-Step 'Opening scrcpy mirror window'
+  Start-Process -FilePath $scrcpy -WorkingDirectory (Split-Path -Parent $scrcpy) -ArgumentList @('-s', $serial)
+  Write-Ok 'scrcpy opened - close the window when done'
+} elseif (-not $NoMirror) {
+  Write-Host '    scrcpy.exe not found - mirror skipped (winget install --id Genymobile.scrcpy).' -ForegroundColor Yellow
+  Write-Host '    Screenshots still work: scripts\device.ps1 -Action shot' -ForegroundColor Yellow
+}
+Write-Host 'Stop cues: Ctrl+C in the Metro terminal stops Metro; close the scrcpy window stops mirroring.' -ForegroundColor Yellow
 Write-Host ''
 Write-Host 'White screen still? 1. Wait ~10s 2. Rerun script 3. See 07-troubleshooting.md' -ForegroundColor Yellow
 Write-Host ''

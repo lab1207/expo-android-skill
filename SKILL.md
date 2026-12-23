@@ -19,6 +19,9 @@ Any of these means: load this skill and self-route.
 - `Benchmark competitor apps for [app idea]`
 - `I want to build [app idea]` / `I wanted to build this app` (= auto-run Benchmark & Beat: install 3–4 same-category apps, walk 1-by-1, synthesize, then build)
 - `Publish to Play` / `Ship to Play Store` / `Release build` / `Build AAB` (= auto-route to `publish/`: signing, SHA-1, listing, declarations, closed test, review, production)
+- `Use scrcpy` / `Mirror the phone` / `Device loop` (= auto-route to `dev-loop/16-scrcpy-and-device-control.md`)
+- `How do we work` / `How to build fast` / `Start from scratch` (= read `method/00-how-we-work.md` first)
+- `App icon` / `Splash` / `Store screenshots` / `Feature graphic` / `OAuth logo` (= `build/18-brand-assets-and-store-graphics.md`)
 
 If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 
@@ -27,7 +30,11 @@ If the user only says the name, read `AI_PROMPT.md` first, then route by need.
 | User need / symptom | Open first |
 |---------------------|------------|
 | New app / equip project | `AI_PROMPT.md` → `setup/04-new-app-checklist.md` |
-| Store assets (logo, listing, screenshots) | `setup/04-new-app-checklist.md` (step 10) |
+| **How we work** (thinking, research, decisions, debugging, session loop, memory docs) | `method/00-how-we-work.md` (read first) |
+| scrcpy mirror, device helper, screenshots, taps, share-intent device tests | `dev-loop/16-scrcpy-and-device-control.md` |
+| App icon, splash, adaptive/themed icon, store screenshots, feature graphic, OAuth logo, invite card | `build/18-brand-assets-and-store-graphics.md` (specs also `publish/12`) |
+| Pre-ship audit: 35 UI states + production checks + release gate | `build/17-shippable-audit-method.md` |
+| Store assets (logo, listing, screenshots) | `setup/04-new-app-checklist.md` (step 10) + `build/18` |
 | Daily plug phone + test | `dev-loop/02-daily-loop.md` |
 | Rebuild / white screen / stale bundle | `dev-loop/03-rebuild-rules.md` + `testing/07-troubleshooting.md` |
 | Logging missing / blind testing | `dev-loop/05-logging-rule.md` |
@@ -54,11 +61,14 @@ Do not ask "which file?" if the table already answers.
 
 ## How to use
 
-1. On activate → read `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
-2. New app → equip via `setup/04`, benchmark 3–4 apps via `build/10`, V1 scope via `build/10`.
-3. Stuck → `testing/07` then `testing/08`.
-4. After "app done" → publish phase: `publish/11` → `12` → `13` → `14` → `15`.
-5. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
+1. On activate → read `method/00-how-we-work.md`, then `AI_PROMPT.md` (full process) unless the user is clearly on one symptom only.
+2. New app → equip via `setup/04` (copy `kit/` scripts + `kit/docs/` templates), benchmark 3–4 apps via `build/10`, V1 scope via `build/10`.
+3. Build & prove on device: daily loop `dev-loop/02`, scrcpy + `device.ps1` `dev-loop/16`, testing `testing/06`.
+4. Stuck → `testing/07` then `testing/08`.
+5. Before calling a build shippable → `build/17-shippable-audit-method.md` (35 states + production checks).
+6. Assets (icon/splash/store graphics) → `build/18-brand-assets-and-store-graphics.md`.
+7. After "app done" → publish phase: `publish/11` → `12` → `13` → `14` → `15`.
+8. After fix → add a short lesson to `testing/08` (and update guides if the rule changed).
 
 ## Updates ("skill has updates")
 
@@ -73,7 +83,7 @@ Pulling/cloning the repo is the user's job. Once files on disk are new, "use upd
 
 ## How to add a lesson (2 min)
 
-Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope / H release+Play / I tester community / J app engineering):
+Add to `testing/08-mistakes.md` in the right section (A setup / B Metro / C version-native / D testing / E process / F UI / G MVP-scope / H release+Play / I tester community / J app engineering / K device control / L visual assets):
 
 ```
 N. **Title (when).** What happened, generalized (no app names).

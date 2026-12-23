@@ -4,16 +4,18 @@ Kit in `../kit/`: launcher + log watcher + `.bat` files + `logger.ts`. Scripts a
 
 | Kit file | Job |
 |---|---|
-| `../kit/scripts/start-app.ps1` | Phone check → Metro → tunnel → relaunch → verify |
+| `../kit/scripts/start-app.ps1` | Phone check → Metro → tunnel → relaunch → verify → opens scrcpy mirror (if installed; `-NoMirror` skips) |
 | `../kit/scripts/watch-logs.ps1` | Live logs: all app-process logs by pid; `-Filtered` = quiet 3-tag view |
+| `../kit/scripts/device.ps1` | Agent/user device helper: status, shot, dump, tap, swipe, log, clear-log, mirror, launch, install, uninstall (reads app.json; screenshots → `testing/<date>/`) |
 | `../kit/start-app.bat` / `../kit/watch-logs.bat` | Double-click entry points (rename per app) |
 | `../kit/logger.ts` | `[AppName]` log()/logError() |
+| `../kit/docs/*.template.md` | START-HERE, Snapshot, QUESTION-ANSWER-LOG, RESULT, YOU-TODO skeletons — copy into the app's docs on day 0 |
 
 Steps:
 
 1. **Scaffold** (e.g. `npx create-expo-app MyApp`) in workspace.
 2. **Identity in `app.json`**: `expo.slug`, `expo.android.package` (e.g. `com.myapp.app`). Launcher reads these — no script edits.
-3. **Copy kit in**: `../kit/scripts/` → `MyApp/scripts/`, rename `.bat` files (e.g. `start-myapp.bat`), add `src/logger.ts` with new prefix (e.g. `[MyApp]`).
+3. **Copy kit in**: `../kit/scripts/` → `MyApp/scripts/` (start-app, watch-logs, **device.ps1**), rename `.bat` files (e.g. `start-myapp.bat`), add `src/logger.ts` with new prefix (e.g. `[MyApp]`). Install **scrcpy** (`winget install Genymobile.scrcpy` — see `01-phone-setup.md` §2b) so the launcher opens the phone mirror.
 4. **Set `$NativeTag`** top of `watch-logs.ps1` to native module TAG. No native module yet? Leave it — JS logs still work.
 5. **`.gitignore`**: add `metro.log`, `testing/`, `benchmarks/`, `signing/`, `*.keystore`, `*.jks`, `release-signing.properties`, `google-services.json` (raw captures + secrets stay local).
 6. **Wire logging from minute one** (see 05): every screen/action/state via `log()`/`logError()`.
@@ -29,5 +31,6 @@ Steps:
 9. **Daily loop**: plug → start `.bat` + watch `.bat` → tap with logs visible.
 10. **Store assets (before any release):** adaptive launcher icon (Expo config, verify on device — never assume file type), feature graphic, short + full listing description in your own words, screenshots (reuse Build-Done proof keepers), privacy-policy URL, category + content rating. No competitor assets, images, or text reused — clean-room applies to the listing too. Full rules + specs: `../publish/12-play-store-publishing.md`.
 11. **When the app is "done" → publish** (`../publish/`): release build + signing + AAB (`11`), Play Console listing/declarations/tracks (`12`), live policy check + privacy/website (`13`), security audit (`14`), closed test 12/14 gate + tester invite (`15`).
+12. **Start the memory system on day 0:** copy `../kit/docs/*.template.md` into `docs/` (START-HERE, Snapshot, QUESTION-ANSWER-LOG, YOU-TODO, RESULT) and write the first entries. Follow `../method/00-how-we-work.md` — docs are the memory between sessions.
 
 Requires: Expo app (`app.json` with slug + android package), dev build APK installed (`run:android` at least once). Expo Go won't work for native modules — dev build only.

@@ -14,6 +14,14 @@ Read order at boot: app TEST-PLAN (what) → this file (how) → `02/03` dev loo
 | Stream logs (app pid), grant/revoke (`pm grant/revoke`) | Designate safe test number, say "go" for real calls |
 | Toggle airplane/wifi for failure paths | Hardware keys via Handoff Card |
 
+**Device helper:** the commands in §7 are wrapped by `scripts\device.ps1`
+(`../kit/scripts/device.ps1`): `status`, `shot` (captures into
+`testing/<date>/` and prints the path — **read the PNG**), `dump`, `tap`,
+`swipe`, `log`, `clear-log`, `mirror`, `launch`, `install -Apk`, `uninstall`.
+The human side uses the **scrcpy window** to watch/interact; the agent cannot
+see that window. Details, flags and share-intent testing:
+`../dev-loop/16-scrcpy-and-device-control.md`.
+
 Agent exhausts automatable first, bundles physical into fewest Handoff Cards, continues rest while waiting.
 
 ## 2. Evidence protocol (logs + tree + sparing screenshots)

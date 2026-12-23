@@ -32,8 +32,22 @@ Use: cute IP mascot directions ONLY when (a) the source is explicitly free for c
 and (b) the project owns top-tier image-model access. Otherwise skip — a mascot is a brand
 decision, not a default, and never a substitute for the app's own mark.
 
+## 6. programmatic asset rendering (sharp + SVG) — the default for every shipped asset
+
+Use: node scripts that compose icons, adaptive layers, splash, store screenshots,
+feature graphic, OAuth logo, invite cards from **committed source art + theme
+tokens** with sharp + inline SVG (gradients, shapes, shadow/blur filters, clip
+paths, text with brand fonts). This is what the reference app shipped:
+reproducible, repaintable in one command, exact specs guaranteed by assertions.
+Full recipes, mask-safe scales, sharp pitfalls and the QA checklist:
+`build/18-brand-assets-and-store-graphics.md` and `publish/12-play-store-publishing.md`.
+Rules: real captures inside composed slides (never fake UI); verify every output
+by script metadata **and** reading the PNG; no copied competitor assets/text;
+generated images are an input, not a replacement for script-composed truth.
+
 ## The chain, in order
 
 Benchmark captures → plain-English notes → independent rebuild (own code/brand/words) →
 §6 rounds (loop method from 1, audit method from 2) → approved inputs only (4, or 5 if gated) →
 side-by-side proof. Docs diagrams (3) live outside the app repo loop.
+Shipped assets (icon, splash, store graphics): `build/18` programmatic rendering (§6 here).
